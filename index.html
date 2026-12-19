@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +10,9 @@
     <!-- Google Fonts: Prompt (Thai) & Nunito (English) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Prompt:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -18,28 +21,34 @@
             font-family: 'Prompt', sans-serif;
             background-color: #f8fafc;
         }
+
         .font-en {
             font-family: 'Nunito', 'Prompt', sans-serif;
         }
+
         /* Smooth card hover lift */
         .tool-card {
             transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
         }
+
         .tool-card-active:hover {
             transform: translateY(-4px);
             box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
         }
+
         /* Custom subtle scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
+
         ::-webkit-scrollbar-thumb {
             background: #cbd5e1;
             border-radius: 9999px;
         }
     </style>
 </head>
+
 <body class="text-slate-800 min-h-screen flex flex-col">
 
     <!-- Toast Notification Container -->
@@ -52,7 +61,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
             <!-- Brand Logo -->
             <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-indigo-700 text-white flex items-center justify-center shadow-md shadow-indigo-200 shrink-0">
+                <div
+                    class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-indigo-700 text-white flex items-center justify-center shadow-md shadow-indigo-200 shrink-0">
                     <i data-lucide="graduation-cap" class="w-6 h-6"></i>
                 </div>
                 <div>
@@ -60,18 +70,21 @@
                         <h1 class="font-bold text-base sm:text-lg text-slate-900 leading-tight">
                             KruEng Hub <span class="text-indigo-600">ป.1–ป.3</span>
                         </h1>
-                        <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                        <span
+                            class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
                             โรงเรียนรัฐบาล
                         </span>
                     </div>
-                    <p class="text-xs text-slate-500">ศูนย์รวมเครื่องมือช่วยสอนภาษาอังกฤษ • เปิดใช้หน้าห้อง & ลดงานเอกสารครู</p>
+                    <p class="text-xs text-slate-500">ศูนย์รวมเครื่องมือช่วยสอนภาษาอังกฤษ • เปิดใช้หน้าห้อง &
+                        ลดงานเอกสารครู</p>
                 </div>
             </div>
 
             <!-- Right Actions -->
             <div class="flex items-center gap-2">
                 <!-- Share / QR Code Button -->
-                <button onclick="openShareModal()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-indigo-200 transition active:scale-95 cursor-pointer">
+                <button onclick="openShareModal()"
+                    class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-indigo-200 transition active:scale-95 cursor-pointer">
                     <i data-lucide="qr-code" class="w-4 h-4"></i>
                     <span>แชร์เว็บ / QR ขึ้นจอทีวี</span>
                 </button>
@@ -87,9 +100,11 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
                 <!-- Welcome & Daily Classroom English Banner (7 cols) -->
-                <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs flex flex-col justify-between space-y-4">
+                <div
+                    class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs flex flex-col justify-between space-y-4">
                     <div class="space-y-1.5">
-                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
+                        <div
+                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
                             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                             <span>พร้อมใช้งานทันที • ไม่ต้องล็อกอิน</span>
                         </div>
@@ -97,65 +112,74 @@
                             สวัสดีครับคุณครู! วันนี้อยากใช้เครื่องมือช่วยสอนชิ้นไหนดีครับ?
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-                            เลือกคลิกเครื่องมือด้านล่างเพื่อเปิดสอนผ่านจอทีวีหน้าห้องเรียน หรือพิมพ์ใบงานและแผนการสอน A4 ได้ในคลิกเดียว
+                            เลือกคลิกเครื่องมือด้านล่างเพื่อเปิดสอนผ่านจอทีวีหน้าห้องเรียน หรือพิมพ์ใบงานและแผนการสอน A4
+                            ได้ในคลิกเดียว
                         </p>
                     </div>
 
                     <!-- Classroom English of the Day Box -->
                     <div class="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl p-4 text-white shadow-sm">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-100 flex items-center gap-1.5">
+                            <span
+                                class="text-[11px] font-bold uppercase tracking-wider text-indigo-100 flex items-center gap-1.5">
                                 <i data-lucide="message-circle-heart" class="w-3.5 h-3.5"></i>
                                 ประโยค Classroom English ประจำวัน
                             </span>
                             <div class="flex items-center gap-1.5">
-                                <button onclick="speakDailyPhrase()" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white text-xs font-semibold flex items-center gap-1 transition active:scale-95 cursor-pointer" title="ฟังเสียงอ่านภาษาอังกฤษ">
+                                <button onclick="speakDailyPhrase()"
+                                    class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white text-xs font-semibold flex items-center gap-1 transition active:scale-95 cursor-pointer"
+                                    title="ฟังเสียงอ่านภาษาอังกฤษ">
                                     <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
                                     <span>ฟังเสียง</span>
                                 </button>
-                                <button onclick="nextDailyPhrase()" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold flex items-center gap-1 transition active:scale-95 cursor-pointer" title="สุ่มประโยคใหม่">
+                                <button onclick="nextDailyPhrase()"
+                                    class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold flex items-center gap-1 transition active:scale-95 cursor-pointer"
+                                    title="สุ่มประโยคใหม่">
                                     <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                                     <span>สุ่มประโยค</span>
                                 </button>
                             </div>
                         </div>
-                        <div id="daily-phrase-en" class="font-en text-lg sm:text-xl font-black tracking-wide leading-snug">
+                        <div id="daily-phrase-en"
+                            class="font-en text-lg sm:text-xl font-black tracking-wide leading-snug">
                             "Good morning, everyone! Are you ready?"
                         </div>
                         <div id="daily-phrase-th" class="text-xs sm:text-sm text-indigo-100 mt-1">
-                            🗣️ อ่านว่า: กู๊ด มอร์-นิ่ง เอฟ-วรี-วัน อาร์ ยู เรด-ดี้ • (สวัสดีตอนเช้าทุกคน พร้อมเรียนหรือยังเอ่ย?)
+                            🗣️ อ่านว่า: กู๊ด มอร์-นิ่ง เอฟ-วรี-วัน อาร์ ยู เรด-ดี้ • (สวัสดีตอนเช้าทุกคน
+                            พร้อมเรียนหรือยังเอ่ย?)
                         </div>
                     </div>
                 </div>
 
                 <!-- Teacher's Quick Memo Card (5 cols - Auto-saved in localStorage) -->
-                <div class="lg:col-span-5 bg-amber-50/70 rounded-3xl border border-amber-200/80 p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
+                <div
+                    class="lg:col-span-5 bg-amber-50/70 rounded-3xl border border-amber-200/80 p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-2">
                             <div class="flex items-center gap-2">
-                                <div class="w-8 h-8 rounded-xl bg-amber-400/20 text-amber-700 flex items-center justify-center">
+                                <div
+                                    class="w-8 h-8 rounded-xl bg-amber-400/20 text-amber-700 flex items-center justify-center">
                                     <i data-lucide="sticky-note" class="w-4 h-4"></i>
                                 </div>
                                 <h3 class="font-bold text-sm sm:text-base text-amber-950">กระดาษโน้ตช่วยจำคุณครู</h3>
                             </div>
-                            <span id="memo-save-status" class="text-[11px] font-medium text-amber-700 bg-amber-100/80 px-2 py-0.5 rounded-full">
+                            <span id="memo-save-status"
+                                class="text-[11px] font-medium text-amber-700 bg-amber-100/80 px-2 py-0.5 rounded-full">
                                 บันทึกอัตโนมัติในเครื่อง
                             </span>
                         </div>
                         <p class="text-xs text-amber-800/80 mb-3">
-                            จดบันทึกสั้น ๆ เช่น วันนี้สอนห้อง ป.1/2 ถึงคำศัพท์หมวดไหน หรือนัดส่งใบงานวันไหน (เปิดมาครั้งหน้าข้อความไม่หาย)
+                            จดบันทึกสั้น ๆ เช่น วันนี้สอนห้อง ป.1/2 ถึงคำศัพท์หมวดไหน หรือนัดส่งใบงานวันไหน
+                            (เปิดมาครั้งหน้าข้อความไม่หาย)
                         </p>
-                        <textarea
-                            id="teacher-memo"
-                            rows="4"
-                            oninput="saveTeacherMemo(this.value)"
+                        <textarea id="teacher-memo" rows="4" oninput="saveTeacherMemo(this.value)"
                             placeholder="ตัวอย่าง:&#10;- ป.1/1 สอนหมวด Animals ถึงคำว่า Lion แล้ว&#10;- ป.2/3 พรุ่งนี้พิมพ์ใบงานโยงเส้นหมวด Fruits 35 แผ่น"
-                            class="w-full rounded-2xl border border-amber-200 bg-white/90 p-3 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 resize-none leading-relaxed"
-                        ></textarea>
+                            class="w-full rounded-2xl border border-amber-200 bg-white/90 p-3 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 resize-none leading-relaxed"></textarea>
                     </div>
                     <div class="flex items-center justify-between pt-2.5 text-[11px] text-amber-800/75">
                         <span>💡 ข้อมูลเก็บเฉพาะในเบราว์เซอร์เครื่องนี้</span>
-                        <button onclick="clearTeacherMemo()" class="text-amber-700 hover:text-red-600 font-semibold hover:underline cursor-pointer">
+                        <button onclick="clearTeacherMemo()"
+                            class="text-amber-700 hover:text-red-600 font-semibold hover:underline cursor-pointer">
                             ล้างโน้ต
                         </button>
                     </div>
@@ -171,19 +195,24 @@
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 space-y-6">
 
         <!-- Filter Tabs, Search & Hide Coming Soon Toggle -->
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3.5 bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-2xs">
+        <div
+            class="flex flex-col md:flex-row md:items-center justify-between gap-3.5 bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-2xs">
             <!-- Category Filter Pills -->
             <div class="flex flex-wrap items-center gap-1.5" id="category-tabs">
-                <button onclick="setCategoryFilter('all')" data-cat="all" class="cat-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+                <button onclick="setCategoryFilter('all')" data-cat="all"
+                    class="cat-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
                     ทั้งหมด
                 </button>
-                <button onclick="setCategoryFilter('classroom')" data-cat="classroom" class="cat-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+                <button onclick="setCategoryFilter('classroom')" data-cat="classroom"
+                    class="cat-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
                     📺 ใช้สอนหน้าห้อง
                 </button>
-                <button onclick="setCategoryFilter('document')" data-cat="document" class="cat-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+                <button onclick="setCategoryFilter('document')" data-cat="document"
+                    class="cat-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
                     📄 ลดภาระงานเอกสาร
                 </button>
-                <button onclick="setCategoryFilter('coming_soon')" data-cat="coming_soon" class="cat-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+                <button onclick="setCategoryFilter('coming_soon')" data-cat="coming_soon"
+                    class="cat-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
                     🚀 เตรียมเพิ่มใหม่
                 </button>
             </div>
@@ -193,23 +222,16 @@
                 <!-- Search Input -->
                 <div class="relative flex-1 sm:w-56">
                     <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                    <input
-                        id="tool-search"
-                        type="text"
-                        oninput="handleSearch(this.value)"
+                    <input id="tool-search" type="text" oninput="handleSearch(this.value)"
                         placeholder="ค้นหาเครื่องมือ..."
-                        class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                    >
+                        class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
 
                 <!-- Toggle Hide Coming Soon -->
-                <label class="flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer select-none bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 hover:border-slate-300">
-                    <input
-                        id="toggle-hide-soon"
-                        type="checkbox"
-                        onchange="toggleHideComingSoon(this.checked)"
-                        class="rounded text-indigo-600 focus:ring-indigo-500 w-3.5 h-3.5"
-                    >
+                <label
+                    class="flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer select-none bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 hover:border-slate-300">
+                    <input id="toggle-hide-soon" type="checkbox" onchange="toggleHideComingSoon(this.checked)"
+                        class="rounded text-indigo-600 focus:ring-indigo-500 w-3.5 h-3.5">
                     <span>แสดงเฉพาะที่พร้อมใช้</span>
                 </label>
             </div>
@@ -221,14 +243,20 @@
         </div>
 
         <!-- Developer / Teacher Note on How to Add New Pages Easily -->
-        <div class="bg-slate-100/90 border border-dashed border-slate-300 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-600">
+        <div
+            class="bg-slate-100/90 border border-dashed border-slate-300 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-600">
             <div class="flex items-start sm:items-center gap-2.5">
-                <div class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-indigo-600 flex items-center justify-center shrink-0">
+                <div
+                    class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-indigo-600 flex items-center justify-center shrink-0">
                     <i data-lucide="code-2" class="w-4 h-4"></i>
                 </div>
                 <div>
                     <span class="font-bold text-slate-800">ออกแบบรองรับการขยายระบบในอนาคต:</span>
-                    <span>เมื่อสร้างไฟล์หน้าใหม่ (เช่น <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 text-indigo-700">phonics.html</code>) เพียงเปิดไฟล์หน้า Home นี้ใน VS Code แล้วเพิ่มข้อมูลใน <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 text-indigo-700">APP_TOOLS</code> การ์ดใหม่จะแสดงผลทันที</span>
+                    <span>เมื่อสร้างไฟล์หน้าใหม่ (เช่น <code
+                            class="bg-white px-1.5 py-0.5 rounded border border-slate-200 text-indigo-700">phonics.html</code>)
+                        เพียงเปิดไฟล์หน้า Home นี้ใน VS Code แล้วเพิ่มข้อมูลใน <code
+                            class="bg-white px-1.5 py-0.5 rounded border border-slate-200 text-indigo-700">APP_TOOLS</code>
+                        การ์ดใหม่จะแสดงผลทันที</span>
                 </div>
             </div>
         </div>
@@ -239,14 +267,16 @@
     <!-- FOOTER                                     -->
     <!-- ========================================== -->
     <footer class="bg-white border-t border-slate-200 mt-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
             <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-700">KruEng Hub ป.1–ป.3</span>
                 <span>•</span>
                 <span>ชุดเครื่องมือเว็บแอปช่วยสอนภาษาอังกฤษสำหรับครูโรงเรียนรัฐบาล</span>
             </div>
             <div class="flex items-center gap-3">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-medium">Version 1.0 (Portal Edition)</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-medium">Version 1.0 (Portal
+                    Edition)</span>
             </div>
         </div>
     </footer>
@@ -254,7 +284,8 @@
     <!-- ========================================== -->
     <!-- SHARE & QR CODE MODAL (FOR SMART TV/LINE)  -->
     <!-- ========================================== -->
-    <div id="share-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="share-modal"
+        class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 relative">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div class="flex items-center gap-2">
@@ -266,20 +297,19 @@
                         <p class="text-xs text-slate-500">ส่งลิงก์ให้เพื่อนครู หรือสแกนเปิดบนมือถือ/แท็บเล็ต</p>
                     </div>
                 </div>
-                <button onclick="closeShareModal()" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-700 cursor-pointer">
+                <button onclick="closeShareModal()"
+                    class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-700 cursor-pointer">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
             <!-- Auto QR Code Display -->
-            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col items-center justify-center text-center">
-                <img
-                    id="qr-image"
-                    src="https://placehold.co/220x220/f8fafc/4f46e5?text=QR+Code"
+            <div
+                class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col items-center justify-center text-center">
+                <img id="qr-image" src="https://placehold.co/220x220/f8fafc/4f46e5?text=QR+Code"
                     onerror="this.src='https://placehold.co/220x220/f8fafc/4f46e5?text=KruEng+Hub'"
                     alt="QR Code สำหรับเข้าเว็บ"
-                    class="w-48 h-48 rounded-xl bg-white p-2 border border-slate-200 shadow-2xs"
-                >
+                    class="w-48 h-48 rounded-xl bg-white p-2 border border-slate-200 shadow-2xs">
                 <span class="text-xs text-slate-500 mt-2.5">สแกนด้วยกล้องมือถือหรือแอป LINE ได้ทันที</span>
             </div>
 
@@ -287,13 +317,10 @@
             <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">ลิงก์หน้าเว็บปัจจุบัน (URL)</label>
                 <div class="flex items-center gap-2">
-                    <input
-                        id="share-url-input"
-                        type="text"
-                        readonly
-                        class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-700 focus:outline-none"
-                    >
-                    <button onclick="copyShareUrl()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 transition active:scale-95 shrink-0 cursor-pointer">
+                    <input id="share-url-input" type="text" readonly
+                        class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-700 focus:outline-none">
+                    <button onclick="copyShareUrl()"
+                        class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 transition active:scale-95 shrink-0 cursor-pointer">
                         <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                         <span>คัดลอกลิงก์</span>
                     </button>
@@ -486,7 +513,7 @@
                     state.hideComingSoon = true;
                     document.getElementById('toggle-hide-soon').checked = true;
                 }
-            } catch (e) {}
+            } catch (e) { }
 
             // Pick a daily phrase based on date
             state.phraseIdx = new Date().getDate() % DAILY_PHRASES.length;
@@ -666,7 +693,7 @@
             state.hideComingSoon = checked;
             try {
                 localStorage.setItem('krueng_hide_soon_v1', String(checked));
-            } catch (e) {}
+            } catch (e) { }
             if (checked && state.categoryFilter === 'coming_soon') {
                 state.categoryFilter = 'all';
                 updateCategoryTabsUI();
@@ -726,7 +753,7 @@
                 setTimeout(() => {
                     badge.textContent = 'บันทึกอัตโนมัติในเครื่อง';
                 }, 1500);
-            } catch (e) {}
+            } catch (e) { }
         }
 
         function clearTeacherMemo() {
@@ -734,7 +761,7 @@
             box.value = '';
             try {
                 localStorage.removeItem('krueng_quick_memo_v1');
-            } catch (e) {}
+            } catch (e) { }
             showToast('ล้างข้อความในกระดาษโน้ตแล้ว');
         }
 
@@ -786,5 +813,7 @@
             }, 2500);
         }
     </script>
+    <script src="logger.js" defer></script>
 </body>
+
 </html>
