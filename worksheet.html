@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบสร้างใบงานภาษาอังกฤษอัตโนมัติ ป.1–ป.3 (Worksheet Generator)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Sarabun for Thai UI/Print, Nunito & Fredoka for Kids English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f1f5f9;
+        }
+        .ws-font-en {
+            font-family: 'Nunito', 'Fredoka', sans-serif;
+        }
+        .ws-font-th {
+            font-family: 'Sarabun', 'Prompt', sans-serif;
+        }
+
+        /* Exact A4 Paper Sheet (210mm x 297mm) */
+        .a4-sheet {
+            width: 210mm;
+            height: 297mm;
+            background: #ffffff;
+            box-shadow: 0 20px 30px -10px rgba(15, 23, 42, 0.14), 0 8px 12px -6px rgba(15, 23, 42, 0.08);
+            margin: 0 auto;
+            padding: 11mm 13mm;
+            box-sizing: border-box;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            transition: filter 0.2s ease;
+        }
+
+        /* High-Contrast Black & White Photocopy / Roneo Mode */
+        .bw-mode {
+            filter: grayscale(100%) contrast(120%);
+        }
+        .bw-mode .answer-highlight {
+            filter: none !important;
+        }
+
+        /* Standard 4-Line Primary English Handwriting Ruling */
+        .four-lines {
+            position: relative;
+            height: 50px;
+            width: 100%;
+            background-image:
+                linear-gradient(to bottom, #1e293b 0, #1e293b 1.5px, transparent 1.5px),
+                linear-gradient(to right, #64748b 50%, transparent 50%),
+                linear-gradient(to bottom, #0f172a 0, #0f172a 1.8px, transparent 1.8px),
+                linear-gradient(to bottom, #94a3b8 0, #94a3b8 1px, transparent 1px);
+            background-size:
+                100% 2px,
+                8px 1.3px,
+                100% 2px,
+                100% 1px;
+            background-position:
+                0 4px,
+                0 19px,
+                0 35px,
+                0 48px;
+            background-repeat:
+                no-repeat,
+                repeat-x,
+                no-repeat,
+                no-repeat;
+        }
+
+        .trace-word {
+            font-family: 'Nunito', 'Fredoka', sans-serif;
+            font-weight: 800;
+            font-size: 36px;
+            line-height: 39px;
+            letter-spacing: 2.5px;
+            color: #e2e8f0;
+            -webkit-text-stroke: 1.1px #94a3b8;
+            user-select: none;
+        }
+
+        .trace-word-answer {
+            color: #dc2626 !important;
+            -webkit-text-stroke: 0px transparent !important;
+        }
+
+        /* Compact 4-lines for 8-10 items */
+        .four-lines-compact {
+            height: 38px;
+            background-position: 0 3px, 0 14px, 0 27px, 0 36px;
+        }
+        .four-lines-compact .trace-word {
+            font-size: 27px;
+            line-height: 30px;
+        }
+
+        /* Preview Wrapper Scaling */
+        #preview-wrapper {
+            transform-origin: top center;
+        }
+
+        /* Custom Scrollbar */
+        .custom-scroll::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+
+        /* Strict Single-Page A4 Print Rules */
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        @media print {
+            html, body {
+                width: 210mm !important;
+                height: 297mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                overflow: hidden !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #workspace-layout {
+                display: block !important;
+                height: auto !important;
+                overflow: visible !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            #preview-container {
+                display: block !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                background: #ffffff !important;
+                overflow: visible !important;
+            }
+            #preview-wrapper {
+                transform: none !important;
+                width: 210mm !important;
+                height: 297mm !important;
+                margin: 0 !important;
+            }
+            .a4-sheet {
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 !important;
+                width: 210mm !important;
+                height: 297mm !important;
+                page-break-after: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 h-screen flex flex-col overflow-hidden">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Header Navigation (Hidden on Print) -->
+    <header class="no-print bg-white border-b border-slate-200 px-4 lg:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 z-30 shrink-0 shadow-xs">
+        <div class="flex items-center gap-3">
+            <!-- Back to Warm-up Bell-ringer Link -->
+            <a href="index.html" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 text-xs sm:text-sm font-semibold transition active:scale-95" title="กลับไปยังหน้าสุ่มกิจกรรม Warm-up 5-10 นาที">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span class="hidden sm:inline">กลับหน้าสุ่ม Warm-up</span>
+            </a>
+
+            <div class="h-6 w-px bg-slate-200 hidden sm:block"></div>
+
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-sm shadow-indigo-200 shrink-0">
+                    <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-sm sm:text-base lg:text-lg text-slate-900 leading-tight">
+                        ระบบสร้างใบงานภาษาอังกฤษ <span class="text-indigo-600">ป.1–ป.3</span>
+                    </h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500">สร้างใบงาน A4 พร้อมพิมพ์ในคลิกเดียว • ประหยัดเวลาครู ไม่ต้องจัดหน้าเอง</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Action Toolbar -->
+        <div class="flex flex-wrap items-center gap-2">
+            <!-- Shuffle Items -->
+            <button onclick="shuffleWorksheet()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs sm:text-sm font-semibold transition active:scale-95" title="สุ่มลำดับข้อและตัวเลือกใหม่">
+                <i data-lucide="shuffle" class="w-4 h-4 text-amber-600"></i>
+                <span>สุ่มโจทย์ใหม่</span>
+            </button>
+
+            <!-- B&W Ink-Saver Photocopy Toggle -->
+            <button id="btn-bw" onclick="toggleBWMode()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs sm:text-sm font-medium transition active:scale-95" title="ปรับขาว-ดำคมชัดสำหรับเครื่องถ่ายเอกสารโรงเรียน">
+                <i data-lucide="contrast" class="w-4 h-4"></i>
+                <span id="bw-label">โหมดสีสดใส</span>
+            </button>
+
+            <!-- Answer Key Toggle -->
+            <button id="btn-answer" onclick="toggleAnswerKey()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs sm:text-sm font-medium transition active:scale-95" title="สลับดูเฉลยสีแดงสำหรับครู">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span id="answer-label">ดูใบเฉลย</span>
+            </button>
+
+            <!-- Print / Save PDF -->
+            <button onclick="printWorksheet()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-indigo-200 transition active:scale-95">
+                <i data-lucide="printer" class="w-4 h-4"></i>
+                <span>พิมพ์ใบงาน A4 / PDF</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace: Sidebar Controls + Live A4 Preview -->
+    <div id="workspace-layout" class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+
+        <!-- LEFT SIDEBAR: Teacher Controls (Hidden on Print) -->
+        <aside class="no-print w-full lg:w-[420px] xl:w-[450px] bg-white border-r border-slate-200 overflow-y-auto custom-scroll p-4 lg:p-5 space-y-6 shrink-0 max-h-[46vh] lg:max-h-full">
+
+            <!-- STEP 1: Choose Template (6 Formats) -->
+            <section>
+                <label class="flex items-center gap-2 text-sm font-bold text-slate-800 mb-2.5">
+                    <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center font-bold">1</span>
+                    เลือกรูปแบบใบงาน (6 รูปแบบยอดฮิต)
+                </label>
+
+                <div class="grid grid-cols-2 gap-2" id="template-grid">
+                    <button onclick="setTemplate('matching')" data-tpl="matching" class="tpl-btn flex flex-col items-start p-2.5 rounded-xl border-2 text-left transition">
+                        <div class="flex items-center gap-1.5 font-bold text-xs sm:text-sm">
+                            <span>🔗</span>
+                            <span>โยงเส้นจับคู่</span>
+                        </div>
+                        <span class="text-[11px] text-slate-500 mt-0.5">จับคู่ภาพกับคำศัพท์</span>
+                    </button>
+
+                    <button onclick="setTemplate('missing')" data-tpl="missing" class="tpl-btn flex flex-col items-start p-2.5 rounded-xl border-2 text-left transition">
+                        <div class="flex items-center gap-1.5 font-bold text-xs sm:text-sm">
+                            <span>🔤</span>
+                            <span>เติมอักษรที่หาย</span>
+                        </div>
+                        <span class="text-[11px] text-slate-500 mt-0.5">ฝึกสะกดคำ (c _ t)</span>
+                    </button>
+
+                    <button onclick="setTemplate('tracing')" data-tpl="tracing" class="tpl-btn flex flex-col items-start p-2.5 rounded-xl border-2 text-left transition">
+                        <div class="flex items-center gap-1.5 font-bold text-xs sm:text-sm">
+                            <span>✍️</span>
+                            <span>คัดลายมือเส้นประ</span>
+                        </div>
+                        <span class="text-[11px] text-slate-500 mt-0.5">บรรทัด 4 เส้นมาตรฐาน</span>
+                    </button>
+
+                    <button onclick="setTemplate('circle')" data-tpl="circle" class="tpl-btn flex flex-col items-start p-2.5 rounded-xl border-2 text-left transition">
+                        <div class="flex items-center gap-1.5 font-bold text-xs sm:text-sm">
+                            <span>⭕</span>
+                            <span>วงกลมคำศัพท์</span>
+                        </div>
+                        <span class="text-[11px] text-slate-500 mt-0.5">เลือกคำให้ตรงกับภาพ</span>
+                    </button>
+
+                    <button onclick="setTemplate('scramble')" data-tpl="scramble" class="tpl-btn flex flex-col items-start p-2.5 rounded-xl border-2 text-left transition">
+                        <div class="flex items-center gap-1.5 font-bold text-xs sm:text-sm">
+                            <span>🧩</span>
+                            <span>สลับตัวอักษร</span>
+                        </div>
+                        <span class="text-[11px] text-slate-500 mt-0.5">เรียงอักษรใหม่ให้ถูก</span>
+                    </button>
+
+                    <button onclick="setTemplate('readdraw')" data-tpl="readdraw" class="tpl-btn flex flex-col items-start p-2.5 rounded-xl border-2 text-left transition">
+                        <div class="flex items-center gap-1.5 font-bold text-xs sm:text-sm">
+                            <span>🎨</span>
+                            <span>อ่านแล้ววาด/ระบายสี</span>
+                        </div>
+                        <span class="text-[11px] text-slate-500 mt-0.5">ประหยัดหมึก 100%</span>
+                    </button>
+                </div>
+
+                <!-- Dynamic Sub-Options for Active Template -->
+                <div id="sub-options" class="mt-3 p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-xs">
+                    <!-- Populated via JS -->
+                </div>
+            </section>
+
+            <hr class="border-slate-100">
+
+            <!-- STEP 2: Vocabulary Category & Custom Word Builder -->
+            <section>
+                <div class="flex items-center justify-between mb-2.5">
+                    <label class="flex items-center gap-2 text-sm font-bold text-slate-800">
+                        <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center font-bold">2</span>
+                        คลังคำศัพท์ ป.1–ป.3
+                    </label>
+                    <div class="flex items-center gap-1.5 text-xs">
+                        <span class="text-slate-500 font-medium">จำนวนข้อ:</span>
+                        <select id="item-count-select" onchange="setItemCount(this.value)" class="bg-indigo-50 border border-indigo-200 rounded-lg px-2 py-1 font-bold text-indigo-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="4">4 ข้อ</option>
+                            <option value="6" selected>6 ข้อ</option>
+                            <option value="8">8 ข้อ</option>
+                            <option value="10">10 ข้อ</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Category Dropdown -->
+                <select id="category-select" onchange="loadCategory(this.value)" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-3">
+                    <option value="animals">🐾 Animals (สัตว์น่ารู้)</option>
+                    <option value="fruits">🍎 Fruits & Food (ผลไม้และอาหาร)</option>
+                    <option value="body">🖐️ Body Parts (อวัยวะร่างกาย)</option>
+                    <option value="classroom">✏️ Classroom Objects (ของใช้ในห้องเรียน)</option>
+                    <option value="colors_numbers">🔢 Colors & Numbers (สีและตัวเลข)</option>
+                    <option value="family_jobs">👨‍👩‍👧 Family & Jobs (ครอบครัวและอาชีพ)</option>
+                    <option value="vehicles_nature">🚗 Vehicles & Nature (ยานพาหนะและธรรมชาติ)</option>
+                    <option value="actions">🏃 Action Verbs (คำกริยาท่าทาง)</option>
+                    <option value="custom_saved">⭐ ชุดคำศัพท์ที่ครูบันทึกไว้ (My Saved Set)</option>
+                </select>
+
+                <!-- Word Pool Box -->
+                <div class="bg-slate-50 rounded-2xl border border-slate-200 p-3">
+                    <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
+                        <span class="text-xs font-bold text-slate-700">
+                            เลือกคำศัพท์ (<span id="selected-count-badge" class="text-indigo-600">0</span> คำ)
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <button onclick="selectAllWords()" class="text-[11px] font-semibold text-slate-500 hover:text-indigo-600">เลือกทั้งหมด</button>
+                            <span class="text-slate-300">|</span>
+                            <button onclick="saveCustomSetToStorage()" class="text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-0.5" title="บันทึกชุดคำศัพท์ปัจจุบันไว้ใช้ครั้งหน้า">
+                                💾 บันทึกชุดนี้
+                            </button>
+                            <span class="text-slate-300">|</span>
+                            <button onclick="toggleAddWordForm()" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+                                <span>+ เพิ่มคำเอง</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Add Custom Word Form + Smart Emoji Picker -->
+                    <div id="add-word-form" class="hidden mb-3 p-3 bg-white rounded-xl border-2 border-indigo-200 space-y-2.5 relative shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-indigo-950">เพิ่มคำศัพท์ใหม่เข้าใบงาน</span>
+                            <span id="emoji-auto-badge" class="hidden text-[10px] font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">✨ จับคู่ไอคอนอัตโนมัติ</span>
+                        </div>
+
+                        <div class="grid grid-cols-12 gap-1.5 items-center">
+                            <!-- Emoji Button Trigger -->
+                            <div class="col-span-3 relative" id="emoji-picker-anchor">
+                                <button type="button" id="emoji-selector-btn" onclick="toggleEmojiPicker(event)" class="w-full h-9 flex items-center justify-center gap-1 border-2 border-indigo-200 hover:border-indigo-500 bg-indigo-50/40 rounded-lg px-1.5 transition cursor-pointer" title="คลิกเพื่อเลือกไอคอนหรืออีโมจิ">
+                                    <span id="selected-emoji-display" class="text-lg leading-none">⭐</span>
+                                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-500"></i>
+                                </button>
+                            </div>
+
+                            <input id="custom-en" type="text" oninput="handleCustomWordInput()" placeholder="ศัพท์อังกฤษ (เช่น tiger)" class="col-span-5 h-9 border border-slate-300 rounded-lg px-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <input id="custom-th" type="text" oninput="handleCustomWordInput()" placeholder="คำแปล (เช่น เสือ)" class="col-span-4 h-9 border border-slate-300 rounded-lg px-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <!-- Smart Emoji Picker Popover -->
+                        <div id="emoji-picker-popover" class="hidden absolute left-0 right-0 top-[82px] z-40 bg-white rounded-2xl border border-slate-200 shadow-2xl p-2.5 space-y-2">
+                            <!-- Top Suggested Row -->
+                            <div class="bg-indigo-50/80 rounded-xl p-2 border border-indigo-100">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-[11px] font-bold text-indigo-900">✨ แนะนำใกล้เคียงกับคำศัพท์</span>
+                                    <span id="emoji-suggest-hint" class="text-[10px] text-indigo-500 truncate max-w-[140px]"></span>
+                                </div>
+                                <div id="emoji-suggestions-row" class="flex items-center gap-1 overflow-x-auto custom-scroll pb-0.5"></div>
+                            </div>
+
+                            <!-- Search / Paste Emoji -->
+                            <div class="relative">
+                                <input id="emoji-search-input" type="text" oninput="handleEmojiSearch(this.value)" placeholder="🔍 ค้นหาไทย/อังกฤษ หรือวางอีโมจิเอง..." class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+
+                            <!-- 8 Category Tabs -->
+                            <div id="emoji-cat-tabs" class="flex items-center justify-between gap-0.5 border-b border-slate-100 pb-1"></div>
+
+                            <!-- Emoji Grid -->
+                            <div id="emoji-grid" class="grid grid-cols-8 gap-1 max-h-36 overflow-y-auto custom-scroll p-0.5"></div>
+                        </div>
+
+                        <div id="custom-word-error" class="hidden text-[11px] text-red-600 font-medium">กรุณาพิมพ์คำศัพท์ภาษาอังกฤษ (a-z) อย่างน้อย 2 ตัวอักษรครับ</div>
+
+                        <div class="flex justify-end gap-1.5">
+                            <button type="button" onclick="toggleAddWordForm()" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100">ยกเลิก</button>
+                            <button type="button" onclick="addCustomWord()" class="px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700">เพิ่มลงรายการ</button>
+                        </div>
+                    </div>
+
+                    <!-- Checkable Word List -->
+                    <div id="word-list-container" class="grid grid-cols-2 gap-1.5 max-h-48 overflow-y-auto custom-scroll pr-1">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-slate-100">
+
+            <!-- STEP 3: Worksheet Header & School Info -->
+            <section class="space-y-3">
+                <label class="flex items-center gap-2 text-sm font-bold text-slate-800">
+                    <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center font-bold">3</span>
+                    ตั้งค่าหัวกระดาษใบงาน
+                </label>
+
+                <div class="grid grid-cols-3 gap-2">
+                    <div class="col-span-2">
+                        <label class="block text-xs text-slate-500 mb-1">หัวข้อใบงาน (Title)</label>
+                        <input id="input-title" type="text" value="English Worksheet" oninput="updateHeader()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-500 mb-1">ระดับชั้น</label>
+                        <select id="input-grade" onchange="updateHeader()" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="ประถมศึกษาปีที่ 1 (Grade 1)">ป.1</option>
+                            <option value="ประถมศึกษาปีที่ 2 (Grade 2)">ป.2</option>
+                            <option value="ประถมศึกษาปีที่ 3 (Grade 3)">ป.3</option>
+                            <option value="ประถมศึกษาปีที่ 1–3">ป.1–ป.3</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-slate-500 mb-1">ชื่อโรงเรียน / รายวิชา (เว้นว่างได้)</label>
+                    <input id="input-school" type="text" placeholder="เช่น โรงเรียนบ้านหนองแสง • วิชาภาษาอังกฤษ" value="กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ (ภาษาอังกฤษ)" oninput="updateHeader()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-slate-500 mb-1">คำชี้แจง (Instructions - แก้ไขได้)</label>
+                    <input id="input-instruction" type="text" oninput="updateHeader()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+            </section>
+
+            <!-- Print Tip Card -->
+            <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-100 text-xs text-indigo-950 space-y-1">
+                <div class="font-bold flex items-center gap-1.5">
+                    <span>💡</span>
+                    <span>ทิปสั่งพิมพ์ให้สวยเต็มแผ่น A4</span>
+                </div>
+                <p class="text-indigo-800/85 leading-relaxed">
+                    ในหน้าต่างพิมพ์ เลือกขนาดกระดาษ <b>A4</b>, ตั้งค่าระยะขอบ (Margins) เป็น <b>None / Default</b> และเอาติ๊กถูก <i>Headers and footers</i> ออก จะได้ใบงาน 1 หน้าจบเป๊ะครับ
+                </p>
+            </div>
+        </aside>
+
+        <!-- RIGHT MAIN AREA: Live Responsive A4 Worksheet Preview -->
+        <main id="preview-container" class="flex-1 overflow-auto p-4 sm:p-6 lg:p-8 flex justify-center items-start bg-slate-200/75">
+            <div id="preview-wrapper">
+                <!-- Exact Single-Page A4 Sheet -->
+                <div id="a4-paper" class="a4-sheet">
+
+                    <!-- TOP: Header Block -->
+                    <div>
+                        <!-- Answer Key Ribbon -->
+                        <div id="answer-badge" class="hidden answer-highlight mb-1.5 px-3.5 py-0.5 bg-red-600 text-white text-xs font-bold rounded-full w-fit mx-auto tracking-wide">
+                            ★ ใบเฉลยสำหรับครู (TEACHER ANSWER KEY) ★
+                        </div>
+
+                        <div class="border-2 border-slate-800 rounded-2xl p-3 mb-2.5">
+                            <div class="flex items-start justify-between gap-4 border-b border-dashed border-slate-300 pb-2 mb-2">
+                                <div>
+                                    <div id="ws-school" class="ws-font-th text-xs text-slate-600 font-semibold">กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ (ภาษาอังกฤษ)</div>
+                                    <h2 id="ws-title" class="ws-font-en text-2xl font-black text-slate-900 tracking-wide leading-tight mt-0.5">English Worksheet</h2>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <span id="ws-grade" class="inline-block ws-font-th text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-400 text-slate-800">
+                                        ประถมศึกษาปีที่ 1 (Grade 1)
+                                    </span>
+                                    <div id="ws-category-tag" class="ws-font-en text-[11px] text-slate-500 mt-1 font-bold">Topic: Animals</div>
+                                </div>
+                            </div>
+
+                            <!-- Student Name / Class / No -->
+                            <div class="ws-font-en text-sm font-bold text-slate-800 flex items-baseline justify-between gap-2 pt-0.5">
+                                <div class="flex-1 flex items-baseline">
+                                    <span>Name:</span>
+                                    <span class="flex-1 border-b border-dotted border-slate-600 mx-2 h-4"></span>
+                                </div>
+                                <div class="w-28 flex items-baseline">
+                                    <span>Class:</span>
+                                    <span class="flex-1 border-b border-dotted border-slate-600 mx-1.5 h-4"></span>
+                                </div>
+                                <div class="w-20 flex items-baseline">
+                                    <span>No.:</span>
+                                    <span class="flex-1 border-b border-dotted border-slate-600 ml-1.5 h-4"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Instruction Line -->
+                        <div class="flex items-center gap-2 mb-2.5 px-1">
+                            <span class="w-5 h-5 rounded-full bg-slate-800 text-white flex items-center justify-center text-[11px] font-bold shrink-0">✎</span>
+                            <p id="ws-instruction" class="ws-font-th text-[13.5px] font-bold text-slate-800"></p>
+                        </div>
+                    </div>
+
+                    <!-- MIDDLE: Dynamic Worksheet Exercises -->
+                    <div id="ws-body" class="flex-1 flex flex-col justify-center relative overflow-hidden">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+
+                    <!-- BOTTOM: Encouragement & Score Box -->
+                    <div class="pt-2.5 mt-2 border-t border-slate-300 flex items-center justify-between text-xs text-slate-500 shrink-0">
+                        <div class="ws-font-en font-extrabold text-slate-600">
+                            ★ Great Job! Keep Practicing English! ★
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="ws-font-th font-bold text-slate-700">คะแนนที่ได้ (Score):</span>
+                            <div class="px-3 py-0.5 border-2 border-slate-800 rounded-xl font-black text-slate-900 ws-font-en text-sm">
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; / <span id="ws-max-score">6</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. BUILT-IN CURRICULUM VOCABULARY (ป.1–ป.3)
+        // ==========================================
+        const VOCAB_DB = {
+            animals: {
+                topicLabel: "Animals (สัตว์น่ารู้)",
+                words: [
+                    { id: 'a1', en: 'cat', th: 'แมว', colorPhrase: 'A brown cat', emoji: '🐱', active: true },
+                    { id: 'a2', en: 'dog', th: 'สุนัข', colorPhrase: 'A happy dog', emoji: '🐶', active: true },
+                    { id: 'a3', en: 'pig', th: 'หมู', colorPhrase: 'A pink pig', emoji: '🐷', active: true },
+                    { id: 'a4', en: 'duck', th: 'เป็ด', colorPhrase: 'A yellow duck', emoji: '🦆', active: true },
+                    { id: 'a5', en: 'fish', th: 'ปลา', colorPhrase: 'A blue fish', emoji: '🐟', active: true },
+                    { id: 'a6', en: 'bird', th: 'นก', colorPhrase: 'A red bird', emoji: '🐦', active: true },
+                    { id: 'a7', en: 'frog', th: 'กบ', colorPhrase: 'A green frog', emoji: '🐸', active: true },
+                    { id: 'a8', en: 'lion', th: 'สิงโต', colorPhrase: 'A big lion', emoji: '🦁', active: true },
+                    { id: 'a9', en: 'rabbit', th: 'กระต่าย', colorPhrase: 'A white rabbit', emoji: '🐰', active: true },
+                    { id: 'a10', en: 'elephant', th: 'ช้าง', colorPhrase: 'A gray elephant', emoji: '🐘', active: true }
+                ]
+            },
+            fruits: {
+                topicLabel: "Fruits & Food (ผลไม้และอาหาร)",
+                words: [
+                    { id: 'f1', en: 'apple', th: 'แอปเปิล', colorPhrase: 'A red apple', emoji: '🍎', active: true },
+                    { id: 'f2', en: 'banana', th: 'กล้วย', colorPhrase: 'A yellow banana', emoji: '🍌', active: true },
+                    { id: 'f3', en: 'orange', th: 'ส้ม', colorPhrase: 'An orange', emoji: '🍊', active: true },
+                    { id: 'f4', en: 'grape', th: 'องุ่น', colorPhrase: 'Purple grapes', emoji: '🍇', active: true },
+                    { id: 'f5', en: 'mango', th: 'มะม่วง', colorPhrase: 'A sweet mango', emoji: '🥭', active: true },
+                    { id: 'f6', en: 'milk', th: 'นม', colorPhrase: 'A glass of milk', emoji: '🥛', active: true },
+                    { id: 'f7', en: 'egg', th: 'ไข่', colorPhrase: 'Two eggs', emoji: '🥚', active: true },
+                    { id: 'f8', en: 'cake', th: 'เค้ก', colorPhrase: 'A birthday cake', emoji: '🍰', active: true },
+                    { id: 'f9', en: 'bread', th: 'ขนมปัง', colorPhrase: 'Brown bread', emoji: '🍞', active: true },
+                    { id: 'f10', en: 'pizza', th: 'พิซซ่า', colorPhrase: 'Hot pizza', emoji: '🍕', active: true }
+                ]
+            },
+            body: {
+                topicLabel: "Body Parts (ร่างกายของเรา)",
+                words: [
+                    { id: 'b1', en: 'eye', th: 'ตา', colorPhrase: 'Two eyes', emoji: '👁️', active: true },
+                    { id: 'b2', en: 'ear', th: 'หู', colorPhrase: 'Two ears', emoji: '👂', active: true },
+                    { id: 'b3', en: 'nose', th: 'จมูก', colorPhrase: 'My nose', emoji: '👃', active: true },
+                    { id: 'b4', en: 'mouth', th: 'ปาก', colorPhrase: 'A red mouth', emoji: '👄', active: true },
+                    { id: 'b5', en: 'hand', th: 'มือ', colorPhrase: 'Two hands', emoji: '✋', active: true },
+                    { id: 'b6', en: 'leg', th: 'ขา', colorPhrase: 'Long legs', emoji: '🦵', active: true },
+                    { id: 'b7', en: 'foot', th: 'เท้า', colorPhrase: 'My foot', emoji: '🦶', active: true },
+                    { id: 'b8', en: 'arm', th: 'แขน', colorPhrase: 'Strong arm', emoji: '💪', active: true },
+                    { id: 'b9', en: 'tooth', th: 'ฟัน', colorPhrase: 'White tooth', emoji: '🦷', active: true },
+                    { id: 'b10', en: 'finger', th: 'นิ้วมือ', colorPhrase: 'Five fingers', emoji: '☝️', active: true }
+                ]
+            },
+            classroom: {
+                topicLabel: "Classroom Objects (ของใช้ในห้องเรียน)",
+                words: [
+                    { id: 'c1', en: 'book', th: 'หนังสือ', colorPhrase: 'A blue book', emoji: '📘', active: true },
+                    { id: 'c2', en: 'pen', th: 'ปากกา', colorPhrase: 'A black pen', emoji: '🖊️', active: true },
+                    { id: 'c3', en: 'pencil', th: 'ดินสอ', colorPhrase: 'A yellow pencil', emoji: '✏️', active: true },
+                    { id: 'c4', en: 'bag', th: 'กระเป๋า', colorPhrase: 'A red schoolbag', emoji: '🎒', active: true },
+                    { id: 'c5', en: 'ruler', th: 'ไม้บรรทัด', colorPhrase: 'A long ruler', emoji: '📏', active: true },
+                    { id: 'c6', en: 'chair', th: 'เก้าอี้', colorPhrase: 'A brown chair', emoji: '🪑', active: true },
+                    { id: 'c7', en: 'clock', th: 'นาฬิกา', colorPhrase: 'A round clock', emoji: '🕒', active: true },
+                    { id: 'c8', en: 'scissors', th: 'กรรไกร', colorPhrase: 'Red scissors', emoji: '✂️', active: true },
+                    { id: 'c9', en: 'crayon', th: 'สีเทียน', colorPhrase: 'Green crayon', emoji: '🖍️', active: true },
+                    { id: 'c10', en: 'door', th: 'ประตู', colorPhrase: 'A big door', emoji: '🚪', active: true }
+                ]
+            },
+            colors_numbers: {
+                topicLabel: "Colors & Numbers (สีและตัวเลข)",
+                words: [
+                    { id: 'cn1', en: 'red', th: 'สีแดง', colorPhrase: 'Color it RED', emoji: '🔴', active: true },
+                    { id: 'cn2', en: 'blue', th: 'สีน้ำเงิน', colorPhrase: 'Color it BLUE', emoji: '🔵', active: true },
+                    { id: 'cn3', en: 'yellow', th: 'สีเหลือง', colorPhrase: 'Color it YELLOW', emoji: '🟡', active: true },
+                    { id: 'cn4', en: 'green', th: 'สีเขียว', colorPhrase: 'Color it GREEN', emoji: '🟢', active: true },
+                    { id: 'cn5', en: 'pink', th: 'สีชมพู', colorPhrase: 'Color it PINK', emoji: '🩷', active: true },
+                    { id: 'cn6', en: 'one', th: 'หนึ่ง (1)', colorPhrase: 'One star', emoji: '1️⃣', active: true },
+                    { id: 'cn7', en: 'two', th: 'สอง (2)', colorPhrase: 'Two apples', emoji: '2️⃣', active: true },
+                    { id: 'cn8', en: 'three', th: 'สาม (3)', colorPhrase: 'Three cats', emoji: '3️⃣', active: true },
+                    { id: 'cn9', en: 'five', th: 'ห้า (5)', colorPhrase: 'Five balls', emoji: '5️⃣', active: true },
+                    { id: 'cn10', en: 'ten', th: 'สิบ (10)', colorPhrase: 'Ten flowers', emoji: '🔟', active: true }
+                ]
+            },
+            family_jobs: {
+                topicLabel: "Family & Jobs (ครอบครัวและอาชีพ)",
+                words: [
+                    { id: 'fj1', en: 'father', th: 'พ่อ', colorPhrase: 'My father', emoji: '👨', active: true },
+                    { id: 'fj2', en: 'mother', th: 'แม่', colorPhrase: 'My mother', emoji: '👩', active: true },
+                    { id: 'fj3', en: 'brother', th: 'พี่ชาย/น้องชาย', colorPhrase: 'My brother', emoji: '👦', active: true },
+                    { id: 'fj4', en: 'sister', th: 'พี่สาว/น้องสาว', colorPhrase: 'My sister', emoji: '👧', active: true },
+                    { id: 'fj5', en: 'baby', th: 'ทารก', colorPhrase: 'A cute baby', emoji: '👶', active: true },
+                    { id: 'fj6', en: 'teacher', th: 'คุณครู', colorPhrase: 'My teacher', emoji: '👩‍🏫', active: true },
+                    { id: 'fj7', en: 'doctor', th: 'คุณหมอ', colorPhrase: 'A kind doctor', emoji: '👨‍⚕️', active: true },
+                    { id: 'fj8', en: 'police', th: 'ตำรวจ', colorPhrase: 'A policeman', emoji: '👮', active: true },
+                    { id: 'fj9', en: 'farmer', th: 'ชาวนา', colorPhrase: 'A happy farmer', emoji: '👨‍🌾', active: true },
+                    { id: 'fj10', en: 'chef', th: 'พ่อครัว', colorPhrase: 'A good chef', emoji: '👨‍🍳', active: true }
+                ]
+            },
+            vehicles_nature: {
+                topicLabel: "Vehicles & Nature (ยานพาหนะและธรรมชาติ)",
+                words: [
+                    { id: 'vn1', en: 'car', th: 'รถยนต์', colorPhrase: 'A red car', emoji: '🚗', active: true },
+                    { id: 'vn2', en: 'bus', th: 'รถบัส', colorPhrase: 'A yellow bus', emoji: '🚌', active: true },
+                    { id: 'vn3', en: 'bike', th: 'จักรยาน', colorPhrase: 'A blue bike', emoji: '🚲', active: true },
+                    { id: 'vn4', en: 'plane', th: 'เครื่องบิน', colorPhrase: 'A big plane', emoji: '✈️', active: true },
+                    { id: 'vn5', en: 'boat', th: 'เรือ', colorPhrase: 'A small boat', emoji: '⛵', active: true },
+                    { id: 'vn6', en: 'sun', th: 'พระอาทิตย์', colorPhrase: 'A yellow sun', emoji: '☀️', active: true },
+                    { id: 'vn7', en: 'moon', th: 'พระจันทร์', colorPhrase: 'A bright moon', emoji: '🌙', active: true },
+                    { id: 'vn8', en: 'star', th: 'ดวงดาว', colorPhrase: 'Five stars', emoji: '⭐', active: true },
+                    { id: 'vn9', en: 'tree', th: 'ต้นไม้', colorPhrase: 'A green tree', emoji: '🌳', active: true },
+                    { id: 'vn10', en: 'flower', th: 'ดอกไม้', colorPhrase: 'A pink flower', emoji: '🌸', active: true }
+                ]
+            },
+            actions: {
+                topicLabel: "Action Verbs (คำกริยาท่าทาง)",
+                words: [
+                    { id: 'ac1', en: 'run', th: 'วิ่ง', colorPhrase: 'Run fast', emoji: '🏃', active: true },
+                    { id: 'ac2', en: 'swim', th: 'ว่ายน้ำ', colorPhrase: 'Swim in the pool', emoji: '🏊', active: true },
+                    { id: 'ac3', en: 'dance', th: 'เต้น', colorPhrase: 'Happy dance', emoji: '💃', active: true },
+                    { id: 'ac4', en: 'sleep', th: 'นอนหลับ', colorPhrase: 'Sleep on the bed', emoji: '😴', active: true },
+                    { id: 'ac5', en: 'eat', th: 'กิน', colorPhrase: 'Eat an apple', emoji: '🍽️', active: true },
+                    { id: 'ac6', en: 'read', th: 'อ่าน', colorPhrase: 'Read a book', emoji: '📖', active: true },
+                    { id: 'ac7', en: 'write', th: 'เขียน', colorPhrase: 'Write neatly', emoji: '✍️', active: true },
+                    { id: 'ac8', en: 'sing', th: 'ร้องเพลง', colorPhrase: 'Sing a song', emoji: '🎤', active: true }
+                ]
+            },
+            custom_saved: {
+                topicLabel: "Custom Vocabulary (ชุดคำศัพท์ของครู)",
+                words: [
+                    { id: 'cs1', en: 'star', th: 'ดาว', colorPhrase: 'A yellow star', emoji: '⭐', active: true },
+                    { id: 'cs2', en: 'rainbow', th: 'สายรุ้ง', colorPhrase: 'A colorful rainbow', emoji: '🌈', active: true },
+                    { id: 'cs3', en: 'house', th: 'บ้าน', colorPhrase: 'My big house', emoji: '🏠', active: true },
+                    { id: 'cs4', en: 'ball', th: 'ลูกบอล', colorPhrase: 'A round ball', emoji: '⚽', active: true },
+                    { id: 'cs5', en: 'hat', th: 'หมวก', colorPhrase: 'A blue hat', emoji: '🧢', active: true },
+                    { id: 'cs6', en: 'cake', th: 'เค้ก', colorPhrase: 'A sweet cake', emoji: '🍰', active: true }
+                ]
+            }
+        };
+
+        // ==========================================
+        // 2. SMART KID-FRIENDLY EMOJI DATABASE (185+ EMOJIS)
+        // ==========================================
+        const EMOJI_CATEGORIES = [
+            { id: 'animals', icon: '🐾', label: 'สัตว์' },
+            { id: 'food', icon: '🍎', label: 'อาหาร/ผลไม้' },
+            { id: 'school', icon: '✏️', label: 'โรงเรียน/ของใช้' },
+            { id: 'body', icon: '🖐️', label: 'ร่างกาย/ครอบครัว' },
+            { id: 'nature', icon: '☀️', label: 'ธรรมชาติ' },
+            { id: 'vehicles', icon: '🚗', label: 'ยานพาหนะ' },
+            { id: 'clothes', icon: '👕', label: 'เสื้อผ้า/กีฬา' },
+            { id: 'shapes', icon: '⭐', label: 'สี/ตัวเลข' }
+        ];
+
+        const EMOJI_DB = [
+            // Animals
+            { e: '🐱', cat: 'animals', en: ['cat', 'kitty', 'kitten'], th: ['แมว', 'ลูกแมว'] },
+            { e: '🐶', cat: 'animals', en: ['dog', 'puppy'], th: ['สุนัข', 'หมา'] },
+            { e: '🐷', cat: 'animals', en: ['pig', 'piggy'], th: ['หมู'] },
+            { e: '🦆', cat: 'animals', en: ['duck'], th: ['เป็ด'] },
+            { e: '🐟', cat: 'animals', en: ['fish'], th: ['ปลา'] },
+            { e: '🐦', cat: 'animals', en: ['bird'], th: ['นก'] },
+            { e: '🐸', cat: 'animals', en: ['frog'], th: ['กบ'] },
+            { e: '🦁', cat: 'animals', en: ['lion'], th: ['สิงโต'] },
+            { e: '🐯', cat: 'animals', en: ['tiger'], th: ['เสือ'] },
+            { e: '🐘', cat: 'animals', en: ['elephant'], th: ['ช้าง'] },
+            { e: '🐵', cat: 'animals', en: ['monkey'], th: ['ลิง'] },
+            { e: '🐻', cat: 'animals', en: ['bear'], th: ['หมี'] },
+            { e: '🐼', cat: 'animals', en: ['panda'], th: ['แพนด้า'] },
+            { e: '🐰', cat: 'animals', en: ['rabbit', 'bunny'], th: ['กระต่าย'] },
+            { e: '🐭', cat: 'animals', en: ['mouse', 'rat'], th: ['หนู'] },
+            { e: '🐮', cat: 'animals', en: ['cow', 'ox'], th: ['วัว'] },
+            { e: '🐴', cat: 'animals', en: ['horse'], th: ['ม้า'] },
+            { e: '🐑', cat: 'animals', en: ['sheep'], th: ['แกะ'] },
+            { e: '🐔', cat: 'animals', en: ['chicken', 'hen'], th: ['ไก่'] },
+            { e: '🐢', cat: 'animals', en: ['turtle'], th: ['เต่า'] },
+            { e: '🐍', cat: 'animals', en: ['snake'], th: ['งู'] },
+            { e: '🐊', cat: 'animals', en: ['crocodile'], th: ['จระเข้'] },
+            { e: '🐋', cat: 'animals', en: ['whale'], th: ['วาฬ', 'ปลาวาฬ'] },
+            { e: '🐬', cat: 'animals', en: ['dolphin'], th: ['โลมา'] },
+            { e: '🐙', cat: 'animals', en: ['octopus'], th: ['ปลาหมึก'] },
+            { e: '🦀', cat: 'animals', en: ['crab'], th: ['ปู'] },
+            { e: '🦋', cat: 'animals', en: ['butterfly'], th: ['ผีเสื้อ'] },
+            { e: '🐝', cat: 'animals', en: ['bee'], th: ['ผึ้ง'] },
+            { e: '🐜', cat: 'animals', en: ['ant'], th: ['มด'] },
+            { e: '🦒', cat: 'animals', en: ['giraffe'], th: ['ยีราฟ'] },
+            { e: '🦓', cat: 'animals', en: ['zebra'], th: ['ม้าลาย'] },
+            { e: '🐧', cat: 'animals', en: ['penguin'], th: ['เพนกวิน'] },
+            { e: '🦉', cat: 'animals', en: ['owl'], th: ['นกฮูก'] },
+            { e: '🦖', cat: 'animals', en: ['dinosaur', 'dino'], th: ['ไดโนเสาร์'] },
+
+            // Food & Fruits
+            { e: '🍎', cat: 'food', en: ['apple'], th: ['แอปเปิล', 'แอปเปิ้ล'] },
+            { e: '🍌', cat: 'food', en: ['banana'], th: ['กล้วย'] },
+            { e: '🍊', cat: 'food', en: ['orange'], th: ['ส้ม'] },
+            { e: '🍇', cat: 'food', en: ['grape', 'grapes'], th: ['องุ่น'] },
+            { e: '🍉', cat: 'food', en: ['watermelon', 'melon'], th: ['แตงโม'] },
+            { e: '🍓', cat: 'food', en: ['strawberry'], th: ['สตรอว์เบอร์รี', 'สตรอเบอรี่'] },
+            { e: '🥭', cat: 'food', en: ['mango'], th: ['มะม่วง'] },
+            { e: '🍍', cat: 'food', en: ['pineapple'], th: ['สับปะรด'] },
+            { e: '🍒', cat: 'food', en: ['cherry'], th: ['เชอร์รี'] },
+            { e: '🍑', cat: 'food', en: ['peach'], th: ['พีช'] },
+            { e: '🍋', cat: 'food', en: ['lemon', 'lime'], th: ['มะนาว', 'เลมอน'] },
+            { e: '🥥', cat: 'food', en: ['coconut'], th: ['มะพร้าว'] },
+            { e: '🥕', cat: 'food', en: ['carrot'], th: ['แครอท'] },
+            { e: '🌽', cat: 'food', en: ['corn'], th: ['ข้าวโพด'] },
+            { e: '🍅', cat: 'food', en: ['tomato'], th: ['มะเขือเทศ'] },
+            { e: '🥦', cat: 'food', en: ['broccoli', 'vegetable'], th: ['ผัก', 'บรอกโคลี'] },
+            { e: '🍚', cat: 'food', en: ['rice'], th: ['ข้าว'] },
+            { e: '🍜', cat: 'food', en: ['noodle', 'noodles', 'soup'], th: ['ก๋วยเตี๋ยว', 'บะหมี่'] },
+            { e: '🍞', cat: 'food', en: ['bread'], th: ['ขนมปัง'] },
+            { e: '🥚', cat: 'food', en: ['egg'], th: ['ไข่'] },
+            { e: '🍗', cat: 'food', en: ['chicken', 'meat'], th: ['ไก่ทอด'] },
+            { e: '🍕', cat: 'food', en: ['pizza'], th: ['พิซซ่า'] },
+            { e: '🍔', cat: 'food', en: ['burger', 'hamburger'], th: ['แฮมเบอร์เกอร์', 'เบอร์เกอร์'] },
+            { e: '🍟', cat: 'food', en: ['fries'], th: ['เฟรนช์ฟรายส์'] },
+            { e: '🥪', cat: 'food', en: ['sandwich'], th: ['แซนด์วิช'] },
+            { e: '🥛', cat: 'food', en: ['milk'], th: ['นม'] },
+            { e: '💧', cat: 'food', en: ['water'], th: ['น้ำ'] },
+            { e: '🧃', cat: 'food', en: ['juice'], th: ['น้ำผลไม้'] },
+            { e: '🍰', cat: 'food', en: ['cake'], th: ['เค้ก'] },
+            { e: '🍦', cat: 'food', en: ['ice cream', 'icecream'], th: ['ไอศกรีม', 'ไอติม'] },
+            { e: '🍩', cat: 'food', en: ['donut'], th: ['โดนัท'] },
+            { e: '🍪', cat: 'food', en: ['cookie'], th: ['คุกกี้'] },
+            { e: '🍬', cat: 'food', en: ['candy'], th: ['ลูกอม', 'ขนม'] },
+
+            // School & Objects
+            { e: '📘', cat: 'school', en: ['book', 'read'], th: ['หนังสือ', 'อ่าน'] },
+            { e: '📓', cat: 'school', en: ['notebook'], th: ['สมุด'] },
+            { e: '✏️', cat: 'school', en: ['pencil'], th: ['ดินสอ'] },
+            { e: '🖊️', cat: 'school', en: ['pen'], th: ['ปากกา'] },
+            { e: '🖍️', cat: 'school', en: ['crayon'], th: ['สีเทียน'] },
+            { e: '📏', cat: 'school', en: ['ruler'], th: ['ไม้บรรทัด'] },
+            { e: '✂️', cat: 'school', en: ['scissors', 'cut'], th: ['กรรไกร'] },
+            { e: '🎒', cat: 'school', en: ['bag', 'backpack', 'schoolbag'], th: ['กระเป๋า'] },
+            { e: '🪑', cat: 'school', en: ['chair'], th: ['เก้าอี้'] },
+            { e: '🏫', cat: 'school', en: ['school'], th: ['โรงเรียน'] },
+            { e: '🕒', cat: 'school', en: ['clock', 'watch', 'time'], th: ['นาฬิกา'] },
+            { e: '💻', cat: 'school', en: ['computer'], th: ['คอมพิวเตอร์'] },
+            { e: '📱', cat: 'school', en: ['phone'], th: ['โทรศัพท์', 'มือถือ'] },
+            { e: '📺', cat: 'school', en: ['tv', 'television'], th: ['ทีวี', 'โทรทัศน์'] },
+            { e: '🔑', cat: 'school', en: ['key'], th: ['กุญแจ'] },
+            { e: '🚪', cat: 'school', en: ['door'], th: ['ประตู'] },
+            { e: '🪟', cat: 'school', en: ['window'], th: ['หน้าต่าง'] },
+            { e: '🛏️', cat: 'school', en: ['bed'], th: ['เตียง'] },
+            { e: '🏠', cat: 'school', en: ['house', 'home'], th: ['บ้าน'] },
+            { e: '💡', cat: 'school', en: ['lamp', 'light'], th: ['หลอดไฟ', 'โคมไฟ'] },
+            { e: '🎈', cat: 'school', en: ['balloon'], th: ['ลูกโป่ง'] },
+            { e: '🎁', cat: 'school', en: ['gift', 'box'], th: ['ของขวัญ', 'กล่อง'] },
+            { e: '🧸', cat: 'school', en: ['toy', 'doll'], th: ['ของเล่น', 'ตุ๊กตา'] },
+            { e: '🔔', cat: 'school', en: ['bell'], th: ['กระดิ่ง', 'ระฆัง'] },
+
+            // Body, Family & Jobs
+            { e: '👁️', cat: 'body', en: ['eye', 'eyes'], th: ['ตา'] },
+            { e: '👂', cat: 'body', en: ['ear', 'ears'], th: ['หู'] },
+            { e: '👃', cat: 'body', en: ['nose'], th: ['จมูก'] },
+            { e: '👄', cat: 'body', en: ['mouth'], th: ['ปาก'] },
+            { e: '🦷', cat: 'body', en: ['tooth', 'teeth'], th: ['ฟัน'] },
+            { e: '👅', cat: 'body', en: ['tongue'], th: ['ลิ้น'] },
+            { e: '✋', cat: 'body', en: ['hand'], th: ['มือ'] },
+            { e: '☝️', cat: 'body', en: ['finger'], th: ['นิ้ว'] },
+            { e: '💪', cat: 'body', en: ['arm'], th: ['แขน'] },
+            { e: '🦵', cat: 'body', en: ['leg'], th: ['ขา'] },
+            { e: '🦶', cat: 'body', en: ['foot', 'feet'], th: ['เท้า'] },
+            { e: '😊', cat: 'body', en: ['happy', 'smile', 'face'], th: ['มีความสุข', 'ยิ้ม', 'หน้า'] },
+            { e: '😢', cat: 'body', en: ['sad', 'cry'], th: ['เศร้า', 'ร้องไห้'] },
+            { e: '😴', cat: 'body', en: ['sleep', 'sleepy'], th: ['นอนหลับ', 'ง่วง'] },
+            { e: '👦', cat: 'body', en: ['boy', 'brother', 'son'], th: ['เด็กชาย', 'พี่ชาย', 'น้องชาย'] },
+            { e: '👧', cat: 'body', en: ['girl', 'sister', 'daughter'], th: ['เด็กหญิง', 'พี่สาว', 'น้องสาว'] },
+            { e: '👶', cat: 'body', en: ['baby'], th: ['ทารก', 'เบบี๋'] },
+            { e: '👨', cat: 'body', en: ['father', 'dad', 'man'], th: ['พ่อ', 'ผู้ชาย'] },
+            { e: '👩', cat: 'body', en: ['mother', 'mom', 'woman'], th: ['แม่', 'ผู้หญิง'] },
+            { e: '👴', cat: 'body', en: ['grandfather', 'grandpa'], th: ['ปู่', 'ตา'] },
+            { e: '👵', cat: 'body', en: ['grandmother', 'grandma'], th: ['ย่า', 'ยาย'] },
+            { e: '👩‍🏫', cat: 'body', en: ['teacher'], th: ['ครู', 'คุณครู'] },
+            { e: '👨‍⚕️', cat: 'body', en: ['doctor', 'nurse'], th: ['หมอ', 'พยาบาล'] },
+            { e: '👮', cat: 'body', en: ['police'], th: ['ตำรวจ'] },
+            { e: '👨‍🌾', cat: 'body', en: ['farmer'], th: ['ชาวนา'] },
+            { e: '👨‍🍳', cat: 'body', en: ['chef', 'cook'], th: ['พ่อครัว', 'เชฟ'] },
+
+            // Nature
+            { e: '☀️', cat: 'nature', en: ['sun', 'sunny', 'hot'], th: ['พระอาทิตย์', 'แดด', 'ร้อน'] },
+            { e: '🌙', cat: 'nature', en: ['moon', 'night'], th: ['พระจันทร์', 'กลางคืน'] },
+            { e: '⭐', cat: 'nature', en: ['star'], th: ['ดาว', 'ดวงดาว'] },
+            { e: '☁️', cat: 'nature', en: ['cloud', 'sky'], th: ['เมฆ', 'ท้องฟ้า'] },
+            { e: '🌧️', cat: 'nature', en: ['rain', 'rainy'], th: ['ฝน'] },
+            { e: '🌈', cat: 'nature', en: ['rainbow'], th: ['รุ้ง', 'สายรุ้ง'] },
+            { e: '❄️', cat: 'nature', en: ['snow', 'cold'], th: ['หิมะ', 'หนาว'] },
+            { e: '🌳', cat: 'nature', en: ['tree'], th: ['ต้นไม้'] },
+            { e: '🌸', cat: 'nature', en: ['flower'], th: ['ดอกไม้'] },
+            { e: '🌹', cat: 'nature', en: ['rose'], th: ['กุหลาบ'] },
+            { e: '🍃', cat: 'nature', en: ['leaf'], th: ['ใบไม้'] },
+            { e: '⛰️', cat: 'nature', en: ['mountain'], th: ['ภูเขา'] },
+            { e: '🌊', cat: 'nature', en: ['sea', 'water', 'river'], th: ['ทะเล', 'แม่น้ำ'] },
+            { e: '🔥', cat: 'nature', en: ['fire'], th: ['ไฟ'] },
+            { e: '☂️', cat: 'nature', en: ['umbrella'], th: ['ร่ม'] },
+
+            // Vehicles
+            { e: '🚗', cat: 'vehicles', en: ['car'], th: ['รถ', 'รถยนต์'] },
+            { e: '🚌', cat: 'vehicles', en: ['bus'], th: ['รถบัส', 'รถเมล์'] },
+            { e: '🚐', cat: 'vehicles', en: ['van'], th: ['รถตู้'] },
+            { e: '🚕', cat: 'vehicles', en: ['taxi'], th: ['แท็กซี่'] },
+            { e: '🚓', cat: 'vehicles', en: ['police car'], th: ['รถตำรวจ'] },
+            { e: '🚑', cat: 'vehicles', en: ['ambulance'], th: ['รถพยาบาล'] },
+            { e: '🚒', cat: 'vehicles', en: ['fire truck'], th: ['รถดับเพลิง'] },
+            { e: '🚚', cat: 'vehicles', en: ['truck'], th: ['รถบรรทุก'] },
+            { e: '🚲', cat: 'vehicles', en: ['bike', 'bicycle'], th: ['จักรยาน'] },
+            { e: '🏍️', cat: 'vehicles', en: ['motorcycle'], th: ['มอเตอร์ไซค์'] },
+            { e: '🚂', cat: 'vehicles', en: ['train'], th: ['รถไฟ'] },
+            { e: '✈️', cat: 'vehicles', en: ['plane', 'airplane'], th: ['เครื่องบิน'] },
+            { e: '🚁', cat: 'vehicles', en: ['helicopter'], th: ['เฮลิคอปเตอร์'] },
+            { e: '🚀', cat: 'vehicles', en: ['rocket'], th: ['จรวด'] },
+            { e: '⛵', cat: 'vehicles', en: ['boat', 'ship'], th: ['เรือ'] },
+
+            // Clothes, Actions & Sports
+            { e: '👕', cat: 'clothes', en: ['shirt', 't-shirt'], th: ['เสื้อ'] },
+            { e: '👖', cat: 'clothes', en: ['pants', 'jeans'], th: ['กางเกง'] },
+            { e: '👗', cat: 'clothes', en: ['dress', 'skirt'], th: ['กระโปรง', 'ชุดเดรส'] },
+            { e: '🧦', cat: 'clothes', en: ['sock', 'socks'], th: ['ถุงเท้า'] },
+            { e: '👟', cat: 'clothes', en: ['shoe', 'shoes'], th: ['รองเท้า'] },
+            { e: '🧢', cat: 'clothes', en: ['cap', 'hat'], th: ['หมวก'] },
+            { e: '👓', cat: 'clothes', en: ['glasses'], th: ['แว่นตา'] },
+            { e: '⚽', cat: 'clothes', en: ['ball', 'football', 'soccer'], th: ['ลูกบอล', 'ฟุตบอล'] },
+            { e: '🏀', cat: 'clothes', en: ['basketball'], th: ['บาสเกตบอล'] },
+            { e: '🏃', cat: 'clothes', en: ['run', 'running'], th: ['วิ่ง'] },
+            { e: '🏊', cat: 'clothes', en: ['swim', 'swimming'], th: ['ว่ายน้ำ'] },
+            { e: '💃', cat: 'clothes', en: ['dance', 'dancing'], th: ['เต้น'] },
+            { e: '🎤', cat: 'clothes', en: ['sing'], th: ['ร้องเพลง'] },
+            { e: '✍️', cat: 'clothes', en: ['write'], th: ['เขียน'] },
+
+            // Shapes, Colors & Numbers
+            { e: '🔴', cat: 'shapes', en: ['red'], th: ['สีแดง', 'แดง'] },
+            { e: '🔵', cat: 'shapes', en: ['blue'], th: ['สีน้ำเงิน', 'สีฟ้า'] },
+            { e: '🟢', cat: 'shapes', en: ['green'], th: ['สีเขียว', 'เขียว'] },
+            { e: '🟡', cat: 'shapes', en: ['yellow'], th: ['สีเหลือง', 'เหลือง'] },
+            { e: '🟠', cat: 'shapes', en: ['orange'], th: ['สีส้ม'] },
+            { e: '🟣', cat: 'shapes', en: ['purple'], th: ['สีม่วง'] },
+            { e: '🩷', cat: 'shapes', en: ['pink'], th: ['สีชมพู'] },
+            { e: '⚫', cat: 'shapes', en: ['black'], th: ['สีดำ'] },
+            { e: '⚪', cat: 'shapes', en: ['white'], th: ['สีขาว'] },
+            { e: '🟤', cat: 'shapes', en: ['brown'], th: ['สีน้ำตาล'] },
+            { e: '❤️', cat: 'shapes', en: ['heart', 'love'], th: ['หัวใจ'] },
+            { e: '1️⃣', cat: 'shapes', en: ['one', '1'], th: ['หนึ่ง', '1'] },
+            { e: '2️⃣', cat: 'shapes', en: ['two', '2'], th: ['สอง', '2'] },
+            { e: '3️⃣', cat: 'shapes', en: ['three', '3'], th: ['สาม', '3'] },
+            { e: '4️⃣', cat: 'shapes', en: ['four', '4'], th: ['สี่', '4'] },
+            { e: '5️⃣', cat: 'shapes', en: ['five', '5'], th: ['ห้า', '5'] },
+            { e: '6️⃣', cat: 'shapes', en: ['six', '6'], th: ['หก', '6'] },
+            { e: '7️⃣', cat: 'shapes', en: ['seven', '7'], th: ['เจ็ด', '7'] },
+            { e: '8️⃣', cat: 'shapes', en: ['eight', '8'], th: ['แปด', '8'] },
+            { e: '9️⃣', cat: 'shapes', en: ['nine', '9'], th: ['เก้า', '9'] },
+            { e: '🔟', cat: 'shapes', en: ['ten', '10'], th: ['สิบ', '10'] }
+        ];
+
+        const VOCAB_TO_EMOJI_CAT = {
+            animals: 'animals',
+            fruits: 'food',
+            body: 'body',
+            classroom: 'school',
+            colors_numbers: 'shapes',
+            family_jobs: 'body',
+            vehicles_nature: 'vehicles',
+            actions: 'clothes',
+            custom_saved: 'shapes'
+        };
+
+        const DEFAULT_INSTRUCTIONS = {
+            matching: "โยงเส้นจับคู่ภาพกับคำศัพท์ภาษาอังกฤษให้ถูกต้อง (Match the pictures with the correct words.)",
+            missing: "เติมตัวอักษรภาษาอังกฤษที่หายไปให้เป็นคำศัพท์ที่สมบูรณ์ (Fill in the missing letters.)",
+            tracing: "ฝึกคัดลายมือตามรอยประและเขียนคำศัพท์ด้วยตนเอง (Trace and write the words neatly.)",
+            circle: "วงกลมล้อมรอบคำศัพท์ภาษาอังกฤษให้ตรงกับภาพ (Circle the correct word for each picture.)",
+            scramble: "เรียงตัวอักษรใหม่ให้เป็นคำศัพท์ภาษาอังกฤษที่ถูกต้อง (Unscramble the letters and write the word.)",
+            readdraw: "อ่านคำศัพท์/วลีภาษาอังกฤษ แล้ววาดภาพและระบายสีให้สวยงาม (Read, draw, and color the picture.)"
+        };
+
+        // ==========================================
+        // 3. APPLICATION STATE
+        // ==========================================
+        let state = {
+            template: 'matching', // matching | missing | tracing | circle | scramble | readdraw
+            category: 'animals',
+            itemCount: 6,
+            showThaiHint: true,
+            showWordBank: true,
+            missingMode: 'vowel', // vowel | first | random
+            readDrawPhraseMode: false, // false = single word ("apple"), true = color phrase ("A red apple")
+            isAnswerKey: false,
+            isBWMode: false,
+            words: [],
+            displayItems: [],
+            shuffledRight: [],
+            circleChoices: {},
+            missingMasks: {},
+            scrambledMap: {},
+            // Smart Emoji Picker state
+            selectedEmoji: '⭐',
+            manualEmojiSelected: false,
+            activeEmojiCat: 'animals',
+            emojiSearchQuery: '',
+            isEmojiPickerOpen: false
+        };
+
+        // ==========================================
+        // 4. INITIALIZATION & LOCAL STORAGE
+        // ==========================================
+        window.onload = function () {
+            loadSavedCustomSetFromStorage();
+            loadCategory('animals');
+            setTemplate('matching');
+            adjustPreviewScale();
+            window.addEventListener('resize', adjustPreviewScale);
+            lucide.createIcons();
+
+            // Close emoji picker when clicking outside
+            document.addEventListener('click', function (e) {
+                if (!state.isEmojiPickerOpen) return;
+                const popover = document.getElementById('emoji-picker-popover');
+                const anchor = document.getElementById('emoji-picker-anchor');
+                if (popover && anchor && !popover.contains(e.target) && !anchor.contains(e.target)) {
+                    closeEmojiPicker();
+                }
+            });
+        };
+
+        function loadSavedCustomSetFromStorage() {
+            try {
+                const raw = localStorage.getItem('kru_ws_custom_vocab_v1');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length >= 2) {
+                        VOCAB_DB.custom_saved.words = parsed;
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function saveCustomSetToStorage() {
+            try {
+                const copy = state.words.map(w => ({ ...w }));
+                localStorage.setItem('kru_ws_custom_vocab_v1', JSON.stringify(copy));
+                VOCAB_DB.custom_saved.words = copy;
+                showToast('💾 บันทึกชุดคำศัพท์ลงในเครื่องเรียบร้อยแล้ว!', 'emerald');
+            } catch (e) {
+                showToast('ไม่สามารถบันทึกในเบราว์เซอร์นี้ได้', 'amber');
+            }
+        }
+
+        function adjustPreviewScale() {
+            const container = document.getElementById('preview-container');
+            const wrapper = document.getElementById('preview-wrapper');
+            if (!container || !wrapper) return;
+
+            const a4WidthPx = 794; // 210mm at 96dpi
+            const availableWidth = container.clientWidth - 32;
+            if (availableWidth < a4WidthPx) {
+                const scale = Math.max(0.36, availableWidth / a4WidthPx);
+                wrapper.style.transform = `scale(${scale})`;
+                wrapper.style.marginBottom = `-${(1 - scale) * 1123}px`;
+            } else {
+                wrapper.style.transform = 'scale(1)';
+                wrapper.style.marginBottom = '0px';
+            }
+        }
+
+        // ==========================================
+        // 5. TEMPLATE & OPTIONS MANAGEMENT
+        // ==========================================
+        function setTemplate(tpl) {
+            state.template = tpl;
+
+            document.querySelectorAll('.tpl-btn').forEach(btn => {
+                const active = btn.getAttribute('data-tpl') === tpl;
+                btn.className = active
+                    ? "tpl-btn flex flex-col items-start p-2.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/80 text-indigo-950 text-left shadow-2xs transition"
+                    : "tpl-btn flex flex-col items-start p-2.5 rounded-xl border-2 border-slate-200 hover:border-indigo-300 bg-white text-slate-800 text-left transition";
+            });
+
+            document.getElementById('input-instruction').value = DEFAULT_INSTRUCTIONS[tpl];
+            updateHeader();
+            renderSubOptions();
+            prepareWorksheetData();
+            renderWorksheet();
+        }
+
+        function renderSubOptions() {
+            const box = document.getElementById('sub-options');
+            let html = `
+                <label class="flex items-center justify-between cursor-pointer">
+                    <span class="text-slate-700 font-medium">แสดงคำแปลภาษาไทยกำกับ</span>
+                    <input type="checkbox" ${state.showThaiHint ? 'checked' : ''} onchange="state.showThaiHint = this.checked; renderWorksheet();" class="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4">
+                </label>
+            `;
+
+            if (state.template === 'missing') {
+                html += `
+                    <label class="flex items-center justify-between cursor-pointer pt-1.5 border-t border-slate-200">
+                        <span class="text-slate-700 font-medium">แสดงกล่องคำศัพท์ช่วย (Word Bank)</span>
+                        <input type="checkbox" ${state.showWordBank ? 'checked' : ''} onchange="state.showWordBank = this.checked; renderWorksheet();" class="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4">
+                    </label>
+                    <div class="flex items-center justify-between pt-1.5 border-t border-slate-200">
+                        <span class="text-slate-700 font-medium">ตำแหน่งที่เว้นว่าง:</span>
+                        <select onchange="state.missingMode = this.value; generateMissingMasks(); renderWorksheet();" class="bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs font-semibold">
+                            <option value="vowel" ${state.missingMode === 'vowel' ? 'selected' : ''}>สระ (a, e, i, o, u)</option>
+                            <option value="first" ${state.missingMode === 'first' ? 'selected' : ''}>อักษรตัวแรก (_at)</option>
+                            <option value="random" ${state.missingMode === 'random' ? 'selected' : ''}>สุ่มตัวอักษร 1–2 ตัว</option>
+                        </select>
+                    </div>
+                `;
+            } else if (state.template === 'scramble') {
+                html += `
+                    <label class="flex items-center justify-between cursor-pointer pt-1.5 border-t border-slate-200">
+                        <span class="text-slate-700 font-medium">แสดงกล่องคำศัพท์ช่วย (Word Bank)</span>
+                        <input type="checkbox" ${state.showWordBank ? 'checked' : ''} onchange="state.showWordBank = this.checked; renderWorksheet();" class="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4">
+                    </label>
+                `;
+            } else if (state.template === 'readdraw') {
+                html += `
+                    <label class="flex items-center justify-between cursor-pointer pt-1.5 border-t border-slate-200">
+                        <span class="text-slate-700 font-medium">ใช้วลีบอกสี/ลักษณะ (เช่น "A red apple")</span>
+                        <input type="checkbox" ${state.readDrawPhraseMode ? 'checked' : ''} onchange="state.readDrawPhraseMode = this.checked; renderWorksheet();" class="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4">
+                    </label>
+                `;
+            }
+
+            box.innerHTML = html;
+        }
+
+        function loadCategory(catKey) {
+            state.category = catKey;
+            const catObj = VOCAB_DB[catKey] || VOCAB_DB.animals;
+            state.words = catObj.words.map(w => ({ ...w }));
+            document.getElementById('ws-category-tag').textContent = `Topic: ${catObj.topicLabel.split(' (')[0]}`;
+            renderWordEditor();
+            prepareWorksheetData();
+            renderWorksheet();
+        }
+
+        function setItemCount(val) {
+            state.itemCount = parseInt(val, 10);
+            prepareWorksheetData();
+            renderWorksheet();
+        }
+
+        function updateHeader() {
+            const title = document.getElementById('input-title').value.trim() || 'English Worksheet';
+            const grade = document.getElementById('input-grade').value;
+            const school = document.getElementById('input-school').value.trim();
+            const instruction = document.getElementById('input-instruction').value.trim();
+
+            document.getElementById('ws-title').textContent = title;
+            document.getElementById('ws-grade').textContent = grade;
+            document.getElementById('ws-school').textContent = school;
+            document.getElementById('ws-school').style.display = school ? 'block' : 'none';
+            document.getElementById('ws-instruction').textContent = instruction;
+        }
+
+        // ==========================================
+        // 6. WORD POOL & SMART EMOJI PICKER
+        // ==========================================
+        function renderWordEditor() {
+            const container = document.getElementById('word-list-container');
+            const activeCount = state.words.filter(w => w.active).length;
+            document.getElementById('selected-count-badge').textContent = activeCount;
+
+            container.innerHTML = state.words.map((w, idx) => `
+                <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl border ${w.active ? 'bg-white border-indigo-200 shadow-2xs' : 'bg-slate-100 border-slate-200 opacity-55'} text-xs transition">
+                    <label class="flex items-center gap-1.5 cursor-pointer truncate flex-1">
+                        <input type="checkbox" ${w.active ? 'checked' : ''} onchange="toggleWordActive(${idx})" class="rounded text-indigo-600 w-3.5 h-3.5">
+                        <span class="text-base leading-none">${w.emoji}</span>
+                        <span class="font-bold text-slate-800 truncate">${w.en}</span>
+                        <span class="text-slate-400 text-[11px] truncate">(${w.th})</span>
+                    </label>
+                </div>
+            `).join('');
+        }
+
+        function toggleWordActive(index) {
+            const activeCount = state.words.filter(w => w.active).length;
+            if (state.words[index].active && activeCount <= 2) {
+                showToast('ต้องเลือกคำศัพท์อย่างน้อย 2 คำครับ', 'amber');
+                renderWordEditor();
+                return;
+            }
+            state.words[index].active = !state.words[index].active;
+            renderWordEditor();
+            prepareWorksheetData();
+            renderWorksheet();
+        }
+
+        function selectAllWords() {
+            state.words.forEach(w => w.active = true);
+            renderWordEditor();
+            prepareWorksheetData();
+            renderWorksheet();
+        }
+
+        function toggleAddWordForm() {
+            const form = document.getElementById('add-word-form');
+            const isOpening = form.classList.contains('hidden');
+            form.classList.toggle('hidden');
+            document.getElementById('custom-word-error').classList.add('hidden');
+            closeEmojiPicker();
+
+            if (isOpening) {
+                state.manualEmojiSelected = false;
+                const mappedCat = VOCAB_TO_EMOJI_CAT[state.category] || 'animals';
+                state.activeEmojiCat = mappedCat;
+                const firstEmoji = EMOJI_DB.find(item => item.cat === mappedCat);
+                setSelectedEmoji(firstEmoji ? firstEmoji.e : '⭐', false);
+                document.getElementById('emoji-auto-badge').classList.add('hidden');
+                document.getElementById('custom-en').focus();
+            }
+        }
+
+        function setSelectedEmoji(emojiChar, isManual) {
+            state.selectedEmoji = emojiChar;
+            if (typeof isManual === 'boolean') state.manualEmojiSelected = isManual;
+            document.getElementById('selected-emoji-display').textContent = emojiChar;
+        }
+
+        function getSuggestedEmojis(enText, thText, limit = 8) {
+            const enQ = (enText || '').trim().toLowerCase();
+            const thQ = (thText || '').trim().toLowerCase();
+
+            if (!enQ && !thQ) {
+                const targetCat = VOCAB_TO_EMOJI_CAT[state.category] || 'animals';
+                return EMOJI_DB.filter(item => item.cat === targetCat).slice(0, limit);
+            }
+
+            const scored = [];
+            EMOJI_DB.forEach(item => {
+                let score = 0;
+                if (enQ) {
+                    for (const tag of item.en) {
+                        if (tag === enQ) score = Math.max(score, 100);
+                        else if (tag.startsWith(enQ)) score = Math.max(score, 82);
+                        else if (enQ.startsWith(tag) && tag.length >= 3) score = Math.max(score, 72);
+                        else if (tag.includes(enQ) && enQ.length >= 2) score = Math.max(score, 52);
+                    }
+                }
+                if (thQ) {
+                    for (const tag of item.th) {
+                        if (tag === thQ) score = Math.max(score, 100);
+                        else if (tag.startsWith(thQ)) score = Math.max(score, 85);
+                        else if (thQ.includes(tag) && tag.length >= 2) score = Math.max(score, 75);
+                        else if (tag.includes(thQ) && thQ.length >= 2) score = Math.max(score, 55);
+                    }
+                }
+                if (score > 0) scored.push({ item, score });
+            });
+
+            scored.sort((a, b) => b.score - a.score);
+            const results = scored.slice(0, limit).map(s => s.item);
+            if (results.length === 0) {
+                const targetCat = VOCAB_TO_EMOJI_CAT[state.category] || 'animals';
+                return EMOJI_DB.filter(item => item.cat === targetCat).slice(0, limit);
+            }
+            return results;
+        }
+
+        function handleCustomWordInput() {
+            const enVal = document.getElementById('custom-en').value;
+            const thVal = document.getElementById('custom-th').value;
+            const badge = document.getElementById('emoji-auto-badge');
+
+            if (!enVal.trim() && !thVal.trim()) {
+                state.manualEmojiSelected = false;
+                badge.classList.add('hidden');
+            }
+
+            const suggestions = getSuggestedEmojis(enVal, thVal, 8);
+            if (!state.manualEmojiSelected && (enVal.trim() || thVal.trim()) && suggestions.length > 0) {
+                setSelectedEmoji(suggestions[0].e, false);
+                badge.classList.remove('hidden');
+            }
+
+            if (state.isEmojiPickerOpen) {
+                renderEmojiSuggestions();
+            }
+        }
+
+        function toggleEmojiPicker(e) {
+            if (e) e.stopPropagation();
+            if (state.isEmojiPickerOpen) closeEmojiPicker();
+            else openEmojiPicker();
+        }
+
+        function openEmojiPicker() {
+            state.isEmojiPickerOpen = true;
+            state.emojiSearchQuery = '';
+            document.getElementById('emoji-search-input').value = '';
+            document.getElementById('emoji-picker-popover').classList.remove('hidden');
+            renderEmojiSuggestions();
+            renderEmojiCategoryTabs();
+            renderEmojiGrid();
+        }
+
+        function closeEmojiPicker() {
+            state.isEmojiPickerOpen = false;
+            const pop = document.getElementById('emoji-picker-popover');
+            if (pop) pop.classList.add('hidden');
+        }
+
+        function renderEmojiSuggestions() {
+            const enVal = document.getElementById('custom-en').value.trim();
+            const thVal = document.getElementById('custom-th').value.trim();
+            document.getElementById('emoji-suggest-hint').textContent = (enVal || thVal) ? `จาก "${enVal || thVal}"` : 'ตามหมวดหมู่';
+
+            const suggestions = getSuggestedEmojis(enVal, thVal, 8);
+            document.getElementById('emoji-suggestions-row').innerHTML = suggestions.map(item => `
+                <button type="button" onclick="selectEmojiFromPicker('${item.e}')" title="${item.en[0]} (${item.th[0]})"
+                    class="w-8 h-8 shrink-0 flex items-center justify-center text-lg rounded-lg border ${state.selectedEmoji === item.e ? 'border-indigo-600 bg-indigo-100' : 'border-transparent hover:bg-white hover:border-indigo-200'} transition">
+                    ${item.e}
+                </button>
+            `).join('');
+        }
+
+        function renderEmojiCategoryTabs() {
+            document.getElementById('emoji-cat-tabs').innerHTML = EMOJI_CATEGORIES.map(cat => `
+                <button type="button" onclick="setEmojiCategory('${cat.id}')" title="${cat.label}"
+                    class="flex-1 py-1 rounded-lg text-sm flex items-center justify-center transition ${state.activeEmojiCat === cat.id && !state.emojiSearchQuery ? 'bg-indigo-100 ring-1 ring-indigo-300' : 'hover:bg-slate-100 opacity-75'}">
+                    ${cat.icon}
+                </button>
+            `).join('');
+        }
+
+        function setEmojiCategory(catId) {
+            state.activeEmojiCat = catId;
+            state.emojiSearchQuery = '';
+            document.getElementById('emoji-search-input').value = '';
+            renderEmojiCategoryTabs();
+            renderEmojiGrid();
+        }
+
+        function handleEmojiSearch(val) {
+            state.emojiSearchQuery = val.trim();
+            renderEmojiCategoryTabs();
+            renderEmojiGrid();
+        }
+
+        function renderEmojiGrid() {
+            const gridEl = document.getElementById('emoji-grid');
+            const q = state.emojiSearchQuery.toLowerCase();
+            let list = [];
+
+            if (q) {
+                const hasRawEmoji = /\p{Emoji}/u.test(q) && !/^[a-z0-9\s]+$/i.test(q) && !/^[\u0E00-\u0E7F\s]+$/.test(q);
+                list = EMOJI_DB.filter(item =>
+                    item.e === q ||
+                    item.en.some(t => t.includes(q)) ||
+                    item.th.some(t => t.includes(q))
+                );
+                if (list.length === 0 && hasRawEmoji) {
+                    const pasted = Array.from(state.emojiSearchQuery)[0];
+                    gridEl.innerHTML = `
+                        <div class="col-span-8 flex items-center justify-between p-2 bg-slate-50 rounded-xl text-xs">
+                            <span>ใช้อีโมจิที่วางเอง:</span>
+                            <button type="button" onclick="selectEmojiFromPicker('${pasted}')" class="px-3 py-1 bg-indigo-600 text-white rounded-lg font-bold">${pasted} เลือก</button>
+                        </div>
+                    `;
+                    return;
+                }
+            } else {
+                list = EMOJI_DB.filter(item => item.cat === state.activeEmojiCat);
+            }
+
+            if (list.length === 0) {
+                gridEl.innerHTML = `<div class="col-span-8 text-center py-4 text-xs text-slate-400">ไม่พบไอคอน (สามารถวางอีโมจิในช่องค้นหาได้เลย)</div>`;
+                return;
+            }
+
+            gridEl.innerHTML = list.map(item => `
+                <button type="button" onclick="selectEmojiFromPicker('${item.e}')" title="${item.en[0]} (${item.th[0]})"
+                    class="h-8 flex items-center justify-center text-lg rounded-lg ${state.selectedEmoji === item.e ? 'bg-indigo-100 ring-1 ring-indigo-500' : 'hover:bg-slate-100'} transition">
+                    ${item.e}
+                </button>
+            `).join('');
+        }
+
+        function selectEmojiFromPicker(emojiChar) {
+            setSelectedEmoji(emojiChar, true);
+            document.getElementById('emoji-auto-badge').classList.add('hidden');
+            closeEmojiPicker();
+        }
+
+        function addCustomWord() {
+            const enInput = document.getElementById('custom-en');
+            const thInput = document.getElementById('custom-th');
+            const errBox = document.getElementById('custom-word-error');
+
+            const en = enInput.value.trim().toLowerCase().replace(/[^a-z\s-]/g, '');
+            const th = thInput.value.trim() || '-';
+            const emoji = state.selectedEmoji || '⭐';
+
+            if (!en || en.length < 2) {
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            errBox.classList.add('hidden');
+            state.words.unshift({
+                id: 'custom_' + Date.now(),
+                en: en,
+                th: th,
+                colorPhrase: `A nice ${en}`,
+                emoji: emoji,
+                active: true
+            });
+
+            enInput.value = '';
+            thInput.value = '';
+            state.manualEmojiSelected = false;
+            document.getElementById('add-word-form').classList.add('hidden');
+            closeEmojiPicker();
+
+            renderWordEditor();
+            prepareWorksheetData();
+            renderWorksheet();
+            showToast(`เพิ่มคำศัพท์ "${en}" เข้าใบงานแล้ว!`, 'emerald');
+        }
+
+        // ==========================================
+        // 7. DATA PREPARATION & SHUFFLING
+        // ==========================================
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function scrambleString(word) {
+            const clean = word.replace(/\s+/g, '');
+            if (clean.length <= 1) return clean.split('');
+            let chars = clean.split('');
+            for (let attempt = 0; attempt < 8; attempt++) {
+                chars = shuffleArray(chars);
+                if (chars.join('') !== clean) break;
+            }
+            if (chars.join('') === clean && chars.length >= 2) {
+                [chars[0], chars[chars.length - 1]] = [chars[chars.length - 1], chars[0]];
+            }
+            return chars;
+        }
+
+        function prepareWorksheetData() {
+            const activePool = state.words.filter(w => w.active);
+            const count = Math.min(state.itemCount, activePool.length);
+            state.displayItems = activePool.slice(0, count);
+
+            document.getElementById('ws-max-score').textContent = state.displayItems.length;
+
+            // 1. Matching Shuffled Right Column
+            state.shuffledRight = shuffleArray(state.displayItems);
+            if (state.displayItems.length > 1 && state.shuffledRight.every((it, idx) => it.id === state.displayItems[idx].id)) {
+                [state.shuffledRight[0], state.shuffledRight[1]] = [state.shuffledRight[1], state.shuffledRight[0]];
+            }
+
+            // 2. Missing Letter Masks
+            generateMissingMasks();
+
+            // 3. Circle Choices (1 correct + 2 distractors)
+            state.circleChoices = {};
+            const allWordsInCat = state.words.map(w => w.en);
+            state.displayItems.forEach(item => {
+                let distractors = shuffleArray(allWordsInCat.filter(w => w !== item.en)).slice(0, 2);
+                const fallbacks = ['apple', 'book', 'star', 'cat'];
+                for (const fb of fallbacks) {
+                    if (distractors.length >= 2) break;
+                    if (fb !== item.en && !distractors.includes(fb)) distractors.push(fb);
+                }
+                state.circleChoices[item.id] = shuffleArray([item.en, ...distractors]);
+            });
+
+            // 4. Scrambled Letters
+            state.scrambledMap = {};
+            state.displayItems.forEach(item => {
+                state.scrambledMap[item.id] = scrambleString(item.en);
+            });
+        }
+
+        function generateMissingMasks() {
+            state.missingMasks = {};
+            const vowels = ['a', 'e', 'i', 'o', 'u'];
+
+            state.displayItems.forEach(item => {
+                const chars = item.en.split('');
+                const mask = new Array(chars.length).fill(false);
+
+                if (state.missingMode === 'first') {
+                    mask[0] = true;
+                } else if (state.missingMode === 'vowel') {
+                    let count = 0;
+                    chars.forEach((ch, idx) => {
+                        if (vowels.includes(ch.toLowerCase()) && count < 2) {
+                            mask[idx] = true;
+                            count++;
+                        }
+                    });
+                    if (count === 0 && chars.length > 1) mask[1] = true;
+                } else {
+                    const validIndices = chars.map((c, idx) => c !== ' ' ? idx : -1).filter(i => i !== -1);
+                    const numBlanks = validIndices.length <= 3 ? 1 : 2;
+                    shuffleArray(validIndices).slice(0, numBlanks).forEach(idx => mask[idx] = true);
+                }
+                state.missingMasks[item.id] = mask;
+            });
+        }
+
+        function shuffleWorksheet() {
+            const active = shuffleArray(state.words.filter(w => w.active));
+            const inactive = state.words.filter(w => !w.active);
+            state.words = [...active, ...inactive];
+            renderWordEditor();
+            prepareWorksheetData();
+            renderWorksheet();
+            showToast('🎲 สุ่มลำดับข้อและตัวเลือกใหม่แล้ว!');
+        }
+
+        // ==========================================
+        // 8. RENDER 6 WORKSHEET TEMPLATES ON A4
+        // ==========================================
+        function renderWorksheet() {
+            const body = document.getElementById('ws-body');
+            const items = state.displayItems;
+
+            if (state.template === 'matching') renderMatchingTemplate(body, items);
+            else if (state.template === 'missing') renderMissingTemplate(body, items);
+            else if (state.template === 'tracing') renderTracingTemplate(body, items);
+            else if (state.template === 'circle') renderCircleTemplate(body, items);
+            else if (state.template === 'scramble') renderScrambleTemplate(body, items);
+            else if (state.template === 'readdraw') renderReadDrawTemplate(body, items);
+        }
+
+        // Helper: Optional Word Bank Box
+        function buildWordBankHtml(items, isTen) {
+            if (!state.showWordBank) return '';
+            const shuffledWords = shuffleArray(items).map(i => i.en);
+            return `
+                <div class="${isTen ? 'mb-2 p-2' : 'mb-3 p-2.5'} rounded-2xl border-2 border-dashed border-slate-500 bg-slate-50 text-center shrink-0">
+                    <div class="ws-font-en text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">Word Bank (กล่องคำศัพท์ช่วยสะกด)</div>
+                    <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                        ${shuffledWords.map(w => `<span class="ws-font-en ${isTen ? 'text-sm' : 'text-lg'} font-extrabold text-slate-800 px-2.5 py-0.5 bg-white rounded-lg border border-slate-300">${w}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- 1. MATCHING (โยงเส้นจับคู่) ---
+        function renderMatchingTemplate(container, items) {
+            const isTen = items.length >= 10;
+            const isEight = items.length >= 8;
+            const rowPy = isTen ? 'py-0.5' : (isEight ? 'py-1' : (items.length === 6 ? 'py-2' : 'py-3'));
+            const boxPy = isTen ? 'py-1' : (isEight ? 'py-1.5' : 'py-2');
+            const iconSize = isTen ? 'text-3xl' : (isEight ? 'text-4xl' : 'text-5xl');
+            const wordSize = isTen ? 'text-xl' : 'text-2xl';
+
+            const rowsHtml = items.map((leftItem, idx) => {
+                const rightItem = state.shuffledRight[idx];
+                return `
+                    <div class="grid grid-cols-12 items-center ${rowPy}">
+                        <div class="col-span-5 flex items-center justify-between bg-slate-50 border-2 border-slate-800 rounded-2xl px-3 ${boxPy}">
+                            <div class="flex items-center gap-2.5">
+                                <span class="ws-font-en font-bold text-slate-400 text-sm">${idx + 1}.</span>
+                                <span class="${iconSize} leading-none select-none">${leftItem.emoji}</span>
+                                ${state.showThaiHint ? `<span class="ws-font-th text-xs sm:text-sm font-bold text-slate-700">${leftItem.th}</span>` : ''}
+                            </div>
+                            <div id="left-dot-${leftItem.id}" class="w-3.5 h-3.5 rounded-full bg-slate-900 border-2 border-white ring-2 ring-slate-900 shrink-0"></div>
+                        </div>
+
+                        <div class="col-span-2"></div>
+
+                        <div class="col-span-5 flex items-center justify-between bg-white border-2 border-slate-800 rounded-2xl px-3 ${boxPy}">
+                            <div id="right-dot-${rightItem.id}" class="w-3.5 h-3.5 rounded-full bg-slate-900 border-2 border-white ring-2 ring-slate-900 shrink-0"></div>
+                            <span class="ws-font-en ${wordSize} font-extrabold text-slate-900 tracking-wide pr-2">${rightItem.en}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <div id="matching-area" class="relative w-full flex flex-col justify-around h-full py-0.5">
+                    <svg id="matching-svg" class="answer-highlight absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+                    ${rowsHtml}
+                </div>
+            `;
+
+            if (state.isAnswerKey) {
+                requestAnimationFrame(drawMatchingAnswerLines);
+            }
+        }
+
+        function drawMatchingAnswerLines() {
+            const area = document.getElementById('matching-area');
+            const svg = document.getElementById('matching-svg');
+            if (!area || !svg) return;
+
+            const areaRect = area.getBoundingClientRect();
+            const scale = areaRect.width / area.offsetWidth || 1;
+
+            let lines = '';
+            state.displayItems.forEach(item => {
+                const lDot = document.getElementById(`left-dot-${item.id}`);
+                const rDot = document.getElementById(`right-dot-${item.id}`);
+                if (!lDot || !rDot) return;
+
+                const lRect = lDot.getBoundingClientRect();
+                const rRect = rDot.getBoundingClientRect();
+
+                const x1 = (lRect.left + lRect.width / 2 - areaRect.left) / scale;
+                const y1 = (lRect.top + lRect.height / 2 - areaRect.top) / scale;
+                const x2 = (rRect.left + rRect.width / 2 - areaRect.left) / scale;
+                const y2 = (rRect.top + rRect.height / 2 - areaRect.top) / scale;
+
+                lines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-dasharray="6,3" />`;
+            });
+            svg.innerHTML = lines;
+        }
+
+        // --- 2. MISSING LETTERS (เติมอักษรที่หาย) ---
+        function renderMissingTemplate(container, items) {
+            const isTen = items.length >= 10;
+            const wordBankHtml = buildWordBankHtml(items, isTen);
+            const gridCols = items.length >= 6 ? (isTen ? 'grid-cols-2 gap-2' : 'grid-cols-2 gap-3') : 'grid-cols-1 gap-3';
+
+            const cardsHtml = items.map((item, idx) => {
+                const mask = state.missingMasks[item.id] || [];
+                const charsHtml = item.en.split('').map((ch, cIdx) => {
+                    if (ch === ' ') return `<span class="w-3"></span>`;
+                    if (mask[cIdx]) {
+                        return state.isAnswerKey
+                            ? `<span class="answer-highlight inline-flex items-center justify-center ${isTen ? 'w-6 h-8 text-lg' : 'w-8 h-10 text-2xl'} border-b-4 border-red-600 bg-red-50 rounded-t-lg font-black text-red-600 mx-0.5">${ch}</span>`
+                            : `<span class="inline-flex items-center justify-center ${isTen ? 'w-6 h-8 text-lg' : 'w-8 h-10 text-2xl'} border-b-4 border-slate-800 bg-slate-100 rounded-t-lg font-black text-transparent mx-0.5">_</span>`;
+                    }
+                    return `<span class="inline-flex items-center justify-center ${isTen ? 'w-5 h-8 text-lg' : 'w-6 h-10 text-2xl'} font-extrabold text-slate-900 mx-0.5">${ch}</span>`;
+                }).join('');
+
+                return `
+                    <div class="flex items-center gap-2 ${isTen ? 'p-2' : 'p-3'} rounded-2xl border-2 border-slate-800 bg-white">
+                        <div class="flex flex-col items-center justify-center ${isTen ? 'w-14' : 'w-20'} shrink-0">
+                            <span class="${isTen ? 'text-3xl' : 'text-5xl'} leading-none">${item.emoji}</span>
+                            ${state.showThaiHint ? `<span class="ws-font-th text-[11px] font-bold text-slate-600 mt-1 text-center leading-tight">${idx + 1}. ${item.th}</span>` : `<span class="ws-font-en text-xs font-bold text-slate-400 mt-1">#${idx + 1}</span>`}
+                        </div>
+                        <div class="flex-1 flex flex-wrap items-center justify-center ws-font-en">
+                            ${charsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <div class="flex flex-col justify-between h-full">
+                    ${wordBankHtml}
+                    <div class="grid ${gridCols} my-auto">
+                        ${cardsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- 3. TRACING & HANDWRITING (คัดลายมือเส้นประ 4 เส้น) ---
+        function renderTracingTemplate(container, items) {
+            const isTen = items.length >= 10;
+            const isEight = items.length >= 8;
+            const rowPad = isTen ? 'py-1 px-2.5' : (isEight ? 'py-1.5 px-3' : (items.length === 6 ? 'py-2.5 px-3.5' : 'py-3.5 px-4'));
+            const iconSize = isTen ? 'text-2xl' : (isEight ? 'text-3xl' : 'text-4xl');
+            const lineClass = (isTen || isEight) ? 'four-lines four-lines-compact' : 'four-lines';
+
+            const rowsHtml = items.map((item, idx) => {
+                const traceCls = state.isAnswerKey ? 'trace-word trace-word-answer answer-highlight' : 'trace-word';
+                const secondModel = item.en.length <= 7
+                    ? `<span class="${traceCls} opacity-75">${item.en}</span>`
+                    : '';
+                const freehandKey = state.isAnswerKey
+                    ? `<span class="trace-word trace-word-answer answer-highlight">${item.en}</span>`
+                    : '';
+
+                return `
+                    <div class="flex items-center gap-3 ${rowPad} rounded-2xl border border-slate-300 bg-white">
+                        <div class="w-28 shrink-0 flex items-center gap-1.5">
+                            <span class="ws-font-en text-xs font-bold text-slate-400">${idx + 1}.</span>
+                            <span class="${iconSize} leading-none">${item.emoji}</span>
+                            ${state.showThaiHint ? `<span class="ws-font-th text-xs font-bold text-slate-700 truncate">${item.th}</span>` : ''}
+                        </div>
+                        <div class="${lineClass} flex-1 flex items-start justify-between px-3">
+                            <span class="${traceCls}">${item.en}</span>
+                            ${secondModel}
+                            <span class="min-w-[85px] text-right">${freehandKey}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <div class="flex flex-col justify-around h-full space-y-1">
+                    ${rowsHtml}
+                </div>
+            `;
+        }
+
+        // --- 4. CIRCLE THE CORRECT WORD (วงกลมคำศัพท์) ---
+        function renderCircleTemplate(container, items) {
+            const isTen = items.length >= 10;
+            const isEight = items.length >= 8;
+            const iconSize = isTen ? 'text-4xl' : (isEight ? 'text-5xl' : 'text-6xl');
+            const cardPad = isTen ? 'p-2' : (isEight ? 'p-2.5' : 'p-3.5');
+            const gridGap = isTen ? 'gap-2' : 'gap-3';
+            const pillCls = isTen ? 'text-sm px-2.5 py-0.5' : 'text-lg px-3 py-0.5';
+
+            const cardsHtml = items.map((item, idx) => {
+                const choices = state.circleChoices[item.id] || [item.en];
+                const choicesHtml = choices.map(ch => {
+                    if (state.isAnswerKey && ch === item.en) {
+                        return `<span class="answer-highlight ${pillCls} rounded-full border-2 border-red-600 bg-red-50 text-red-600 font-black">${ch}</span>`;
+                    }
+                    return `<span class="${pillCls} rounded-full border border-slate-400 bg-slate-50 text-slate-900 font-extrabold">${ch}</span>`;
+                }).join('');
+
+                return `
+                    <div class="border-2 border-slate-800 rounded-2xl ${cardPad} flex flex-col items-center justify-between bg-white relative">
+                        <span class="absolute top-1.5 left-2.5 ws-font-en text-xs font-bold text-slate-400">${idx + 1}.</span>
+                        <div class="my-0.5 flex flex-col items-center">
+                            <span class="${iconSize} leading-none">${item.emoji}</span>
+                            ${state.showThaiHint ? `<span class="ws-font-th text-xs font-bold text-slate-600 mt-1">${item.th}</span>` : ''}
+                        </div>
+                        <div class="ws-font-en flex flex-wrap items-center justify-center gap-1.5 mt-1.5 w-full pt-1.5 border-t border-dashed border-slate-200">
+                            ${choicesHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <div class="grid grid-cols-2 ${gridGap} h-full content-around">
+                    ${cardsHtml}
+                </div>
+            `;
+        }
+
+        // --- 5. WORD SCRAMBLE (สลับตัวอักษร) ---
+        function renderScrambleTemplate(container, items) {
+            const isTen = items.length >= 10;
+            const isEight = items.length >= 8;
+            const wordBankHtml = buildWordBankHtml(items, isTen);
+            const gridCols = items.length >= 6 ? (isTen ? 'grid-cols-2 gap-2' : 'grid-cols-2 gap-3') : 'grid-cols-1 gap-3';
+
+            const cardsHtml = items.map((item, idx) => {
+                const tiles = state.scrambledMap[item.id] || item.en.split('');
+                const tilesHtml = tiles.map(ch => `
+                    <span class="inline-flex items-center justify-center ${isTen ? 'w-6 h-6 text-sm' : 'w-7 h-7 text-base'} rounded-lg border border-slate-400 bg-slate-100 ws-font-en font-black text-slate-800">${ch}</span>
+                `).join('');
+
+                const answerLine = state.isAnswerKey
+                    ? `<div class="answer-highlight w-full border-b-2 border-red-600 text-center ws-font-en ${isTen ? 'text-lg' : 'text-xl'} font-black text-red-600 mt-1.5">${item.en}</div>`
+                    : `<div class="w-full border-b-2 border-dotted border-slate-700 h-6 mt-2"></div>`;
+
+                return `
+                    <div class="flex items-center gap-3 ${isTen ? 'p-2' : (isEight ? 'p-2.5' : 'p-3.5')} rounded-2xl border-2 border-slate-800 bg-white">
+                        <div class="flex flex-col items-center justify-center ${isTen ? 'w-14' : 'w-18'} shrink-0">
+                            <span class="${isTen ? 'text-3xl' : 'text-5xl'} leading-none">${item.emoji}</span>
+                            ${state.showThaiHint ? `<span class="ws-font-th text-[11px] font-bold text-slate-600 mt-1 text-center leading-tight">${idx + 1}. ${item.th}</span>` : `<span class="ws-font-en text-xs font-bold text-slate-400 mt-1">#${idx + 1}</span>`}
+                        </div>
+                        <div class="flex-1 flex flex-col items-center">
+                            <div class="flex flex-wrap items-center justify-center gap-1">
+                                ${tilesHtml}
+                            </div>
+                            ${answerLine}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <div class="flex flex-col justify-between h-full">
+                    ${wordBankHtml}
+                    <div class="grid ${gridCols} my-auto">
+                        ${cardsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- 6. READ & DRAW / COLOR (อ่านแล้ววาดภาพระบายสี - ประหยัดหมึก 100%) ---
+        function renderReadDrawTemplate(container, items) {
+            const isTen = items.length >= 10;
+            const isEight = items.length >= 8;
+            const boxHeight = isTen ? 'h-24' : (isEight ? 'h-32' : (items.length === 6 ? 'h-44' : 'h-60'));
+            const gridGap = isTen ? 'gap-2' : 'gap-3';
+
+            const cardsHtml = items.map((item, idx) => {
+                const promptText = state.readDrawPhraseMode
+                    ? (item.colorPhrase || `A nice ${item.en}`)
+                    : item.en;
+
+                const sampleKey = state.isAnswerKey
+                    ? `<div class="answer-highlight flex flex-col items-center justify-center opacity-80">
+                            <span class="text-5xl">${item.emoji}</span>
+                            <span class="ws-font-th text-xs font-bold text-red-600 mt-1">(ตัวอย่างภาพ: ${item.th})</span>
+                       </div>`
+                    : '';
+
+                return `
+                    <div class="border-2 border-slate-800 rounded-2xl p-2.5 flex flex-col justify-between bg-white">
+                        <!-- Empty Drawing Frame -->
+                        <div class="w-full ${boxHeight} rounded-xl border border-dashed border-slate-300 flex items-center justify-center relative">
+                            <span class="absolute top-1.5 left-2 ws-font-en text-xs font-bold text-slate-400">${idx + 1}.</span>
+                            ${sampleKey}
+                        </div>
+                        <!-- Prompt Caption -->
+                        <div class="text-center pt-1.5 mt-1 border-t border-slate-200">
+                            <div class="ws-font-en ${isTen ? 'text-base' : 'text-xl'} font-black text-slate-900 leading-tight">${promptText}</div>
+                            ${state.showThaiHint ? `<div class="ws-font-th text-[11px] font-semibold text-slate-500">(${item.th})</div>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <div class="grid grid-cols-2 ${gridGap} h-full content-around">
+                    ${cardsHtml}
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 9. TOOLBAR CONTROLS (ANSWER KEY, B&W, PRINT, TOAST)
+        // ==========================================
+        function toggleAnswerKey() {
+            state.isAnswerKey = !state.isAnswerKey;
+            const btn = document.getElementById('btn-answer');
+            const label = document.getElementById('answer-label');
+            const badge = document.getElementById('answer-badge');
+
+            if (state.isAnswerKey) {
+                btn.className = "flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white border border-red-600 text-xs sm:text-sm font-bold transition shadow-xs";
+                label.textContent = "ซ่อนใบเฉลย";
+                badge.classList.remove('hidden');
+            } else {
+                btn.className = "flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs sm:text-sm font-medium transition";
+                label.textContent = "ดูใบเฉลย";
+                badge.classList.add('hidden');
+            }
+            renderWorksheet();
+        }
+
+        function toggleBWMode() {
+            state.isBWMode = !state.isBWMode;
+            const paper = document.getElementById('a4-paper');
+            const btn = document.getElementById('btn-bw');
+            const label = document.getElementById('bw-label');
+
+            if (state.isBWMode) {
+                paper.classList.add('bw-mode');
+                btn.className = "flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white border border-slate-900 text-xs sm:text-sm font-bold transition";
+                label.textContent = "ขาว-ดำ (ถ่ายเอกสาร)";
+                showToast('เปิดโหมดขาว-ดำคมชัด สำหรับถ่ายเอกสาร');
+            } else {
+                paper.classList.remove('bw-mode');
+                btn.className = "flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs sm:text-sm font-medium transition";
+                label.textContent = "โหมดสีสดใส";
+            }
+        }
+
+        function printWorksheet() {
+            if (state.template === 'matching' && state.isAnswerKey) {
+                drawMatchingAnswerLines();
+            }
+            window.print();
+        }
+
+        function showToast(message, type = 'slate') {
+            const container = document.getElementById('toast-container');
+            const styles = {
+                slate: 'bg-slate-900 text-white',
+                emerald: 'bg-emerald-600 text-white',
+                amber: 'bg-amber-500 text-slate-950'
+            };
+            const el = document.createElement('div');
+            el.className = `${styles[type] || styles.slate} px-4 py-2.5 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold transition-all duration-300 translate-y-2 opacity-0`;
+            el.textContent = message;
+            container.appendChild(el);
+
+            requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                el.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => el.remove(), 300);
+            }, 2400);
+        }
+    </script>
+</body>
+</html>
