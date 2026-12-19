@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบสร้างแผนการสอนภาษาอังกฤษ ป.1–ป.3 | มาตรฐาน สพฐ. & วPA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt (App UI), Sarabun (Official Thai Gov Document), Nunito (English) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Prompt:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f1f5f9;
+        }
+        .font-en {
+            font-family: 'Nunito', 'Prompt', sans-serif;
+        }
+
+        /* Official Thai Government Document Styling (A4 Paper) */
+        .doc-paper {
+            font-family: 'Sarabun', sans-serif;
+            width: 210mm;
+            min-height: 297mm;
+            background: #ffffff;
+            color: #0f172a;
+            margin: 0 auto;
+            padding: 18mm 18mm 20mm 22mm; /* Standard Thai Official Left Margin 2.2cm */
+            box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.14), 0 8px 14px -6px rgba(15, 23, 42, 0.08);
+            box-sizing: border-box;
+            font-size: 14.5px;
+            line-height: 1.65;
+            outline: none;
+        }
+
+        .doc-paper:focus {
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.35), 0 20px 35px -10px rgba(15, 23, 42, 0.14);
+        }
+
+        .doc-paper h1, .doc-paper h2, .doc-paper h3, .doc-paper h4 {
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 6px;
+            margin-bottom: 10px;
+            font-size: 13.5px;
+            line-height: 1.5;
+        }
+        .doc-table th, .doc-table td {
+            border: 1px solid #334155;
+            padding: 6px 8px;
+            vertical-align: top;
+            text-align: left;
+        }
+        .doc-table th {
+            background-color: #f1f5f9;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .avoid-break {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        /* Responsive Preview Scaling for smaller screens */
+        #paper-scale-wrapper {
+            transform-origin: top center;
+        }
+
+        /* Custom Scrollbar */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+
+        /* Print Media Rules for Clean A4 Output */
+        @page {
+            size: A4 portrait;
+            margin: 15mm 15mm 16mm 20mm;
+        }
+
+        @media print {
+            html, body {
+                background: #ffffff !important;
+                height: auto !important;
+                overflow: visible !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #app-workspace {
+                display: block !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
+            #preview-scroll-area {
+                display: block !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+            }
+            #paper-scale-wrapper {
+                transform: none !important;
+                margin: 0 !important;
+                width: 100% !important;
+            }
+            .doc-paper {
+                width: 100% !important;
+                min-height: auto !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                font-size: 14px !important;
+                line-height: 1.6 !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 h-screen flex flex-col overflow-hidden">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ========================================== -->
+    <!-- TOP NAVIGATION BAR (HIDDEN ON PRINT)       -->
+    <!-- ========================================== -->
+    <header class="no-print bg-white border-b border-slate-200 px-4 lg:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 z-30 shrink-0 shadow-2xs">
+        <!-- Left: Home Link + Brand -->
+        <div class="flex items-center gap-3">
+            <a href="index.html" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 hover:border-emerald-200 text-xs sm:text-sm font-semibold transition active:scale-95" title="กลับหน้าหลัก KruEng Hub">
+                <span>🏠</span>
+                <span class="hidden sm:inline">หน้าหลัก</span>
+            </a>
+
+            <div class="h-6 w-px bg-slate-200 hidden sm:block"></div>
+
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white flex items-center justify-center shadow-sm shadow-emerald-200 shrink-0">
+                    <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-sm sm:text-base lg:text-lg text-slate-900 leading-tight">
+                        ระบบสร้างแผนการสอนภาษาอังกฤษ <span class="text-emerald-600">ป.1–ป.3</span>
+                    </h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500">แยกตามระดับชั้นและตัวชี้วัด สพฐ. • พร้อมส่งตรวจแผน & ประเมิน วPA</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Cross-Tool Links & Export Actions -->
+        <div class="flex flex-wrap items-center gap-2">
+            <!-- Ecosystem Shortcuts -->
+            <div class="hidden xl:flex items-center gap-1.5 mr-1 pr-2 border-r border-slate-200">
+                <a href="warmup.html" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold transition flex items-center gap-1">
+                    <span>🎲</span> สุ่ม Warm-up
+                </a>
+                <a href="worksheet.html" class="px-2.5 py-1.5 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200 text-xs font-semibold transition flex items-center gap-1">
+                    <span>🖨️</span> สร้างใบงาน
+                </a>
+            </div>
+
+            <!-- Copy Text -->
+            <button onclick="copyPlanText()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs sm:text-sm font-semibold transition active:scale-95 cursor-pointer" title="คัดลอกข้อความทั้งหมด">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                <span>คัดลอก</span>
+            </button>
+
+            <!-- Export Word (.doc) -->
+            <button onclick="exportWordDoc()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs sm:text-sm font-bold transition active:scale-95 cursor-pointer" title="ดาวน์โหลดเป็นไฟล์ Microsoft Word แก้ไขต่อได้">
+                <i data-lucide="file-text" class="w-4 h-4 text-sky-600"></i>
+                <span>โหลดไฟล์ Word (.doc)</span>
+            </button>
+
+            <!-- Print / PDF -->
+            <button onclick="printLessonPlan()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-emerald-200 transition active:scale-95 cursor-pointer">
+                <i data-lucide="printer" class="w-4 h-4"></i>
+                <span>พิมพ์แผน / PDF (A4)</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- MAIN TWO-COLUMN WORKSPACE                  -->
+    <!-- ========================================== -->
+    <div id="app-workspace" class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+
+        <!-- LEFT SIDEBAR: LESSON PLAN BUILDER CONTROLS -->
+        <aside class="no-print w-full lg:w-[440px] xl:w-[470px] bg-white border-r border-slate-200 overflow-y-auto custom-scroll p-4 lg:p-5 space-y-6 shrink-0 max-h-[46vh] lg:max-h-full">
+
+            <!-- STEP 1: เลือกระดับชั้น (แยก ป.1 / ป.2 / ป.3 ชัดเจน) -->
+            <section>
+                <div class="flex items-center justify-between mb-2.5">
+                    <label class="flex items-center gap-2 text-sm font-bold text-slate-800">
+                        <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center font-bold">1</span>
+                        เลือกระดับชั้น (แยกหลักสูตรและรหัสวิชา)
+                    </label>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2" id="grade-tabs">
+                    <button onclick="selectGrade('p1')" data-grade="p1" class="grade-btn p-2.5 rounded-2xl border-2 text-center transition cursor-pointer">
+                        <div class="text-base font-extrabold">ป.1</div>
+                        <div class="text-[11px] font-semibold opacity-80">รหัส อ11101</div>
+                    </button>
+                    <button onclick="selectGrade('p2')" data-grade="p2" class="grade-btn p-2.5 rounded-2xl border-2 text-center transition cursor-pointer">
+                        <div class="text-base font-extrabold">ป.2</div>
+                        <div class="text-[11px] font-semibold opacity-80">รหัส อ12101</div>
+                    </button>
+                    <button onclick="selectGrade('p3')" data-grade="p3" class="grade-btn p-2.5 rounded-2xl border-2 text-center transition cursor-pointer">
+                        <div class="text-base font-extrabold">ป.3</div>
+                        <div class="text-[11px] font-semibold opacity-80">รหัส อ13101</div>
+                    </button>
+                </div>
+
+                <div id="grade-focus-banner" class="mt-2.5 px-3 py-2 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs text-emerald-900 flex items-start gap-2">
+                    <span class="text-sm leading-none mt-0.5">🎯</span>
+                    <span id="grade-focus-text">เน้นฟัง-พูดคำศัพท์รอบตัว อ่านออกเสียงตัวอักษร A–Z และคำสั้น ๆ ง่าย ๆ</span>
+                </div>
+            </section>
+
+            <hr class="border-slate-100">
+
+            <!-- STEP 2: เลือกรูปแบบแผนการสอน (4 แบบให้เลือก) -->
+            <section>
+                <label class="flex items-center gap-2 text-sm font-bold text-slate-800 mb-2.5">
+                    <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center font-bold">2</span>
+                    เลือกรูปแบบแผนการสอน (4 รูปแบบ)
+                </label>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="template-tabs">
+                    <button onclick="selectTemplate('obec')" data-tpl="obec" class="tpl-card p-3 rounded-xl border-2 text-left transition cursor-pointer">
+                        <div class="flex items-center gap-1.5 font-bold text-xs sm:text-sm">
+                            <span>🏛️</span>
+                            <span>มาตรฐาน สพฐ. / วPA</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">ครบ 8 หัวข้อราชการ ตัวชี้วัด K-P-A ตารางวัดผล & บันทึกหลังสอน</p>
+                    </button>
+
+                    <button onclick="selectTemplate('2w3p')" data-tpl="2w3p" class="tpl-card p-3 rounded-xl border-2 text-left transition cursor-pointer">
+                        <div class="flex items-center gap-1.5 font-bold text-xs sm:text-sm">
+                            <span>🗣️</span>
+                            <span>Active Learning (2W3P)</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">รูปแบบยอดนิยมวิชาภาษาอังกฤษ พร้อมบทพูดครู (Teacher Talk)</p>
+                    </button>
+
+                    <button onclick="selectTemplate('gpas')" data-tpl="gpas" class="tpl-card p-3 rounded-xl border-2 text-left transition cursor-pointer">
+                        <div class="flex items-center gap-1.5 font-bold text-xs sm:text-sm">
+                            <span>🚀</span>
+                            <span>เชิงรุก GPAS 5 Steps</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">เน้นสมรรถนะและการสร้างความรู้ด้วยตนเอง 5 ขั้นตอน</p>
+                    </button>
+
+                    <button onclick="selectTemplate('onepage')" data-tpl="onepage" class="tpl-card p-3 rounded-xl border-2 text-left transition cursor-pointer">
+                        <div class="flex items-center gap-1.5 font-bold text-xs sm:text-sm">
+                            <span>⚡</span>
+                            <span>แผนย่อหน้าเดียว (สอนสด)</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">ตารางสรุปกระชับใน 1 หน้า A4 สำหรับถือดูหน้าห้องเรียน</p>
+                    </button>
+                </div>
+            </section>
+
+            <hr class="border-slate-100">
+
+            <!-- STEP 3: เลือกหน่วยการเรียนรู้และเนื้อหาประจำชั้น -->
+            <section class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center gap-2 text-sm font-bold text-slate-800">
+                        <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center font-bold">3</span>
+                        เลือกหน่วยการเรียนรู้ / เนื้อหาที่สอน
+                    </label>
+                    <span id="unit-grade-label" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">คลังหน่วย ป.1</span>
+                </div>
+
+                <!-- Dynamic Unit Selector per Grade -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">เลือกหน่วยสำเร็จรูป (หรือเลือกกำหนดเองด้านล่าง)</label>
+                    <select id="unit-select" onchange="handleUnitChange(this.value)" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <!-- Populated dynamically per grade -->
+                    </select>
+                </div>
+
+                <!-- Editable Content Fields -->
+                <div class="grid grid-cols-12 gap-2">
+                    <div class="col-span-5">
+                        <label class="block text-[11px] text-slate-500 mb-0.5">หน่วยการเรียนรู้ที่</label>
+                        <input id="f-unit-no" type="text" oninput="renderLessonPlan()" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div class="col-span-7">
+                        <label class="block text-[11px] text-slate-500 mb-0.5">ชื่อหน่วยการเรียนรู้</label>
+                        <input id="f-unit-name" type="text" oninput="renderLessonPlan()" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-2">
+                    <div class="col-span-4">
+                        <label class="block text-[11px] text-slate-500 mb-0.5">แผนที่</label>
+                        <input id="f-plan-no" type="text" value="1" oninput="renderLessonPlan()" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div class="col-span-8">
+                        <label class="block text-[11px] text-slate-500 mb-0.5">เรื่องที่สอน (Topic)</label>
+                        <input id="f-topic" type="text" oninput="renderLessonPlan()" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] text-slate-500 mb-0.5">คำศัพท์เป้าหมาย (Target Vocabulary)</label>
+                    <input id="f-vocab" type="text" oninput="renderLessonPlan()" placeholder="เช่น cat, dog, bird, fish, pig, duck" class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] text-slate-500 mb-0.5">โครงสร้างประโยค (Target Structure)</label>
+                    <input id="f-structure" type="text" oninput="renderLessonPlan()" placeholder="เช่น What is this? / It is a (cat)." class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[11px] text-slate-500 mb-0.5">กิจกรรมนำเข้าสู่บทเรียน (Warm-up)</label>
+                        <input id="f-warmup" type="text" oninput="renderLessonPlan()" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-500 mb-0.5">ชิ้นงาน / ภาระงาน (Task/Worksheet)</label>
+                        <input id="f-task" type="text" oninput="renderLessonPlan()" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-slate-100">
+
+            <!-- STEP 4: ตัวชี้วัดระหว่างทาง / ตัวชี้วัดปลายทาง ประจำชั้น -->
+            <section class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center gap-2 text-sm font-bold text-slate-800">
+                        <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center font-bold">4</span>
+                        ตัวชี้วัด สพฐ. ประจำชั้น (<span id="ind-grade-badge">ป.1</span>)
+                    </label>
+                    <span class="text-[11px] text-slate-400">ติ๊กเลือกเพิ่ม-ลดได้</span>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl border border-slate-200 p-3 space-y-3 max-h-60 overflow-y-auto custom-scroll">
+                    <div>
+                        <div class="text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-md inline-block mb-1.5">
+                            🔹 ตัวชี้วัดระหว่างทาง (Formative Indicators)
+                        </div>
+                        <div id="interim-indicators-list" class="space-y-1.5"></div>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-200">
+                        <div class="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md inline-block mb-1.5">
+                            🎯 ตัวชี้วัดปลายทาง (Summative Indicators)
+                        </div>
+                        <div id="final-indicators-list" class="space-y-1.5"></div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-slate-100">
+
+            <!-- STEP 5: ข้อมูลโรงเรียน ครูผู้สอน และตัวเลือกท้ายแผน -->
+            <section class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center gap-2 text-sm font-bold text-slate-800">
+                        <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center font-bold">5</span>
+                        ข้อมูลโรงเรียนและผู้สอน (จำค่าอัตโนมัติ)
+                    </label>
+                    <button onclick="resetSchoolProfile()" class="text-[11px] text-slate-400 hover:text-red-600 font-medium cursor-pointer">รีเซ็ตค่า</button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <div class="col-span-2">
+                        <label class="block text-[11px] text-slate-500 mb-0.5">ชื่อโรงเรียน</label>
+                        <input id="p-school" type="text" value="โรงเรียน........................................" oninput="saveProfileAndRender()" class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-500 mb-0.5">ภาคเรียน / ปีการศึกษา</label>
+                        <input id="p-term" type="text" value="1 / 2569" oninput="saveProfileAndRender()" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-500 mb-0.5">เวลาเรียนต่อคาบ</label>
+                        <select id="p-duration" onchange="saveProfileAndRender()" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="50" selected>1 ชั่วโมง (50 นาที)</option>
+                            <option value="60">1 ชั่วโมง (60 นาที)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-500 mb-0.5">วันที่ทำการสอน (เว้นได้)</label>
+                        <input id="p-date" type="text" placeholder="เช่น 19 พ.ค. 2569" oninput="saveProfileAndRender()" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-500 mb-0.5">ชื่อครูผู้สอน</label>
+                        <input id="p-teacher" type="text" value="................................................" oninput="saveProfileAndRender()" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-500 mb-0.5">ตำแหน่ง / วิทยฐานะ</label>
+                        <input id="p-position" type="text" value="ครู" oninput="saveProfileAndRender()" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-500 mb-0.5">ชื่อผู้อำนวยการโรงเรียน</label>
+                        <input id="p-director" type="text" value="................................................" oninput="saveProfileAndRender()" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                </div>
+
+                <!-- Optional Sections Toggles -->
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-xs">
+                    <label class="flex items-center justify-between cursor-pointer">
+                        <span class="font-medium text-slate-700">แนบตารางเกณฑ์การประเมิน (Rubrics 3 ระดับ)</span>
+                        <input id="opt-rubrics" type="checkbox" checked onchange="renderLessonPlan()" class="rounded text-emerald-600 focus:ring-emerald-500 w-4 h-4">
+                    </label>
+                    <label class="flex items-center justify-between cursor-pointer pt-1.5 border-t border-slate-200">
+                        <span class="font-medium text-slate-700">แนบบันทึกหลังสอน & ช่องลงนาม ผอ.</span>
+                        <input id="opt-postnote" type="checkbox" checked onchange="renderLessonPlan()" class="rounded text-emerald-600 focus:ring-emerald-500 w-4 h-4">
+                    </label>
+                </div>
+            </section>
+        </aside>
+
+        <!-- RIGHT MAIN AREA: LIVE A4 EDITABLE PREVIEW -->
+        <main id="preview-scroll-area" class="flex-1 overflow-auto p-4 sm:p-6 lg:p-8 bg-slate-200/80 flex flex-col items-center">
+
+            <!-- Helper Bar Above Paper (Hidden on Print) -->
+            <div class="no-print w-full max-w-[210mm] mb-3 bg-white/90 backdrop-blur-xs border border-slate-200/90 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <span id="preview-grade-pill" class="px-2.5 py-1 rounded-full font-bold bg-emerald-100 text-emerald-800">ชั้น ป.1 (อ11101)</span>
+                    <span id="preview-tpl-pill" class="px-2.5 py-1 rounded-full font-semibold bg-slate-100 text-slate-700">รูปแบบ: มาตรฐาน สพฐ. / วPA</span>
+                    <span class="text-slate-500 flex items-center gap-1">
+                        <i data-lucide="pen-line" class="w-3.5 h-3.5 text-emerald-600"></i>
+                        คลิกแก้ไขข้อความในกระดาษได้ทุกบรรทัด
+                    </span>
+                </div>
+                <button onclick="renderLessonPlan(true)" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100 px-3 py-1 rounded-lg border border-emerald-200 transition flex items-center gap-1 cursor-pointer">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    <span>ซิงค์ข้อมูลตามแถบตั้งค่า</span>
+                </button>
+            </div>
+
+            <!-- Scalable A4 Document Container -->
+            <div id="paper-scale-wrapper">
+                <div id="lesson-plan-paper" class="doc-paper" contenteditable="true" spellcheck="false">
+                    <!-- Rendered dynamically via JavaScript -->
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. CURRICULUM DATABASE FOR ป.1, ป.2, ป.3 (OBEC FOREIGN LANGUAGES)
+        // =========================================================================
+        const GRADE_CURRICULUM = {
+            p1: {
+                gradeShort: 'ป.1',
+                gradeFull: 'ประถมศึกษาปีที่ 1',
+                courseCode: 'อ11101',
+                courseName: 'ภาษาอังกฤษพื้นฐาน',
+                focusDesc: 'ป.1 เน้นการฟัง-พูดคำศัพท์ใกล้ตัว ออกเสียงตัวอักษร A–Z (Phonics) ทำท่าทางตามคำสั่งง่าย ๆ และสร้างเจตคติที่ดีต่อภาษาอังกฤษ',
+                indicators: {
+                    interim: [
+                        { id: 'p1_11_1', code: 'ต 1.1 ป.1/1', text: 'ปฏิบัติตามคำสั่งง่าย ๆ ที่ฟัง' },
+                        { id: 'p1_11_2', code: 'ต 1.1 ป.1/2', text: 'ระบุตัวอักษรและเสียง อ่านออกเสียงและสะกดคำง่าย ๆ ถูกต้องตามหลักการอ่าน' },
+                        { id: 'p1_12_1', code: 'ต 1.2 ป.1/1', text: 'พูดโต้ตอบด้วยคำสั้น ๆ ง่าย ๆ ในการสื่อสารระหว่างบุคคลตามแบบที่ฟัง' },
+                        { id: 'p1_12_2', code: 'ต 1.2 ป.1/2', text: 'ใช้คำสั่งง่าย ๆ ตามแบบที่ฟัง' },
+                        { id: 'p1_21_1', code: 'ต 2.1 ป.1/1', text: 'พูดและทำท่าประกอบ ตามวัฒนธรรมของเจ้าของภาษา' },
+                        { id: 'p1_22_1', code: 'ต 2.2 ป.1/1', text: 'ระบุตัวอักษรและเสียงตัวอักษรของภาษาต่างประเทศและภาษาไทย' }
+                    ],
+                    final: [
+                        { id: 'p1_11_3', code: 'ต 1.1 ป.1/3', text: 'เลือกภาพตรงตามความหมายของคำและกลุ่มคำที่ฟัง' },
+                        { id: 'p1_11_4', code: 'ต 1.1 ป.1/4', text: 'ตอบคำถามจากการฟังเรื่องใกล้ตัว' },
+                        { id: 'p1_13_1', code: 'ต 1.3 ป.1/1', text: 'พูดให้ข้อมูลเกี่ยวกับตนเองและเรื่องใกล้ตัว' },
+                        { id: 'p1_31_1', code: 'ต 3.1 ป.1/1', text: 'บอกคำศัพท์ที่เกี่ยวข้องกับกลุ่มสาระการเรียนรู้อื่น' },
+                        { id: 'p1_41_1', code: 'ต 4.1 ป.1/1', text: 'ฟัง/พูดในสถานการณ์ง่าย ๆ ที่เกิดขึ้นในห้องเรียน' }
+                    ]
+                },
+                units: [
+                    {
+                        id: 'p1_u1',
+                        unitNo: '1',
+                        unitName: 'Hello & Phonics A–Z',
+                        planNo: '1',
+                        topic: 'Greetings & Introducing Myself (การทักทายและแนะนำตนเอง)',
+                        vocab: 'hello, hi, good morning, goodbye, teacher, friend',
+                        structure: 'Hello, I am (ชื่อ). / Nice to meet you.',
+                        warmup: 'ร้องเพลง Hello Song พร้อมปรบมือเข้าจังหวะและทักทายเพื่อนข้างเคียง',
+                        task: 'ใบงานคัดลายมือคำทักทายและวาดภาพตนเองแนะนำชื่อหน้าชั้นเรียน',
+                        defaultIndicators: ['p1_11_2', 'p1_12_1', 'p1_13_1', 'p1_41_1']
+                    },
+                    {
+                        id: 'p1_u2',
+                        unitNo: '2',
+                        unitName: 'My Classroom',
+                        planNo: '2',
+                        topic: 'Classroom Objects & Commands (สิ่งของและคำสั่งในห้องเรียน)',
+                        vocab: 'book, pen, pencil, bag, ruler, chair, stand up, sit down',
+                        structure: 'What is this? — It is a (pencil).',
+                        warmup: 'เกม Simon Says (Stand up, Sit down, Show me your pencil)',
+                        task: 'ใบงานโยงเส้นจับคู่ภาพสิ่งของในห้องเรียนกับคำศัพท์ภาษาอังกฤษ',
+                        defaultIndicators: ['p1_11_1', 'p1_11_2', 'p1_11_3', 'p1_41_1']
+                    },
+                    {
+                        id: 'p1_u3',
+                        unitNo: '3',
+                        unitName: 'Colors & Numbers 1–10',
+                        planNo: '3',
+                        topic: 'Fun with Colors and Counting 1–10 (สีสันและตัวเลข 1–10)',
+                        vocab: 'red, blue, yellow, green, pink, one, two, three, four, five',
+                        structure: 'What color is it? — It is (red). / How many? — (Three).',
+                        warmup: 'เกม Touch Something Red/Blue ให้เด็กแตะสีตามคำสั่งครูใน 5 วินาที',
+                        task: 'ใบงานอ่านคำศัพท์สีและระบายสีตามจำนวนตัวเลขที่กำหนด',
+                        defaultIndicators: ['p1_11_2', 'p1_11_3', 'p1_31_1']
+                    },
+                    {
+                        id: 'p1_u4',
+                        unitNo: '4',
+                        unitName: 'My Body',
+                        planNo: '4',
+                        topic: 'Parts of the Body (อวัยวะร่างกายของเรา)',
+                        vocab: 'head, eye, ear, nose, mouth, hand, leg',
+                        structure: 'Touch your (nose). / This is my (hand).',
+                        warmup: 'เต้นเพลง Head, Shoulders, Knees and Toes แบบช้าและเร็ว',
+                        task: 'ใบงานเติมตัวอักษรคำศัพท์อวัยวะและชี้ส่วนต่าง ๆ ของร่างกาย',
+                        defaultIndicators: ['p1_11_1', 'p1_11_3', 'p1_13_1']
+                    },
+                    {
+                        id: 'p1_u5',
+                        unitNo: '5',
+                        unitName: 'Lovely Animals',
+                        planNo: '5',
+                        topic: 'Pets & Farm Animals (สัตว์เลี้ยงและสัตว์น่ารู้)',
+                        vocab: 'cat, dog, bird, fish, pig, duck',
+                        structure: 'What is it? — It is a (cat).',
+                        warmup: 'เกมทายเสียงร้องและท่าทางสัตว์ (Animal Sounds & Actions)',
+                        task: 'ใบงานวงกลมคำศัพท์ให้ตรงกับภาพสัตว์และฝึกพูดถาม-ตอบคู่กับเพื่อน',
+                        defaultIndicators: ['p1_11_2', 'p1_12_1', 'p1_11_3']
+                    },
+                    {
+                        id: 'p1_u6',
+                        unitNo: '6',
+                        unitName: 'My Family',
+                        planNo: '6',
+                        topic: 'Family Members (สมาชิกในครอบครัว)',
+                        vocab: 'father, mother, brother, sister, baby',
+                        structure: 'Who is this? — This is my (mother).',
+                        warmup: 'เพลง Finger Family (Daddy finger, Mommy finger)',
+                        task: 'ใบงานวาดภาพครอบครัวของฉันและคัดคำศัพท์สมาชิกในครอบครัว',
+                        defaultIndicators: ['p1_11_2', 'p1_13_1', 'p1_41_1']
+                    }
+                ]
+            },
+
+            p2: {
+                gradeShort: 'ป.2',
+                gradeFull: 'ประถมศึกษาปีที่ 2',
+                courseCode: 'อ12101',
+                courseName: 'ภาษาอังกฤษพื้นฐาน',
+                focusDesc: 'ป.2 เน้นการสะกดคำ (CVC & คำพื้นฐาน) อ่านประโยคสั้น ๆ พูดถาม-ตอบความต้องการ ความชอบ และเรื่องราวรอบตัว',
+                indicators: {
+                    interim: [
+                        { id: 'p2_11_1', code: 'ต 1.1 ป.2/1', text: 'ปฏิบัติตามคำสั่ง และคำขอร้องง่าย ๆ ที่ฟัง' },
+                        { id: 'p2_11_2', code: 'ต 1.1 ป.2/2', text: 'ระบุตัวอักษรและเสียง อ่านออกเสียงคำ สะกดคำ และอ่านประโยคง่าย ๆ ถูกต้องตามหลักการอ่าน' },
+                        { id: 'p2_12_1', code: 'ต 1.2 ป.2/1', text: 'พูดโต้ตอบด้วยคำสั้น ๆ ง่าย ๆ ในการสื่อสารระหว่างบุคคลตามแบบที่ฟัง' },
+                        { id: 'p2_12_2', code: 'ต 1.2 ป.2/2', text: 'ใช้คำสั่งและคำขอร้องง่าย ๆ ตามแบบที่ฟัง' },
+                        { id: 'p2_12_3', code: 'ต 1.2 ป.2/3', text: 'บอกความต้องการง่าย ๆ ของตนเองตามแบบที่ฟัง' },
+                        { id: 'p2_21_1', code: 'ต 2.1 ป.2/1', text: 'พูดและทำท่าประกอบ ตามวัฒนธรรมของเจ้าของภาษา' }
+                    ],
+                    final: [
+                        { id: 'p2_11_3', code: 'ต 1.1 ป.2/3', text: 'เลือกภาพตรงตามความหมายของคำ กลุ่มคำ และประโยคที่ฟัง' },
+                        { id: 'p2_11_4', code: 'ต 1.1 ป.2/4', text: 'ตอบคำถามจากการฟังประโยค บทสนทนา หรือนิทานง่าย ๆ ที่มีภาพประกอบ' },
+                        { id: 'p2_12_4', code: 'ต 1.2 ป.2/4', text: 'พูดขอและให้ข้อมูลง่าย ๆ เกี่ยวกับตนเองตามแบบที่ฟัง' },
+                        { id: 'p2_13_1', code: 'ต 1.3 ป.2/1', text: 'พูดให้ข้อมูลเกี่ยวกับตนเองและเรื่องใกล้ตัว' },
+                        { id: 'p2_31_1', code: 'ต 3.1 ป.2/1', text: 'บอกคำศัพท์ที่เกี่ยวข้องกับกลุ่มสาระการเรียนรู้อื่น' },
+                        { id: 'p2_41_1', code: 'ต 4.1 ป.2/1', text: 'ฟัง/พูดในสถานการณ์ง่าย ๆ ที่เกิดขึ้นในห้องเรียน' }
+                    ]
+                },
+                units: [
+                    {
+                        id: 'p2_u1',
+                        unitNo: '1',
+                        unitName: 'About Me & Feelings',
+                        planNo: '1',
+                        topic: 'How Are You Today? (ความรู้สึกและการทักทาย)',
+                        vocab: 'happy, sad, hungry, thirsty, sleepy, fine, great',
+                        structure: 'How are you? — I am (happy). / Are you hungry? — Yes, I am.',
+                        warmup: 'เกมทำสีหน้าท่าทางทายความรู้สึก (Mirror Feelings)',
+                        task: 'ใบงานเติมตัวอักษรคำศัพท์ความรู้สึกและจับคู่ฝึกสนทนาถาม-ตอบ',
+                        defaultIndicators: ['p2_11_2', 'p2_12_1', 'p2_12_4', 'p2_41_1']
+                    },
+                    {
+                        id: 'p2_u2',
+                        unitNo: '2',
+                        unitName: 'Yummy Food & Fruits',
+                        planNo: '2',
+                        topic: 'Food & Fruits I Like (อาหารและผลไม้ที่ฉันชอบ)',
+                        vocab: 'apple, banana, orange, mango, milk, bread, rice, egg',
+                        structure: 'Do you like (apples)? — Yes, I do. / No, I don’t. / I like (milk).',
+                        warmup: 'เกม Flashcard Mystery Reveal เปิดแผ่นป้ายทายชื่อผลไม้เร็ว',
+                        task: 'ใบงานสำรวจผลไม้ที่เพื่อนชอบ (Class Survey) และระบายสี',
+                        defaultIndicators: ['p2_11_2', 'p2_12_3', 'p2_11_3', 'p2_13_1']
+                    },
+                    {
+                        id: 'p2_u3',
+                        unitNo: '3',
+                        unitName: 'Action Verbs (Can / Can’t)',
+                        planNo: '3',
+                        topic: 'Things I Can Do (กิจกรรมและความสามารถของฉัน)',
+                        vocab: 'run, jump, swim, sing, dance, read, write, fly',
+                        structure: 'Can you (swim)? — Yes, I can. / No, I can’t.',
+                        warmup: 'เกม Action Freeze ครูพูดคำกริยาให้เด็กทำท่าทาง เมื่อพูด Freeze ให้หยุดนิ่ง',
+                        task: 'ใบงานเรียงตัวอักษรคำกริยา (Word Scramble) และพูดนำเสนอ I can...',
+                        defaultIndicators: ['p2_11_1', 'p2_11_2', 'p2_12_4', 'p2_41_1']
+                    },
+                    {
+                        id: 'p2_u4',
+                        unitNo: '4',
+                        unitName: 'Days & Weather',
+                        planNo: '4',
+                        topic: 'Days of the Week & Weather (วันทั้งเจ็ดและสภาพอากาศ)',
+                        vocab: 'sunny, rainy, cloudy, windy, hot, cold, Sunday, Monday',
+                        structure: 'How is the weather today? — It is (sunny) and (hot).',
+                        warmup: 'ร้องเพลง Seven Days Song และชี้ภาพสภาพอากาศนอกหน้าต่างห้องเรียน',
+                        task: 'ใบงานจับคู่ภาพสภาพอากาศกับประโยค และคัดลายมือ',
+                        defaultIndicators: ['p2_11_2', 'p2_11_3', 'p2_31_1']
+                    },
+                    {
+                        id: 'p2_u5',
+                        unitNo: '5',
+                        unitName: 'My Clothes',
+                        planNo: '5',
+                        topic: 'Clothes We Wear (เสื้อผ้าและเครื่องแต่งกาย)',
+                        vocab: 'shirt, t-shirt, skirt, pants, shoes, socks, hat',
+                        structure: 'What are you wearing? — I am wearing a (blue shirt).',
+                        warmup: 'เกมชี้เครื่องแต่งกายและสีในห้องเรียน (Point to your shoes!)',
+                        task: 'ใบงานอ่านวลีบอกสีเสื้อผ้าแล้วระบายสีให้ถูกต้อง (Read & Color)',
+                        defaultIndicators: ['p2_11_2', 'p2_11_3', 'p2_13_1']
+                    },
+                    {
+                        id: 'p2_u6',
+                        unitNo: '6',
+                        unitName: 'At the Zoo & Numbers 11–20',
+                        planNo: '6',
+                        topic: 'Wild Animals & Counting 11–20 (สัตว์ป่าและจำนวน 11–20)',
+                        vocab: 'lion, tiger, elephant, monkey, giraffe, zebra, twelve, fifteen, twenty',
+                        structure: 'How many (monkeys)? — There are (twelve) monkeys.',
+                        warmup: 'เกมนับเลขปรบมือ 11–20 และทายคำใบ้สัตว์ป่า (Who am I?)',
+                        task: 'ใบงานนับจำนวนสัตว์และวงกลมคำศัพท์ตัวเลข 11–20 ให้ถูกต้อง',
+                        defaultIndicators: ['p2_11_2', 'p2_11_4', 'p2_31_1']
+                    }
+                ]
+            },
+
+            p3: {
+                gradeShort: 'ป.3',
+                gradeFull: 'ประถมศึกษาปีที่ 3',
+                courseCode: 'อ13101',
+                courseName: 'ภาษาอังกฤษพื้นฐาน',
+                focusDesc: 'ป.3 เน้นอ่านกลุ่มคำ ประโยค และบทพูดเข้าจังหวะ (Chant) สนทนาถาม-ตอบข้อมูลใกล้ตัว จัดหมวดหมู่คำศัพท์ และพูดนำเสนอสั้น ๆ',
+                indicators: {
+                    interim: [
+                        { id: 'p3_11_1', code: 'ต 1.1 ป.3/1', text: 'ปฏิบัติตามคำสั่ง และคำขอร้องที่ฟังหรืออ่าน' },
+                        { id: 'p3_11_2', code: 'ต 1.1 ป.3/2', text: 'อ่านออกเสียงคำ สะกดคำ อ่านกลุ่มคำ ประโยค และบทพูดเข้าจังหวะ (chant) ง่าย ๆ ถูกต้องตามหลักการอ่าน' },
+                        { id: 'p3_12_1', code: 'ต 1.2 ป.3/1', text: 'พูดโต้ตอบด้วยคำสั้น ๆ ง่าย ๆ ในการสื่อสารระหว่างบุคคลตามแบบที่ฟัง' },
+                        { id: 'p3_12_2', code: 'ต 1.2 ป.3/2', text: 'ใช้คำสั่งและคำขอร้องง่าย ๆ ตามแบบที่ฟัง' },
+                        { id: 'p3_12_3', code: 'ต 1.2 ป.3/3', text: 'บอกความต้องการง่าย ๆ ของตนเองตามแบบที่ฟัง' },
+                        { id: 'p3_13_1', code: 'ต 1.3 ป.3/1', text: 'พูดให้ข้อมูลเกี่ยวกับตนเองและเรื่องใกล้ตัว' },
+                        { id: 'p3_21_1', code: 'ต 2.1 ป.3/1', text: 'พูดและทำท่าประกอบ ตามมารยาทสังคม/วัฒนธรรมของเจ้าของภาษา' }
+                    ],
+                    final: [
+                        { id: 'p3_11_3', code: 'ต 1.1 ป.3/3', text: 'เลือก/ระบุภาพ หรือสัญลักษณ์ตรงตามความหมายของกลุ่มคำและประโยคที่ฟัง' },
+                        { id: 'p3_11_4', code: 'ต 1.1 ป.3/4', text: 'ตอบคำถามจากการฟังหรืออ่านประโยค บทสนทนา หรือนิทานง่าย ๆ' },
+                        { id: 'p3_12_4', code: 'ต 1.2 ป.3/4', text: 'พูดขอและให้ข้อมูลง่าย ๆ เกี่ยวกับตนเองและเพื่อนตามแบบที่ฟัง' },
+                        { id: 'p3_12_5', code: 'ต 1.2 ป.3/5', text: 'บอกความรู้สึกของตนเองเกี่ยวกับสิ่งต่าง ๆ ใกล้ตัว หรือกิจกรรมต่าง ๆ ตามแบบที่ฟัง' },
+                        { id: 'p3_13_2', code: 'ต 1.3 ป.3/2', text: 'จัดหมวดหมู่คำตามประเภทของบุคคล สัตว์ และสิ่งของตามที่ฟังหรืออ่าน' },
+                        { id: 'p3_31_1', code: 'ต 3.1 ป.3/1', text: 'บอกคำศัพท์ที่เกี่ยวข้องกับกลุ่มสาระการเรียนรู้อื่น' },
+                        { id: 'p3_41_1', code: 'ต 4.1 ป.3/1', text: 'ฟัง/พูดในสถานการณ์ง่าย ๆ ที่เกิดขึ้นในห้องเรียน' }
+                    ]
+                },
+                units: [
+                    {
+                        id: 'p3_u1',
+                        unitNo: '1',
+                        unitName: 'School Subjects & Time',
+                        planNo: '1',
+                        topic: 'My Favorite Subject (วิชาเรียนที่ฉันชื่นชอบ)',
+                        vocab: 'English, Thai, Math, Science, Art, Music, PE',
+                        structure: 'What is your favorite subject? — My favorite subject is (English).',
+                        warmup: 'เกมทายชื่อวิชาจากท่าทางใบ้คำ (Subject Charades) พร้อม Chant จังหวะสนุก',
+                        task: 'ใบงานจัดตารางเรียนภาษาอังกฤษของฉันและสัมภาษณ์เพื่อน 3 คน',
+                        defaultIndicators: ['p3_11_2', 'p3_12_4', 'p3_12_5', 'p3_31_1']
+                    },
+                    {
+                        id: 'p3_u2',
+                        unitNo: '2',
+                        unitName: 'Jobs & Occupations',
+                        planNo: '2',
+                        topic: 'People in Our Community (อาชีพในชุมชนของเรา)',
+                        vocab: 'teacher, doctor, nurse, police officer, farmer, chef, pilot',
+                        structure: 'What does he/she do? — He/She is a (doctor). / I want to be a (teacher).',
+                        warmup: 'เกม Who Am I? ทายอาชีพจากอุปกรณ์ประจำตัวและท่าทางบนจอทีวี',
+                        task: 'ใบงานจัดหมวดหมู่อาชีพและสถานที่ทำงาน พร้อมวาดอาชีพในฝัน',
+                        defaultIndicators: ['p3_11_2', 'p3_11_3', 'p3_13_2', 'p3_41_1']
+                    },
+                    {
+                        id: 'p3_u3',
+                        unitNo: '3',
+                        unitName: 'Places & Vehicles',
+                        planNo: '3',
+                        topic: 'Going Places Around Town (สถานที่และยานพาหนะ)',
+                        vocab: 'school, hospital, market, park, zoo, car, bus, bike, train',
+                        structure: 'Where are you going? — I am going to the (park) by (bus).',
+                        warmup: 'บทพูดเข้าจังหวะ (Jazz Chant) เรื่อง Where are you going?',
+                        task: 'ใบงานโยงเส้นจับคู่สถานที่กับยานพาหนะและแต่งประโยคสั้น ๆ 5 ข้อ',
+                        defaultIndicators: ['p3_11_2', 'p3_11_4', 'p3_12_4', 'p3_13_2']
+                    },
+                    {
+                        id: 'p3_u4',
+                        unitNo: '4',
+                        unitName: 'Daily Routines',
+                        planNo: '4',
+                        topic: 'My Day (กิจวัตรประจำวันของฉัน)',
+                        vocab: 'wake up, brush my teeth, take a shower, eat breakfast, go to school, sleep',
+                        structure: 'What time do you (wake up)? — I (wake up) at six o’clock.',
+                        warmup: 'เกมเรียงลำดับกิจวัตรตั้งแต่ตื่นนอนถึงเข้านอนพร้อมทำท่าประกอบ',
+                        task: 'ใบงานเรียงลำดับเหตุการณ์กิจวัตรประจำวันและเติมคำศัพท์ให้สมบูรณ์',
+                        defaultIndicators: ['p3_11_1', 'p3_11_2', 'p3_13_1', 'p3_12_4']
+                    },
+                    {
+                        id: 'p3_u5',
+                        unitNo: '5',
+                        unitName: 'Where Is It? (Prepositions)',
+                        planNo: '5',
+                        topic: 'In, On, Under, Next to (การบอกตำแหน่งสิ่งของ)',
+                        vocab: 'in, on, under, next to, box, table, desk, bed, ball',
+                        structure: 'Where is the (ball)? — It is (under) the (table).',
+                        warmup: 'เกมวางปากกา/ลูกบอลตามคำสั่งครูเร็ว (Put your pen ON your book!)',
+                        task: 'ใบงานดูภาพห้องนอนแล้วเติมคำบุพบท in, on, under, next to ให้ถูกต้อง',
+                        defaultIndicators: ['p3_11_1', 'p3_11_3', 'p3_11_4', 'p3_41_1']
+                    },
+                    {
+                        id: 'p3_u6',
+                        unitNo: '6',
+                        unitName: 'Shopping for Food & Drinks',
+                        planNo: '6',
+                        topic: 'At the School Canteen (การซื้ออาหารและเครื่องดื่ม)',
+                        vocab: 'fried rice, noodles, sandwich, ice cream, water, juice, ten baht, twenty baht',
+                        structure: 'May I have (some juice), please? — Here you are. / How much is it? — (Ten) baht.',
+                        warmup: 'บทบาทสมมติมินิมาร์ทหน้าห้อง ฝึกพูด Please และ Thank you',
+                        task: 'ใบงานบทสนทนาซื้อขายอาหารและฝึกแสดงบทบาทสมมติเป็นคู่ (Role-play)',
+                        defaultIndicators: ['p3_12_1', 'p3_12_3', 'p3_21_1', 'p3_31_1']
+                    }
+                ]
+            }
+        };
+
+        const TEMPLATE_NAMES = {
+            obec: 'มาตรฐาน สพฐ. / วPA (ครบ 8 หัวข้อ)',
+            '2w3p': 'Active Learning (2W3P ภาษาอังกฤษ)',
+            gpas: 'เชิงรุก GPAS 5 Steps',
+            onepage: 'แผนย่อหน้าเดียว (One-Page สอนสด)'
+        };
+
+        // =========================================================================
+        // 2. STATE MANAGEMENT
+        // =========================================================================
+        let state = {
+            grade: 'p1',          // 'p1' | 'p2' | 'p3'
+            template: 'obec',     // 'obec' | '2w3p' | 'gpas' | 'onepage'
+            unitId: 'p1_u1',
+            selectedIndicators: new Set()
+        };
+
+        // =========================================================================
+        // 3. INITIALIZATION & PROFILE PERSISTENCE
+        // =========================================================================
+        window.onload = function () {
+            loadSchoolProfile();
+            selectGrade('p1', false);
+            selectTemplate('obec', false);
+            renderLessonPlan();
+            adjustPaperScale();
+            window.addEventListener('resize', adjustPaperScale);
+            lucide.createIcons();
+        };
+
+        function adjustPaperScale() {
+            const area = document.getElementById('preview-scroll-area');
+            const wrapper = document.getElementById('paper-scale-wrapper');
+            if (!area || !wrapper) return;
+
+            const paperWidthPx = 794; // 210mm
+            const avail = area.clientWidth - 32;
+            if (avail < paperWidthPx) {
+                const scale = Math.max(0.38, avail / paperWidthPx);
+                wrapper.style.transform = `scale(${scale})`;
+            } else {
+                wrapper.style.transform = 'scale(1)';
+            }
+        }
+
+        function loadSchoolProfile() {
+            try {
+                const raw = localStorage.getItem('krueng_lp_profile_v1');
+                if (!raw) return;
+                const p = JSON.parse(raw);
+                if (p.school) document.getElementById('p-school').value = p.school;
+                if (p.term) document.getElementById('p-term').value = p.term;
+                if (p.duration) document.getElementById('p-duration').value = p.duration;
+                if (p.date !== undefined) document.getElementById('p-date').value = p.date;
+                if (p.teacher) document.getElementById('p-teacher').value = p.teacher;
+                if (p.position) document.getElementById('p-position').value = p.position;
+                if (p.director) document.getElementById('p-director').value = p.director;
+            } catch (e) {}
+        }
+
+        function saveProfileAndRender() {
+            try {
+                const profile = {
+                    school: document.getElementById('p-school').value,
+                    term: document.getElementById('p-term').value,
+                    duration: document.getElementById('p-duration').value,
+                    date: document.getElementById('p-date').value,
+                    teacher: document.getElementById('p-teacher').value,
+                    position: document.getElementById('p-position').value,
+                    director: document.getElementById('p-director').value
+                };
+                localStorage.setItem('krueng_lp_profile_v1', JSON.stringify(profile));
+            } catch (e) {}
+            renderLessonPlan();
+        }
+
+        function resetSchoolProfile() {
+            try { localStorage.removeItem('krueng_lp_profile_v1'); } catch (e) {}
+            document.getElementById('p-school').value = 'โรงเรียน........................................';
+            document.getElementById('p-term').value = '1 / 2569';
+            document.getElementById('p-duration').value = '50';
+            document.getElementById('p-date').value = '';
+            document.getElementById('p-teacher').value = '................................................';
+            document.getElementById('p-position').value = 'ครู';
+            document.getElementById('p-director').value = '................................................';
+            renderLessonPlan();
+            showToast('รีเซ็ตข้อมูลหัวแผนเป็นค่าเริ่มต้นแล้ว');
+        }
+
+        // =========================================================================
+        // 4. GRADE, TEMPLATE & UNIT SWITCHERS
+        // =========================================================================
+        function selectGrade(gradeKey, shouldRender = true) {
+            state.grade = gradeKey;
+            const gData = GRADE_CURRICULUM[gradeKey];
+
+            // Update Grade Tabs UI
+            document.querySelectorAll('.grade-btn').forEach(btn => {
+                const active = btn.getAttribute('data-grade') === gradeKey;
+                btn.className = active
+                    ? 'grade-btn p-2.5 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white shadow-sm shadow-emerald-200 text-center transition cursor-pointer'
+                    : 'grade-btn p-2.5 rounded-2xl border-2 border-slate-200 hover:border-emerald-300 bg-white text-slate-700 text-center transition cursor-pointer';
+            });
+
+            document.getElementById('grade-focus-text').textContent = gData.focusDesc;
+            document.getElementById('unit-grade-label').textContent = `คลังหน่วย ${gData.gradeShort}`;
+            document.getElementById('ind-grade-badge').textContent = gData.gradeShort;
+            document.getElementById('preview-grade-pill').textContent = `ชั้น ${gData.gradeShort} (${gData.courseCode})`;
+
+            // Populate Unit Dropdown for this Grade
+            const unitSelect = document.getElementById('unit-select');
+            unitSelect.innerHTML = gData.units.map(u =>
+                `<option value="${u.id}">หน่วยที่ ${u.unitNo}: ${u.unitName} — ${u.topic.split(' (')[0]}</option>`
+            ).join('') + `<option value="custom">✏️ กำหนดหัวข้อและคำศัพท์เอง (${gData.gradeShort})</option>`;
+
+            // Load first unit of selected grade
+            loadUnitData(gData.units[0].id, false);
+
+            if (shouldRender) {
+                renderLessonPlan();
+                showToast(`เปลี่ยนหลักสูตรและตัวชี้วัดเป็นระดับชั้น ${gData.gradeShort} (${gData.courseCode})`);
+            }
+        }
+
+        function selectTemplate(tplKey, shouldRender = true) {
+            state.template = tplKey;
+
+            document.querySelectorAll('.tpl-card').forEach(btn => {
+                const active = btn.getAttribute('data-tpl') === tplKey;
+                btn.className = active
+                    ? 'tpl-card p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50/80 text-emerald-950 text-left shadow-2xs transition cursor-pointer'
+                    : 'tpl-card p-3 rounded-xl border-2 border-slate-200 hover:border-emerald-300 bg-white text-slate-800 text-left transition cursor-pointer';
+            });
+
+            document.getElementById('preview-tpl-pill').textContent = `รูปแบบ: ${TEMPLATE_NAMES[tplKey]}`;
+            if (shouldRender) renderLessonPlan();
+        }
+
+        function handleUnitChange(unitId) {
+            loadUnitData(unitId, true);
+        }
+
+        function loadUnitData(unitId, shouldRender = true) {
+            state.unitId = unitId;
+            const gData = GRADE_CURRICULUM[state.grade];
+
+            if (unitId === 'custom') {
+                document.getElementById('f-unit-no').value = '1';
+                document.getElementById('f-unit-name').value = 'My English Lesson';
+                document.getElementById('f-plan-no').value = '1';
+                document.getElementById('f-topic').value = 'ระบุเรื่องที่สอน...';
+                document.getElementById('f-vocab').value = 'word 1, word 2, word 3, word 4, word 5';
+                document.getElementById('f-structure').value = 'What is this? — It is a (...).';
+                document.getElementById('f-warmup').value = 'ทบทวนคำศัพท์เดิมและเล่นเกมสุ่มคำศัพท์หน้าชั้นเรียน';
+                document.getElementById('f-task').value = 'ใบงานคำศัพท์ภาษาอังกฤษและฝึกพูดโต้ตอบเป็นคู่';
+            } else {
+                const u = gData.units.find(item => item.id === unitId) || gData.units[0];
+                document.getElementById('f-unit-no').value = u.unitNo;
+                document.getElementById('f-unit-name').value = u.unitName;
+                document.getElementById('f-plan-no').value = u.planNo;
+                document.getElementById('f-topic').value = u.topic;
+                document.getElementById('f-vocab').value = u.vocab;
+                document.getElementById('f-structure').value = u.structure;
+                document.getElementById('f-warmup').value = u.warmup;
+                document.getElementById('f-task').value = u.task;
+
+                state.selectedIndicators = new Set(u.defaultIndicators);
+            }
+
+            renderIndicatorsCheckboxes();
+            if (shouldRender) renderLessonPlan();
+        }
+
+        function renderIndicatorsCheckboxes() {
+            const gData = GRADE_CURRICULUM[state.grade];
+            const interimBox = document.getElementById('interim-indicators-list');
+            const finalBox = document.getElementById('final-indicators-list');
+
+            interimBox.innerHTML = gData.indicators.interim.map(ind => `
+                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer hover:bg-white p-1 rounded-lg transition">
+                    <input type="checkbox" ${state.selectedIndicators.has(ind.id) ? 'checked' : ''} onchange="toggleIndicator('${ind.id}', this.checked)" class="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500">
+                    <span><b>${ind.code}</b> ${ind.text}</span>
+                </label>
+            `).join('');
+
+            finalBox.innerHTML = gData.indicators.final.map(ind => `
+                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer hover:bg-white p-1 rounded-lg transition">
+                    <input type="checkbox" ${state.selectedIndicators.has(ind.id) ? 'checked' : ''} onchange="toggleIndicator('${ind.id}', this.checked)" class="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500">
+                    <span><b>${ind.code}</b> ${ind.text}</span>
+                </label>
+            `).join('');
+        }
+
+        function toggleIndicator(indId, checked) {
+            if (checked) state.selectedIndicators.add(indId);
+            else state.selectedIndicators.delete(indId);
+            renderLessonPlan();
+        }
+
+        // =========================================================================
+        // 5. GATHER DATA & BUILD OFFICIAL DOCUMENT HTML (4 TEMPLATES)
+        // =========================================================================
+        function collectPlanInputs() {
+            const gData = GRADE_CURRICULUM[state.grade];
+            const totalMins = parseInt(document.getElementById('p-duration').value, 10) || 50;
+
+            // Time allocation split (50m vs 60m)
+            const times = totalMins === 60
+                ? { warm: 10, pres: 15, prac: 15, prod: 15, wrap: 5 }
+                : { warm: 5, pres: 10, prac: 15, prod: 15, wrap: 5 };
+
+            const selectedInterim = gData.indicators.interim.filter(i => state.selectedIndicators.has(i.id));
+            const selectedFinal = gData.indicators.final.filter(i => state.selectedIndicators.has(i.id));
+
+            return {
+                gradeShort: gData.gradeShort,
+                gradeFull: gData.gradeFull,
+                courseCode: gData.courseCode,
+                courseName: gData.courseName,
+                unitNo: document.getElementById('f-unit-no').value.trim() || '1',
+                unitName: document.getElementById('f-unit-name').value.trim() || '-',
+                planNo: document.getElementById('f-plan-no').value.trim() || '1',
+                topic: document.getElementById('f-topic').value.trim() || '-',
+                vocab: document.getElementById('f-vocab').value.trim() || '-',
+                structure: document.getElementById('f-structure').value.trim() || '-',
+                warmup: document.getElementById('f-warmup').value.trim() || '-',
+                task: document.getElementById('f-task').value.trim() || '-',
+                school: document.getElementById('p-school').value.trim() || 'โรงเรียน........................................',
+                term: document.getElementById('p-term').value.trim() || '1 / 2569',
+                totalMins,
+                times,
+                teachDate: document.getElementById('p-date').value.trim(),
+                teacher: document.getElementById('p-teacher').value.trim() || '................................................',
+                position: document.getElementById('p-position').value.trim() || 'ครู',
+                director: document.getElementById('p-director').value.trim() || '................................................',
+                showRubrics: document.getElementById('opt-rubrics').checked,
+                showPostNote: document.getElementById('opt-postnote').checked,
+                selectedInterim,
+                selectedFinal
+            };
+        }
+
+        function buildHeaderBlock(d, subtitleBadge = '') {
+            const dateText = d.teachDate ? ` &nbsp;|&nbsp; <b>วันที่สอน:</b> ${d.teachDate}` : '';
+            return `
+                <div style="text-align:center; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 12px;">
+                    <div style="font-size: 18px; font-weight: 700;">แผนการจัดการเรียนรู้ที่ ${d.planNo} ${subtitleBadge}</div>
+                    <div style="font-size: 14.5px; font-weight: 600;">รายวิชา ${d.courseName} รหัสวิชา ${d.courseCode} &nbsp;•&nbsp; กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ</div>
+                    <div style="font-size: 14px;">ชั้น${d.gradeFull} &nbsp;•&nbsp; ${d.school} &nbsp;•&nbsp; ภาคเรียนที่ ${d.term}</div>
+                </div>
+
+                <table class="doc-table" style="margin-bottom: 12px;">
+                    <tr>
+                        <td style="width: 55%;"><b>หน่วยการเรียนรู้ที่ ${d.unitNo}:</b> ${d.unitName}</td>
+                        <td style="width: 45%;"><b>เวลาเรียน:</b> 1 ชั่วโมง (${d.totalMins} นาที)${dateText}</td>
+                    </tr>
+                    <tr>
+                        <td><b>เรื่องที่สอน (Topic):</b> ${d.topic}</td>
+                        <td><b>ผู้สอน:</b> ${d.teacher}</td>
+                    </tr>
+                </table>
+            `;
+        }
+
+        function buildIndicatorsHtml(d) {
+            const interimList = d.selectedInterim.length > 0
+                ? d.selectedInterim.map(i => `<li><b>${i.code}</b> ${i.text}</li>`).join('')
+                : `<li>- (ไม่ได้ระบุตัวชี้วัดระหว่างทาง)</li>`;
+
+            const finalList = d.selectedFinal.length > 0
+                ? d.selectedFinal.map(i => `<li><b>${i.code}</b> ${i.text}</li>`).join('')
+                : `<li>- (ไม่ได้ระบุตัวชี้วัดปลายทาง)</li>`;
+
+            return `
+                <div style="margin-left: 12px;">
+                    <div><b>• ตัวชี้วัดระหว่างทาง:</b></div>
+                    <ul style="margin: 2px 0 6px 22px; list-style-type: disc;">${interimList}</ul>
+                    <div><b>• ตัวชี้วัดปลายทาง:</b></div>
+                    <ul style="margin: 2px 0 6px 22px; list-style-type: disc;">${finalList}</ul>
+                </div>
+            `;
+        }
+
+        function buildEvaluationAndRubricsHtml(d, sectionNumber = '7') {
+            let rubricsHtml = '';
+            if (d.showRubrics) {
+                rubricsHtml = `
+                    <div class="avoid-break" style="margin-top: 8px;">
+                        <div style="font-weight: 700; font-size: 13.5px; margin-bottom: 4px;">เกณฑ์การประเมินคุณภาพ (Scoring Rubrics 3 ระดับ)</div>
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 22%;">ประเด็นการประเมิน</th>
+                                    <th style="width: 26%;">ระดับ 3 (ดี)</th>
+                                    <th style="width: 26%;">ระดับ 2 (พอใช้ - ผ่านเกณฑ์)</th>
+                                    <th style="width: 26%;">ระดับ 1 (ควรส่งเสริม)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><b>1. ด้านความรู้ (K)</b><br>ความถูกต้องของคำศัพท์/ใบงาน</td>
+                                    <td>ระบุความหมายและทำใบงานถูกต้องร้อยละ 80 ขึ้นไป</td>
+                                    <td>ระบุความหมายและทำใบงานถูกต้องร้อยละ 65–79</td>
+                                    <td>ทำใบงานถูกต้องต่ำกว่าร้อยละ 65 ต้องชี้แนะเพิ่มเติม</td>
+                                </tr>
+                                <tr>
+                                    <td><b>2. ด้านทักษะ (P)</b><br>การออกเสียงและพูดโต้ตอบ</td>
+                                    <td>ออกเสียงคำศัพท์และพูดตามโครงสร้างได้ชัดเจน คล่องแคล่ว</td>
+                                    <td>ออกเสียงและพูดโต้ตอบได้ถูกต้องเป็นส่วนใหญ่เมื่อครูชี้แนะ</td>
+                                    <td>ออกเสียงยังไม่ชัดเจน ต้องฝึกออกเสียงตามครูเป็นรายบุคคล</td>
+                                </tr>
+                                <tr>
+                                    <td><b>3. คุณลักษณะฯ (A)</b><br>ความใฝ่เรียนรู้และร่วมกิจกรรม</td>
+                                    <td>ตั้งใจร่วมกิจกรรมทุกขั้นตอน กล้าแสดงออกและส่งงานตรงเวลา</td>
+                                    <td>ร่วมกิจกรรมในชั้นเรียนและทำงานที่ได้รับมอบหมายจนสำเร็จ</td>
+                                    <td>ขาดความสนใจในบางช่วง ต้องกระตุ้นให้มีส่วนร่วม</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="avoid-break" style="margin-top: 10px;">
+                    <div style="font-weight: 700; font-size: 15px;">${sectionNumber}. การวัดและประเมินผลการเรียนรู้</div>
+                    <table class="doc-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 30%;">จุดประสงค์การเรียนรู้ (K-P-A)</th>
+                                <th style="width: 23%;">วิธีการวัด</th>
+                                <th style="width: 23%;">เครื่องมือวัด</th>
+                                <th style="width: 24%;">เกณฑ์การผ่าน</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><b>ด้านความรู้ (K):</b> บอกความหมายและสะกดคำศัพท์เป้าหมายได้</td>
+                                <td>ตรวจชิ้นงาน/ใบงาน และการถาม-ตอบ</td>
+                                <td>${d.task}</td>
+                                <td>ทำถูกต้องร้อยละ 65 ขึ้นไป (ระดับ 2 ขึ้นไป)</td>
+                            </tr>
+                            <tr>
+                                <td><b>ด้านทักษะ (P):</b> ออกเสียงคำศัพท์และพูดโต้ตอบตามโครงสร้างได้</td>
+                                <td>ประเมินการอ่านออกเสียงและพูดโต้ตอบ</td>
+                                <td>แบบประเมินทักษะการพูดภาษาอังกฤษ</td>
+                                <td>ได้ระดับคุณภาพ "พอใช้" (ระดับ 2) ขึ้นไป</td>
+                            </tr>
+                            <tr>
+                                <td><b>ด้านคุณลักษณะฯ (A):</b> มีวินัย ใฝ่เรียนรู้ และกล้าแสดงออก</td>
+                                <td>สังเกตพฤติกรรมการเข้าร่วมกิจกรรม</td>
+                                <td>แบบสังเกตพฤติกรรมผู้เรียน</td>
+                                <td>ได้ระดับคุณภาพ "พอใช้" (ระดับ 2) ขึ้นไป</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    ${rubricsHtml}
+                </div>
+            `;
+        }
+
+        function buildPostLessonAndSignaturesHtml(d, sectionNumber = '8') {
+            if (!d.showPostNote) return '';
+            return `
+                <div class="avoid-break" style="margin-top: 14px; padding-top: 10px; border-top: 1.5px dashed #475569;">
+                    <div style="font-weight: 700; font-size: 15px; margin-bottom: 4px;">${sectionNumber}. บันทึกผลหลังการจัดการเรียนรู้</div>
+                    <div style="margin-left: 10px; font-size: 13.8px;">
+                        <p style="margin: 4px 0;"><b>8.1 ผลการจัดการเรียนรู้:</b> นักเรียนชั้น${d.gradeFull} จำนวน .......... คน ผ่านเกณฑ์การประเมินจำนวน .......... คน คิดเป็นร้อยละ ..............</p>
+                        <p style="margin: 4px 0;"><b>8.2 ปัญหา / อุปสรรคที่พบ:</b> .........................................................................................................................................................</p>
+                        <p style="margin: 4px 0;"><b>8.3 แนวทางแก้ไข / ข้อเสนอแนะเพื่อพัฒนา:</b> ................................................................................................................................</p>
+                    </div>
+
+                    <table style="width: 100%; margin-top: 18px; border-collapse: collapse; border: none; font-size: 13.8px;">
+                        <tr>
+                            <td style="width: 50%; text-align: center; border: none; padding: 6px;">
+                                <div>ลงชื่อ ....................................................... ผู้สอน</div>
+                                <div style="margin-top: 3px;">(${d.teacher})</div>
+                                <div>ตำแหน่ง ${d.position}</div>
+                            </td>
+                            <td style="width: 50%; text-align: center; border: none; padding: 6px;">
+                                <div><b>ความเห็นของผู้บริหารสถานศึกษา / ผู้ที่ได้รับมอบหมาย</b></div>
+                                <div style="margin-top: 2px;">☐ อนุญาตให้นำไปใช้จัดการเรียนรู้ได้ &nbsp; ☐ ข้อเสนอแนะเพิ่มเติม ............</div>
+                                <div style="margin-top: 10px;">ลงชื่อ .......................................................</div>
+                                <div style="margin-top: 3px;">(${d.director})</div>
+                                <div>ผู้อำนวยการ${d.school}</div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            `;
+        }
+
+        // --- TEMPLATE 1: มาตรฐาน สพฐ. / วPA (ครบ 8 หัวข้อราชการ) ---
+        function renderTemplateOBEC(d) {
+            const gradeAdaptation = state.grade === 'p1'
+                ? 'เน้นการฟังเสียงต้นแบบ ออกเสียงตามพร้อมทำท่าทางประกอบ (TPR) และใช้สื่อภาพขนาดใหญ่ชัดเจน'
+                : (state.grade === 'p2'
+                    ? 'เน้นการฝึกสะกดคำ อ่านออกเสียงคำศัพท์-ประโยคสั้น ๆ และจับคู่ฝึกพูดถาม-ตอบกับเพื่อน'
+                    : 'เน้นการอ่านออกเสียงกลุ่มคำ/บทพูดเข้าจังหวะ (Chant) การจัดหมวดหมู่คำ และการสนทนาแลกเปลี่ยนข้อมูล');
+
+            return `
+                ${buildHeaderBlock(d)}
+
+                <div style="margin-bottom: 8px;">
+                    <div style="font-weight: 700; font-size: 15px;">1. มาตรฐานการเรียนรู้ / ตัวชี้วัด</div>
+                    ${buildIndicatorsHtml(d)}
+                </div>
+
+                <div style="margin-bottom: 8px;">
+                    <div style="font-weight: 700; font-size: 15px;">2. สาระสำคัญ / ความคิดรวบยอด</div>
+                    <p style="margin: 2px 0 0 14px; text-indent: 18px;">
+                        การเรียนรู้คำศัพท์ภาษาอังกฤษเกี่ยวกับ <b>${d.topic}</b> ได้แก่ <i>${d.vocab}</i> และโครงสร้างประโยค <i>"${d.structure}"</i> โดย${gradeAdaptation} ช่วยให้ผู้เรียนชั้น${d.gradeFull} สามารถสื่อสารในสถานการณ์ใกล้ตัวได้อย่างถูกต้องและมั่นใจ
+                    </p>
+                </div>
+
+                <div style="margin-bottom: 8px;">
+                    <div style="font-weight: 700; font-size: 15px;">3. จุดประสงค์การเรียนรู้ (K–P–A)</div>
+                    <ul style="margin: 2px 0 0 28px; list-style-type: decimal;">
+                        <li><b>ด้านความรู้ (Knowledge - K):</b> นักเรียนสามารถบอกความหมายและระบุคำศัพท์ (${d.vocab}) ได้ถูกต้อง</li>
+                        <li><b>ด้านทักษะกระบวนการ (Process - P):</b> นักเรียนสามารถออกเสียงคำศัพท์และพูดโต้ตอบด้วยโครงสร้าง <i>"${d.structure}"</i> ได้</li>
+                        <li><b>ด้านคุณลักษณะอันพึงประสงค์ (Attitude - A):</b> นักเรียนมีวินัย ใฝ่เรียนรู้ และมีความกล้าแสดงออกในการใช้ภาษาอังกฤษ</li>
+                    </ul>
+                </div>
+
+                <div style="margin-bottom: 8px;">
+                    <div style="font-weight: 700; font-size: 15px;">4. สาระการเรียนรู้</div>
+                    <ul style="margin: 2px 0 0 28px; list-style-type: disc;">
+                        <li><b>คำศัพท์ (Vocabulary):</b> ${d.vocab}</li>
+                        <li><b>โครงสร้างประโยค (Structure):</b> ${d.structure}</li>
+                        <li><b>หน้าที่ทางภาษา (Function):</b> การฟัง พูดให้ข้อมูล และสื่อสารเรื่องใกล้ตัวในห้องเรียน</li>
+                    </ul>
+                </div>
+
+                <table class="doc-table" style="margin-bottom: 10px;">
+                    <tr>
+                        <td style="width: 50%;">
+                            <b>5.1 สมรรถนะสำคัญของผู้เรียน</b><br>
+                            ☑ 1. ความสามารถในการสื่อสาร<br>
+                            ☑ 2. ความสามารถในการคิด<br>
+                            ☑ 3. ความสามารถในการใช้ทักษะชีวิต
+                        </td>
+                        <td style="width: 50%;">
+                            <b>5.2 คุณลักษณะอันพึงประสงค์</b><br>
+                            ☑ 1. มีวินัย &nbsp;&nbsp; ☑ 2. ใฝ่เรียนรู้<br>
+                            ☑ 3. มุ่งมั่นในการทำงาน
+                        </td>
+                    </tr>
+                </table>
+
+                <div style="margin-bottom: 8px;">
+                    <div style="font-weight: 700; font-size: 15px;">6. กิจกรรมการเรียนรู้เชิงรุก (Active Learning — รวม ${d.totalMins} นาที)</div>
+                    <div style="margin-left: 12px;">
+                        <p style="margin: 4px 0;"><b>• ขั้นที่ 1 นำเข้าสู่บทเรียน (Warm-up : ${d.times.warm} นาที)</b><br>
+                        ครูทักทายนักเรียนด้วยภาษาอังกฤษ (Classroom English) และจัดกิจกรรม <i>"${d.warmup}"</i> เพื่อกระตุ้นความสนใจ เชื่อมโยงความรู้เดิม และเตรียมความพร้อมก่อนเริ่มเรียน</p>
+
+                        <p style="margin: 4px 0;"><b>• ขั้นที่ 2 นำเสนอความรู้ (Presentation : ${d.times.pres} นาที)</b><br>
+                        1) ครูนำเสนอคำศัพท์ใหม่ ได้แก่ <b>${d.vocab}</b> ผ่านบัตรภาพ/จอทีวี ให้นักเรียนฟังเสียงต้นแบบ ออกเสียงตามพร้อมกันทั้งชั้น รายกลุ่ม และสุ่มรายบุคคล<br>
+                        2) ครูสาธิตการใช้โครงสร้างประโยค <b>"${d.structure}"</b> พร้อมยกตัวอย่างประกอบท่าทางให้นักเรียนเข้าใจความหมายโดยไม่ต้องแปลทุกคำ</p>
+
+                        <p style="margin: 4px 0;"><b>• ขั้นที่ 3 ฝึกทักษะ (Practice : ${d.times.prac} นาที)</b><br>
+                        1) นักเรียนเล่นเกมจับคู่คำศัพท์กับภาพบนหน้าจอและฝึกออกเสียงคำศัพท์ให้ชัดเจน<br>
+                        2) นักเรียนจับคู่กับเพื่อนข้างเคียง (Pair Work) ผลัดกันพูดถาม-ตอบตามโครงสร้างประโยค โดยครูเดินสังเกตการณ์และช่วยแนะนำการออกเสียงเชิงบวก</p>
+
+                        <p style="margin: 4px 0;"><b>• ขั้นที่ 4 นำไปใช้ (Production : ${d.times.prod} นาที)</b><br>
+                        นักเรียนทำภาระงาน <b>"${d.task}"</b> เพื่อตรวจสอบความเข้าใจ และสุ่มตัวแทนนักเรียนออกมาพูดนำเสนอผลงานหน้าชั้นเรียน</p>
+
+                        <p style="margin: 4px 0;"><b>• ขั้นที่ 5 สรุปผล (Wrap-up : ${d.times.wrap} นาที)</b><br>
+                        ครูและนักเรียนร่วมกันทบทวนคำศัพท์และประโยคที่เรียนในวันนี้ ครูกล่าวชมเชย (Great job!) และให้ดาวสะสมเพื่อเสริมแรงทางบวก</p>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 8px;">
+                    <div style="font-weight: 700; font-size: 15px;">6.1 สื่อการเรียนรู้ / แหล่งการเรียนรู้</div>
+                    <div style="margin-left: 14px;">1) บัตรภาพ/สื่อขึ้นจอทีวี KruEng Hub &nbsp; 2) เกมนำเข้าสู่บทเรียน (${d.warmup}) &nbsp; 3) ${d.task}</div>
+                </div>
+
+                ${buildEvaluationAndRubricsHtml(d, '7')}
+                ${buildPostLessonAndSignaturesHtml(d, '8')}
+            `;
+        }
+
+        // --- TEMPLATE 2: Active Learning (2W3P ภาษาอังกฤษ + Teacher Talk) ---
+        function renderTemplate2W3P(d) {
+            return `
+                ${buildHeaderBlock(d, '(รูปแบบ 2W3P Active English)')}
+
+                <div style="margin-bottom: 8px;">
+                    <div style="font-weight: 700; font-size: 15px;">1. ตัวชี้วัดและจุดประสงค์การเรียนรู้ (K–P–A)</div>
+                    ${buildIndicatorsHtml(d)}
+                    <div style="margin-left: 12px; margin-top: 4px;">
+                        <b>• จุดประสงค์:</b> (K) บอกความหมายคำศัพท์ <i>${d.vocab}</i> ได้ &nbsp;|&nbsp; (P) พูดสื่อสารตามโครงสร้าง <i>"${d.structure}"</i> ได้ &nbsp;|&nbsp; (A) กล้าแสดงออกและร่วมกิจกรรมอย่างมีความสุข
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 8px;">
+                    <div style="font-weight: 700; font-size: 15px;">2. สาระภาษาเป้าหมาย (Target Language)</div>
+                    <table class="doc-table">
+                        <tr>
+                            <td style="width: 50%;"><b>Target Vocabulary:</b><br>${d.vocab}</td>
+                            <td style="width: 50%;"><b>Target Sentence Structure:</b><br>${d.structure}</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div style="margin-bottom: 8px;">
+                    <div style="font-weight: 700; font-size: 15px;">3. ขั้นตอนการจัดกิจกรรมการเรียนรู้แบบ 2W3P (รวม ${d.totalMins} นาที)</div>
+                    <table class="doc-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 22%;">ขั้นตอน / เวลา</th>
+                                <th style="width: 45%;">บทบาทครู & Classroom English (Teacher Talk)</th>
+                                <th style="width: 33%;">บทบาทนักเรียน (Student Action)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><b>1. Warm-up</b><br>(${d.times.warm} นาที)</td>
+                                <td>• ทักทายและจัดกิจกรรม: ${d.warmup}<br>• <i>"Good morning class! Are you ready? Let's play!"</i></td>
+                                <td>• ร้องเพลง/เล่นเกมเคลื่อนไหวร่างกายและทบทวนคำศัพท์เดิม</td>
+                            </tr>
+                            <tr>
+                                <td><b>2. Presentation</b><br>(${d.times.pres} นาที)</td>
+                                <td>• นำเสนอภาพและออกเสียงคำศัพท์: <b>${d.vocab}</b><br>• สาธิตประโยค: <b>"${d.structure}"</b><br>• <i>"Listen carefully and repeat after me."</i></td>
+                                <td>• สังเกตภาพ ฟังเสียงต้นแบบ ออกเสียงตามพร้อมกันและรายกลุ่ม</td>
+                            </tr>
+                            <tr>
+                                <td><b>3. Practice</b><br>(${d.times.prac} นาที)</td>
+                                <td>• จัดกิจกรรมฝึก Controlled & Pair Practice<br>• เดินฟังและช่วยแก้ไขการออกเสียงรายบุคคล<br>• <i>"Work in pairs. Ask and answer with your friend."</i></td>
+                                <td>• จับคู่กับเพื่อนผลัดกันชี้ภาพและพูดถาม-ตอบตามโครงสร้าง</td>
+                            </tr>
+                            <tr>
+                                <td><b>4. Production</b><br>(${d.times.prod} นาที)</td>
+                                <td>• มอบหมายชิ้นงาน: <b>${d.task}</b><br>• สุ่มอาสาสมัครนำเสนอหน้าชั้นเรียน<br>• <i>"Show your work and tell your friends!"</i></td>
+                                <td>• ลงมือทำชิ้นงานด้วยตนเอง และออกมาพูดนำเสนอหน้าห้อง</td>
+                            </tr>
+                            <tr>
+                                <td><b>5. Wrap-up</b><br>(${d.times.wrap} นาที)</td>
+                                <td>• ทบทวนคำศัพท์หลักผ่าน Flashcards เร็ว<br>• <i>"Great job today! Give yourself a big clap!"</i></td>
+                                <td>• สรุปคำศัพท์ที่ได้เรียนรู้และรับคะแนนดาวสะสม</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                ${buildEvaluationAndRubricsHtml(d, '4')}
+                ${buildPostLessonAndSignaturesHtml(d, '5')}
+            `;
+        }
+
+        // --- TEMPLATE 3: เชิงรุก GPAS 5 Steps ---
+        function renderTemplateGPAS(d) {
+            return `
+                ${buildHeaderBlock(d, '(รูปแบบ Active Learning : GPAS 5 Steps)')}
+
+                <div style="margin-bottom: 8px;">
+                    <div style="font-weight: 700; font-size: 15px;">1. มาตรฐานการเรียนรู้ / ตัวชี้วัด</div>
+                    ${buildIndicatorsHtml(d)}
+                </div>
+
+                <div style="margin-bottom: 8px;">
+                    <div style="font-weight: 700; font-size: 15px;">2. จุดประสงค์การเรียนรู้ & สาระภาษา</div>
+                    <div style="margin-left: 14px;">
+                        • <b>ความรู้ (K):</b> เข้าใจความหมายและการสะกดคำศัพท์ (${d.vocab})<br>
+                        • <b>ทักษะ (P):</b> ใช้ประโยค <i>"${d.structure}"</i> สื่อสารและสร้างชิ้นงานได้<br>
+                        • <b>คุณลักษณะฯ (A):</b> มีวินัย ใฝ่เรียนรู้ และทำงานร่วมกับผู้อื่นได้ดี
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 8px;">
+                    <div style="font-weight: 700; font-size: 15px;">3. กระบวนการจัดการเรียนรู้เชิงรุก GPAS 5 Steps (รวม ${d.totalMins} นาที)</div>
+                    <div style="margin-left: 12px;">
+                        <p style="margin: 5px 0;"><b>ขั้นที่ 1 Gathering (ขั้นสังเกตและรวบรวมข้อมูล — ${d.times.warm + 5} นาที)</b><br>
+                        นักเรียนร่วมกิจกรรมนำเข้าสู่บทเรียน (${d.warmup}) จากนั้นสังเกตบัตรภาพและฟังการออกเสียงคำศัพท์ <b>${d.vocab}</b> และประโยคตัวอย่าง <b>"${d.structure}"</b> เพื่อรวบรวมเสียงและความหมาย</p>
+
+                        <p style="margin: 5px 0;"><b>ขั้นที่ 2 Processing (ขั้นคิดวิเคราะห์และสรุปความรู้ — ${d.times.pres} นาที)</b><br>
+                        นักเรียนร่วมกันเชื่อมโยงเสียงตัวอักษร ความหมายของคำศัพท์ และรูปแบบประโยคถาม-ตอบ ฝึกออกเสียงตามหลัก Phonics และจัดกลุ่มคำศัพท์ร่วมกับครู</p>
+
+                        <p style="margin: 5px 0;"><b>ขั้นที่ 3 Applying 1 (ขั้นปฏิบัติและสรุปความรู้หลังการปฏิบัติ — ${d.times.prac} นาที)</b><br>
+                        นักเรียนจับคู่ฝึกสนทนาโต้ตอบด้วยโครงสร้าง <i>"${d.structure}"</i> และลงมือปฏิบัติภาระงาน <b>${d.task}</b> ด้วยตนเอง</p>
+
+                        <p style="margin: 5px 0;"><b>ขั้นที่ 4 Applying 2 (ขั้นสื่อสารและนำเสนอ — ${d.times.prod - 5} นาที)</b><br>
+                        ตัวแทนนักเรียนออกมานำเสนอผลงานและพูดสื่อสารภาษาอังกฤษหน้าชั้นเรียน เพื่อนและครูร่วมกันชื่นชมและให้ข้อมูลป้อนกลับเชิงสร้างสรรค์</p>
+
+                        <p style="margin: 5px 0;"><b>ขั้นที่ 5 Self-Regulating (ขั้นประเมินเพื่อเพิ่มคุณค่าบริการสังคมและจิตสาธารณะ — ${d.times.wrap} นาที)</b><br>
+                        นักเรียนประเมินตนเองว่าออกเสียงคำใดได้ชัดเจนแล้ว และช่วยสอนเพื่อนในกลุ่มที่ยังออกเสียงไม่คล่อง พร้อมนำคำศัพท์ไปใช้ทักทาย/สื่อสารจริงในโรงเรียน</p>
+                    </div>
+                </div>
+
+                ${buildEvaluationAndRubricsHtml(d, '4')}
+                ${buildPostLessonAndSignaturesHtml(d, '5')}
+            `;
+        }
+
+        // --- TEMPLATE 4: แผนย่อหน้าเดียว (One-Page สอนสดหน้าห้อง) ---
+        function renderTemplateOnePage(d) {
+            const codes = [...d.selectedInterim, ...d.selectedFinal].map(i => i.code).join(', ') || '-';
+            return `
+                ${buildHeaderBlock(d, '(ฉบับย่อ 1 หน้า สำหรับใช้สอนหน้าห้อง)')}
+
+                <table class="doc-table">
+                    <tr>
+                        <th style="width: 24%;">ตัวชี้วัดประจำคาบ</th>
+                        <td>${codes}</td>
+                    </tr>
+                    <tr>
+                        <th>คำศัพท์เป้าหมาย (Vocab)</th>
+                        <td><b>${d.vocab}</b></td>
+                    </tr>
+                    <tr>
+                        <th>ประโยคเป้าหมาย (Structure)</th>
+                        <td><b>${d.structure}</b></td>
+                    </tr>
+                    <tr>
+                        <th>จุดประสงค์ (K-P-A)</th>
+                        <td><b>K:</b> รู้ความหมาย/สะกดคำได้ &nbsp;|&nbsp; <b>P:</b> ออกเสียงและพูดถาม-ตอบได้ &nbsp;|&nbsp; <b>A:</b> ตั้งใจและกล้าแสดงออก</td>
+                    </tr>
+                </table>
+
+                <div style="font-weight: 700; font-size: 14.5px; margin: 8px 0 4px;">ลำดับกิจกรรมการสอนหน้าห้อง (${d.totalMins} นาที)</div>
+                <table class="doc-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 22%;">ช่วงเวลา</th>
+                            <th style="width: 53%;">กิจกรรมหลักในห้องเรียน</th>
+                            <th style="width: 25%;">สื่อ / การเช็กความเข้าใจ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>1. Warm-up</b> (${d.times.warm} น.)</td>
+                            <td>${d.warmup}</td>
+                            <td>เพลง / เกมหน้าจอทีวี</td>
+                        </tr>
+                        <tr>
+                            <td><b>2. Presentation</b> (${d.times.pres} น.)</td>
+                            <td>เปิดภาพ-ฝึกออกเสียงคำศัพท์ (${d.vocab}) และสาธิตประโยค "${d.structure}"</td>
+                            <td>บัตรภาพ / เช็กการออกเสียงทั้งห้อง</td>
+                        </tr>
+                        <tr>
+                            <td><b>3. Practice</b> (${d.times.prac} น.)</td>
+                            <td>เกมทายคำศัพท์ + จับคู่เพื่อนข้างเคียงฝึกพูดถาม-ตอบสลับบทบาท</td>
+                            <td>ครูเดินฟังและช่วยแก้เสียงรายคู่</td>
+                        </tr>
+                        <tr>
+                            <td><b>4. Production</b> (${d.times.prod} น.)</td>
+                            <td>นักเรียนทำ <b>${d.task}</b> และสุ่มออกมานำเสนอ 3–5 คน</td>
+                            <td>ตรวจความถูกต้องใบงาน (≥ 65%)</td>
+                        </tr>
+                        <tr>
+                            <td><b>5. Wrap-up</b> (${d.times.wrap} น.)</td>
+                            <td>ทบทวนคำศัพท์ด่วน (Quick Flash) ชมเชยและแจกดาวสะสม</td>
+                            <td>สังเกตความมั่นใจของผู้เรียน</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="avoid-break" style="margin-top: 10px; border: 1px solid #334155; padding: 8px 10px; font-size: 13px;">
+                    <b>บันทึกสั้นหลังสอน:</b> นักเรียนผ่านเกณฑ์ ......../........ คน &nbsp;|&nbsp; ข้อสังเกต/คำที่เด็กออกเสียงยาก: ....................................................................................
+                    <div style="margin-top: 8px; display: flex; justify-content: space-between;">
+                        <span>ลงชื่อผู้สอน: ........................................ (${d.teacher})</span>
+                        <span>ผู้ตรวจ/ผอ.: ........................................</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderLessonPlan(notifySync = false) {
+            const d = collectPlanInputs();
+            const paper = document.getElementById('lesson-plan-paper');
+
+            if (state.template === 'obec') paper.innerHTML = renderTemplateOBEC(d);
+            else if (state.template === '2w3p') paper.innerHTML = renderTemplate2W3P(d);
+            else if (state.template === 'gpas') paper.innerHTML = renderTemplateGPAS(d);
+            else paper.innerHTML = renderTemplateOnePage(d);
+
+            if (notifySync) {
+                showToast('🔄 อัปเดตเนื้อหาในกระดาษตามแถบตั้งค่าเรียบร้อยครับ', 'emerald');
+            }
+        }
+
+        // =========================================================================
+        // 6. EXPORT ACTIONS: COPY, WORD (.DOC), AND PRINT / PDF
+        // =========================================================================
+        function copyPlanText() {
+            const paper = document.getElementById('lesson-plan-paper');
+            const range = document.createRange();
+            range.selectNodeContents(paper);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+
+            try {
+                document.execCommand('copy');
+                sel.removeAllRanges();
+                showToast('📋 คัดลอกแผนการสอนแล้ว นำไปวางใน Word / Google Docs ได้เลย!', 'emerald');
+            } catch (e) {
+                sel.removeAllRanges();
+                showToast('กรุณากด Ctrl+C เพื่อคัดลอกข้อความครับ', 'amber');
+            }
+        }
+
+        function exportWordDoc() {
+            const d = collectPlanInputs();
+            const contentHtml = document.getElementById('lesson-plan-paper').innerHTML;
+
+            const wordHtml = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                      xmlns:w="urn:schemas-microsoft-com:office:word"
+                      xmlns="http://www.w3.org/TR/REC-html40">
+                <head>
+                    <meta charset="utf-8">
+                    <title>แผนการจัดการเรียนรู้_${d.gradeShort}_แผนที่${d.planNo}</title>
+                    <style>
+                        @page {
+                            size: 21cm 29.7cm;
+                            margin: 1.8cm 1.8cm 2cm 2.2cm;
+                        }
+                        body {
+                            font-family: "TH SarabunPSK", "Sarabun", sans-serif;
+                            font-size: 16pt;
+                            line-height: 1.45;
+                            color: #000000;
+                        }
+                        table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin: 6pt 0;
+                        }
+                        th, td {
+                            border: 1pt solid #333333;
+                            padding: 4pt 6pt;
+                            vertical-align: top;
+                            font-size: 15pt;
+                        }
+                        th {
+                            background-color: #f1f5f9;
+                            font-weight: bold;
+                        }
+                        ul {
+                            margin-top: 2pt;
+                            margin-bottom: 4pt;
+                        }
+                    </style>
+                </head>
+                <body>
+                    ${contentHtml}
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `แผนการสอนภาษาอังกฤษ_${d.gradeShort}_หน่วย${d.unitNo}_แผนที่${d.planNo}.doc`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast('📄 ดาวน์โหลดไฟล์ Word (.doc) เรียบร้อยแล้ว!', 'emerald');
+        }
+
+        function printLessonPlan() {
+            window.print();
+        }
+
+        function showToast(message, type = 'slate') {
+            const container = document.getElementById('toast-container');
+            const styles = {
+                slate: 'bg-slate-900 text-white',
+                emerald: 'bg-emerald-600 text-white',
+                amber: 'bg-amber-500 text-slate-950'
+            };
+            const el = document.createElement('div');
+            el.className = `${styles[type] || styles.slate} px-4 py-2.5 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold transition-all duration-300 translate-y-2 opacity-0`;
+            el.textContent = message;
+            container.appendChild(el);
+
+            requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                el.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => el.remove(), 300);
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
