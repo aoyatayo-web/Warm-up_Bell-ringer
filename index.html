@@ -1,18 +1,15 @@
 <!DOCTYPE html>
 <html lang="th">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Warm-up Bell-ringer: ตัวสุ่มสคริปต์และแผนการสอน 5–10 นาที (ป.1–ป.3)</title>
+    <title>KruEng Hub ป.1–ป.3 | ศูนย์รวมเครื่องมือช่วยสอนภาษาอังกฤษ โรงเรียนรัฐบาล</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Prompt (Thai) & Nunito (English) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Prompt:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -21,1715 +18,742 @@
             font-family: 'Prompt', sans-serif;
             background-color: #f8fafc;
         }
-
         .font-en {
             font-family: 'Nunito', 'Prompt', sans-serif;
         }
-
-        /* Subtle shuffle animation */
-        @keyframes slotPop {
-            0% {
-                transform: translateY(-8px) scale(0.98);
-                opacity: 0.4;
-            }
-
-            60% {
-                transform: translateY(2px) scale(1.01);
-                opacity: 1;
-            }
-
-            100% {
-                transform: translateY(0) scale(1);
-                opacity: 1;
-            }
+        /* Smooth card hover lift */
+        .tool-card {
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
         }
-
-        .animate-slot {
-            animation: slotPop 0.25s ease-out;
+        .tool-card-active:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
         }
-
-        /* Custom Scrollbar */
+        /* Custom subtle scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
-
         ::-webkit-scrollbar-thumb {
             background: #cbd5e1;
             border-radius: 9999px;
         }
-
-        /* Print Styles for Clean Lesson Plan Card */
-        @media print {
-            body {
-                background: white !important;
-            }
-
-            .no-print {
-                display: none !important;
-            }
-
-            #main-container {
-                display: block !important;
-                max-width: 100% !important;
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-
-            #activity-card {
-                box-shadow: none !important;
-                border: 1px solid #cbd5e1 !important;
-            }
-        }
     </style>
 </head>
-
 <body class="text-slate-800 min-h-screen flex flex-col">
 
     <!-- Toast Notification Container -->
-    <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none">
-    </div>
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Top Navigation Bar -->
-    <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <!-- ========================================== -->
+    <!-- TOP NAVBAR                                 -->
+    <!-- ========================================== -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 shadow-2xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-            <!-- Brand -->
+            <!-- Brand Logo -->
             <div class="flex items-center gap-3">
-                <div
-                    class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md shadow-indigo-200 shrink-0">
-                    <i data-lucide="sparkles" class="w-6 h-6"></i>
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-indigo-700 text-white flex items-center justify-center shadow-md shadow-indigo-200 shrink-0">
+                    <i data-lucide="graduation-cap" class="w-6 h-6"></i>
                 </div>
                 <div>
-                    <h1 class="font-bold text-base sm:text-lg text-slate-900 leading-tight">
-                        Warm-up Bell-ringer <span class="text-indigo-600">ป.1–ป.3</span>
-                    </h1>
-                    <p class="text-xs text-slate-500">ตัวสุ่มสคริปต์และแผนการสอน 5–10 นาที • พร้อมใช้หน้าห้อง 30–40 คน
-                    </p>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-bold text-base sm:text-lg text-slate-900 leading-tight">
+                            KruEng Hub <span class="text-indigo-600">ป.1–ป.3</span>
+                        </h1>
+                        <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                            โรงเรียนรัฐบาล
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500">ศูนย์รวมเครื่องมือช่วยสอนภาษาอังกฤษ • เปิดใช้หน้าห้อง & ลดงานเอกสารครู</p>
                 </div>
             </div>
 
-            <!-- Quick Actions -->
-            <div class="flex flex-wrap items-center gap-2">
-                <!-- Quick Attention Getter Button -->
-                <button onclick="openLessonPlanModal()"
-                    class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition flex items-center gap-1.5">
-                    📝 แผนการสอน (50 นาที)
-                </button>
-                <div class="relative" id="attention-wrapper">
-                    <button onclick="toggleAttentionMenu()"
-                        class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs sm:text-sm font-semibold transition active:scale-95">
-                        <i data-lucide="bell-ring" class="w-4 h-4 text-amber-600"></i>
-                        <span>เรียกสติเด็กด่วน</span>
-                    </button>
-
-                    <!-- Attention Getters Popover -->
-                    <div id="attention-menu"
-                        class="hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl border border-slate-200 shadow-xl p-3 z-40 space-y-2.5">
-                        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-                            <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                                <i data-lucide="volume-2" class="w-4 h-4 text-amber-500"></i>
-                                ปุ่มเรียกสมาธิในห้องเรียน
-                            </span>
-                            <button onclick="playBellSound('chime')"
-                                class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold flex items-center gap-1 transition active:scale-95">
-                                🔔 กดกระดิ่ง
-                            </button>
-                        </div>
-                        <div class="space-y-1.5 text-xs">
-                            <div
-                                class="p-2 rounded-xl bg-slate-50 border border-slate-100 hover:border-indigo-200 transition">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-en font-bold text-indigo-700">"1-2-3, Eyes on me!"</span>
-                                    <button onclick="speakText('One, two, three, eyes on me!')"
-                                        class="p-1 rounded-lg hover:bg-indigo-100 text-indigo-600" title="ฟังเสียง">
-                                        <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                                    </button>
-                                </div>
-                                <div class="text-slate-500 mt-0.5">เด็กตอบ: <b class="font-en text-emerald-700">"1-2,
-                                        Eyes on you!"</b></div>
-                            </div>
-                            <div
-                                class="p-2 rounded-xl bg-slate-50 border border-slate-100 hover:border-indigo-200 transition">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-en font-bold text-indigo-700">"Hands on top!"</span>
-                                    <button onclick="speakText('Hands on top!')"
-                                        class="p-1 rounded-lg hover:bg-indigo-100 text-indigo-600" title="ฟังเสียง">
-                                        <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                                    </button>
-                                </div>
-                                <div class="text-slate-500 mt-0.5">เด็กเอามือแตะหัวแล้วตอบ: <b
-                                        class="font-en text-emerald-700">"That means stop!"</b></div>
-                            </div>
-                            <div
-                                class="p-2 rounded-xl bg-slate-50 border border-slate-100 hover:border-indigo-200 transition">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-en font-bold text-indigo-700">"Clap once if you hear me!"</span>
-                                    <button onclick="speakText('Clap once if you hear me! Clap twice if you hear me!')"
-                                        class="p-1 rounded-lg hover:bg-indigo-100 text-indigo-600" title="ฟังเสียง">
-                                        <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                                    </button>
-                                </div>
-                                <div class="text-slate-500 mt-0.5">เด็กปรบมือ 1 ครั้ง / 2 ครั้งตามคำสั่ง</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Library Modal Button -->
-                <button onclick="openLibraryModal('all')"
-                    class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium transition active:scale-95">
-                    <i data-lucide="library" class="w-4 h-4"></i>
-                    <span>คลังกิจกรรม (<span id="total-count-badge">18</span>)</span>
-                </button>
-
-                <!-- Favorites Button -->
-                <button onclick="openLibraryModal('favorites')"
-                    class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium transition active:scale-95">
-                    <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-400"></i>
-                    <span>รายการโปรด (<span id="fav-count-badge">0</span>)</span>
-                </button>
-
-                <!-- Projector Mode Button -->
-                <button onclick="openProjectorMode()"
-                    class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-indigo-200 transition active:scale-95">
-                    <i data-lucide="monitor-play" class="w-4 h-4"></i>
-                    <span>ขึ้นจอหน้าห้อง</span>
+            <!-- Right Actions -->
+            <div class="flex items-center gap-2">
+                <!-- Share / QR Code Button -->
+                <button onclick="openShareModal()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-indigo-200 transition active:scale-95 cursor-pointer">
+                    <i data-lucide="qr-code" class="w-4 h-4"></i>
+                    <span>แชร์เว็บ / QR ขึ้นจอทีวี</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Main Content Workspace -->
-    <main id="main-container"
-        class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- ========================================== -->
+    <!-- HERO SECTION: DAILY PHRASE + QUICK MEMO    -->
+    <!-- ========================================== -->
+    <section class="bg-gradient-to-b from-indigo-50/70 via-white to-slate-50 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 lg:py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
-        <!-- LEFT COLUMN: Smart Filter Bar, Randomizer & Live Timer -->
-        <aside class="no-print lg:col-span-4 space-y-5 lg:sticky lg:top-20">
-
-            <!-- Randomizer & Filter Card -->
-            <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-4">
-                <div class="flex items-center justify-between">
-                    <h2 class="font-bold text-slate-900 flex items-center gap-2 text-base">
-                        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-indigo-600"></i>
-                        ตั้งค่าการสุ่มกิจกรรม
-                    </h2>
-                    <button onclick="resetFilters()"
-                        class="text-xs text-indigo-600 hover:underline font-medium">ล้างตัวกรอง</button>
-                </div>
-
-                <!-- Grade Level -->
-                <div>
-                    <label class="block text-xs font-semibold text-slate-500 mb-1.5">ระดับชั้น (Grade)</label>
-                    <div class="grid grid-cols-4 gap-1.5" id="filter-grade">
-                        <button onclick="setFilter('grade', 'all')" data-val="all"
-                            class="filter-btn py-1.5 rounded-xl text-xs font-semibold border transition">ทั้งหมด</button>
-                        <button onclick="setFilter('grade', 'ป.1')" data-val="ป.1"
-                            class="filter-btn py-1.5 rounded-xl text-xs font-semibold border transition">ป.1</button>
-                        <button onclick="setFilter('grade', 'ป.2')" data-val="ป.2"
-                            class="filter-btn py-1.5 rounded-xl text-xs font-semibold border transition">ป.2</button>
-                        <button onclick="setFilter('grade', 'ป.3')" data-val="ป.3"
-                            class="filter-btn py-1.5 rounded-xl text-xs font-semibold border transition">ป.3</button>
+                <!-- Welcome & Daily Classroom English Banner (7 cols) -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs flex flex-col justify-between space-y-4">
+                    <div class="space-y-1.5">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span>พร้อมใช้งานทันที • ไม่ต้องล็อกอิน</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug pt-1">
+                            สวัสดีครับคุณครู! วันนี้อยากใช้เครื่องมือช่วยสอนชิ้นไหนดีครับ?
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                            เลือกคลิกเครื่องมือด้านล่างเพื่อเปิดสอนผ่านจอทีวีหน้าห้องเรียน หรือพิมพ์ใบงานและแผนการสอน A4 ได้ในคลิกเดียว
+                        </p>
                     </div>
-                </div>
 
-                <!-- Duration -->
-                <div>
-                    <label class="block text-xs font-semibold text-slate-500 mb-1.5">ระยะเวลา (Duration)</label>
-                    <div class="grid grid-cols-4 gap-1.5" id="filter-duration">
-                        <button onclick="setFilter('duration', 'all')" data-val="all"
-                            class="filter-btn py-1.5 rounded-xl text-xs font-semibold border transition">ทั้งหมด</button>
-                        <button onclick="setFilter('duration', '5')" data-val="5"
-                            class="filter-btn py-1.5 rounded-xl text-xs font-semibold border transition">5 นาที</button>
-                        <button onclick="setFilter('duration', '7')" data-val="7"
-                            class="filter-btn py-1.5 rounded-xl text-xs font-semibold border transition">7 นาที</button>
-                        <button onclick="setFilter('duration', '10')" data-val="10"
-                            class="filter-btn py-1.5 rounded-xl text-xs font-semibold border transition">10
-                            นาที</button>
-                        <!-- ปุ่มเดิม: ทั้งหมด, 5 นาที, 7 นาที, 10 นาที -->
-                        <button onclick="setFilter('duration', 'custom')" data-filter="duration" data-val="custom"
-                            class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition">
-                            กำหนดเอง
-                        </button>
-
-                        <!-- ช่องกรอกเวลากำหนดเอง (ซ่อนไว้ก่อน จะโผล่เมื่อกดปุ่มกำหนดเอง) -->
-                        <div id="custom-duration-box"
-                            class="hidden mt-2 flex items-center gap-2 bg-indigo-50/70 p-2 rounded-xl border border-indigo-100">
-                            <span class="text-xs font-medium text-indigo-700">ตั้งเวลา:</span>
-                            <input id="custom-duration-input" type="number" min="1" max="60" value="15"
-                                oninput="setCustomDuration(this.value)"
-                                class="w-16 px-2 py-1 text-center text-sm font-bold text-indigo-700 bg-white border border-indigo-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400">
-                            <span class="text-xs text-slate-600">นาที (ใช้กับตัวจับเวลาทันที)</span>
+                    <!-- Classroom English of the Day Box -->
+                    <div class="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl p-4 text-white shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-100 flex items-center gap-1.5">
+                                <i data-lucide="message-circle-heart" class="w-3.5 h-3.5"></i>
+                                ประโยค Classroom English ประจำวัน
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="speakDailyPhrase()" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white text-xs font-semibold flex items-center gap-1 transition active:scale-95 cursor-pointer" title="ฟังเสียงอ่านภาษาอังกฤษ">
+                                    <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                                    <span>ฟังเสียง</span>
+                                </button>
+                                <button onclick="nextDailyPhrase()" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold flex items-center gap-1 transition active:scale-95 cursor-pointer" title="สุ่มประโยคใหม่">
+                                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                    <span>สุ่มประโยค</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="daily-phrase-en" class="font-en text-lg sm:text-xl font-black tracking-wide leading-snug">
+                            "Good morning, everyone! Are you ready?"
+                        </div>
+                        <div id="daily-phrase-th" class="text-xs sm:text-sm text-indigo-100 mt-1">
+                            🗣️ อ่านว่า: กู๊ด มอร์-นิ่ง เอฟ-วรี-วัน อาร์ ยู เรด-ดี้ • (สวัสดีตอนเช้าทุกคน พร้อมเรียนหรือยังเอ่ย?)
                         </div>
                     </div>
                 </div>
 
-                <!-- Classroom Vibe -->
-                <div>
-                    <label class="block text-xs font-semibold text-slate-500 mb-1.5">บรรยากาศห้องเรียน (Vibe)</label>
-                    <select id="select-vibe" onchange="setFilter('vibe', this.value)"
-                        class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        <option value="all">✨ ทั้งหมด (ทุกบรรยากาศ)</option>
-                        <option value="energizer">⚡ ปลุกเด็กง่วง (Energizer)</option>
-                        <option value="calm">🧘 เรียกสมาธิ (Calm & Focus)</option>
-                        <option value="speaking">🗣️ ฝึกพูด-ฟัง (Speaking)</option>
-                        <option value="vocab">🔤 ทบทวนศัพท์ (Vocab Review)</option>
-                    </select>
-                </div>
-
-                <!-- Topic & Prep Grid -->
-                <div class="grid grid-cols-2 gap-2.5">
+                <!-- Teacher's Quick Memo Card (5 cols - Auto-saved in localStorage) -->
+                <div class="lg:col-span-5 bg-amber-50/70 rounded-3xl border border-amber-200/80 p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 mb-1.5">หมวดคำศัพท์</label>
-                        <select id="select-topic" onchange="setFilter('topic', this.value)"
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                            <option value="all">สุ่มทุกหมวด</option>
-                            <option value="animals">🐾 Animals</option>
-                            <option value="body">🖐️ Body Parts</option>
-                            <option value="colors_numbers">🎨 Colors & Numbers</option>
-                            <option value="classroom">✏️ Classroom</option>
-                            <option value="food">🍎 Food & Fruits</option>
-                            <option value="feelings_greetings">😊 Feelings & Greetings</option>
-                            <option value="actions">🏃 Actions</option>
-                        </select>
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-xl bg-amber-400/20 text-amber-700 flex items-center justify-center">
+                                    <i data-lucide="sticky-note" class="w-4 h-4"></i>
+                                </div>
+                                <h3 class="font-bold text-sm sm:text-base text-amber-950">กระดาษโน้ตช่วยจำคุณครู</h3>
+                            </div>
+                            <span id="memo-save-status" class="text-[11px] font-medium text-amber-700 bg-amber-100/80 px-2 py-0.5 rounded-full">
+                                บันทึกอัตโนมัติในเครื่อง
+                            </span>
+                        </div>
+                        <p class="text-xs text-amber-800/80 mb-3">
+                            จดบันทึกสั้น ๆ เช่น วันนี้สอนห้อง ป.1/2 ถึงคำศัพท์หมวดไหน หรือนัดส่งใบงานวันไหน (เปิดมาครั้งหน้าข้อความไม่หาย)
+                        </p>
+                        <textarea
+                            id="teacher-memo"
+                            rows="4"
+                            oninput="saveTeacherMemo(this.value)"
+                            placeholder="ตัวอย่าง:&#10;- ป.1/1 สอนหมวด Animals ถึงคำว่า Lion แล้ว&#10;- ป.2/3 พรุ่งนี้พิมพ์ใบงานโยงเส้นหมวด Fruits 35 แผ่น"
+                            class="w-full rounded-2xl border border-amber-200 bg-white/90 p-3 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 resize-none leading-relaxed"
+                        ></textarea>
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-500 mb-1.5">อุปกรณ์ที่มี</label>
-                        <select id="select-prep" onchange="setFilter('prep', this.value)"
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                            <option value="all">ทั้งหมด</option>
-                            <option value="zero">🙌 ไม่ใช้อุปกรณ์</option>
-                            <option value="board">🖍️ ใช้กระดาน</option>
-                            <option value="tv">📺 ใช้จอทีวี</option>
-                        </select>
+                    <div class="flex items-center justify-between pt-2.5 text-[11px] text-amber-800/75">
+                        <span>💡 ข้อมูลเก็บเฉพาะในเบราว์เซอร์เครื่องนี้</span>
+                        <button onclick="clearTeacherMemo()" class="text-amber-700 hover:text-red-600 font-semibold hover:underline cursor-pointer">
+                            ล้างโน้ต
+                        </button>
                     </div>
                 </div>
 
-                <!-- Match count indicator -->
-                <div class="text-xs text-center text-slate-500 pt-1">
-                    พบกิจกรรมที่ตรงเงื่อนไข <span id="match-count" class="font-bold text-indigo-600">18</span> กิจกรรม
-                </div>
+            </div>
+        </div>
+    </section>
 
-                <!-- BIG RANDOMIZE BUTTON -->
-                <button id="btn-randomize" onclick="randomizeActivity()"
-                    class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-base shadow-lg shadow-indigo-200 flex items-center justify-center gap-2 transition active:scale-[0.98]">
-                    <span class="text-xl">🎲</span>
-                    <span>สุ่มกิจกรรม Warm-up ทันที!</span>
+    <!-- ========================================== -->
+    <!-- MAIN TOOLS PORTAL DIRECTORY                -->
+    <!-- ========================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 space-y-6">
+
+        <!-- Filter Tabs, Search & Hide Coming Soon Toggle -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3.5 bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-2xs">
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap items-center gap-1.5" id="category-tabs">
+                <button onclick="setCategoryFilter('all')" data-cat="all" class="cat-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+                    ทั้งหมด
+                </button>
+                <button onclick="setCategoryFilter('classroom')" data-cat="classroom" class="cat-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    📺 ใช้สอนหน้าห้อง
+                </button>
+                <button onclick="setCategoryFilter('document')" data-cat="document" class="cat-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    📄 ลดภาระงานเอกสาร
+                </button>
+                <button onclick="setCategoryFilter('coming_soon')" data-cat="coming_soon" class="cat-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    🚀 เตรียมเพิ่มใหม่
                 </button>
             </div>
 
-            <!-- Built-in Live Classroom Timer Card -->
-            <div class="bg-slate-900 text-white rounded-3xl p-5 shadow-md space-y-3.5">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                        <i data-lucide="timer" class="w-4 h-4 text-amber-400"></i>
-                        จับเวลาสอนจริง (Live Timer)
-                    </span>
-                    <div class="flex items-center gap-1">
-                        <button onclick="adjustTimer(-60)"
-                            class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-semibold transition">-1
-                            นาที</button>
-                        <button onclick="adjustTimer(60)"
-                            class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-semibold transition">+1
-                            นาที</button>
-                    </div>
+            <!-- Right Search + Hide Coming Soon Switch -->
+            <div class="flex flex-wrap items-center gap-3">
+                <!-- Search Input -->
+                <div class="relative flex-1 sm:w-56">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input
+                        id="tool-search"
+                        type="text"
+                        oninput="handleSearch(this.value)"
+                        placeholder="ค้นหาเครื่องมือ..."
+                        class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    >
                 </div>
 
-                <div class="text-center py-1">
-                    <div id="timer-display" class="font-en text-5xl font-black tracking-wider text-white tabular-nums">
-                        05:00</div>
-                </div>
+                <!-- Toggle Hide Coming Soon -->
+                <label class="flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer select-none bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 hover:border-slate-300">
+                    <input
+                        id="toggle-hide-soon"
+                        type="checkbox"
+                        onchange="toggleHideComingSoon(this.checked)"
+                        class="rounded text-indigo-600 focus:ring-indigo-500 w-3.5 h-3.5"
+                    >
+                    <span>แสดงเฉพาะที่พร้อมใช้</span>
+                </label>
+            </div>
+        </div>
 
-                <!-- Progress Bar -->
-                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-                    <div id="timer-progress"
-                        class="h-full bg-gradient-to-r from-emerald-400 to-amber-400 transition-all duration-300"
-                        style="width: 100%"></div>
-                </div>
+        <!-- Dynamic Cards Grid -->
+        <div id="tools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-5">
+            <!-- Rendered dynamically from APP_TOOLS via JavaScript -->
+        </div>
 
-                <!-- Timer Controls -->
-                <div class="grid grid-cols-3 gap-2 pt-1">
-                    <button id="btn-timer-toggle" onclick="toggleTimer()"
-                        class="col-span-2 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm flex items-center justify-center gap-1.5 transition active:scale-95">
-                        <i data-lucide="play" class="w-4 h-4 fill-white"></i>
-                        <span>เริ่มจับเวลา</span>
-                    </button>
-                    <button onclick="resetTimer()"
-                        class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm flex items-center justify-center gap-1 transition active:scale-95">
-                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                        <span>รีเซ็ต</span>
-                    </button>
+        <!-- Developer / Teacher Note on How to Add New Pages Easily -->
+        <div class="bg-slate-100/90 border border-dashed border-slate-300 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-600">
+            <div class="flex items-start sm:items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-indigo-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="code-2" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-slate-800">ออกแบบรองรับการขยายระบบในอนาคต:</span>
+                    <span>เมื่อสร้างไฟล์หน้าใหม่ (เช่น <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 text-indigo-700">phonics.html</code>) เพียงเปิดไฟล์หน้า Home นี้ใน VS Code แล้วเพิ่มข้อมูลใน <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 text-indigo-700">APP_TOOLS</code> การ์ดใหม่จะแสดงผลทันที</span>
                 </div>
             </div>
-
-        </aside>
-
-        <!-- RIGHT COLUMN: Detailed Activity Plan & Teacher Script -->
-        <section class="lg:col-span-8">
-            <div id="activity-card" class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
-                <!-- Populated dynamically by JS -->
-            </div>
-        </section>
+        </div>
 
     </main>
 
     <!-- ========================================== -->
-    <!-- PROJECTOR / FULLSCREEN MODE MODAL          -->
+    <!-- FOOTER                                     -->
     <!-- ========================================== -->
-    <div id="projector-modal"
-        class="no-print hidden fixed inset-0 z-50 bg-slate-950 text-white flex flex-col justify-between p-6 sm:p-10">
-        <!-- Top Bar -->
-        <div class="flex items-center justify-between gap-4 border-b border-slate-800 pb-4">
+    <footer class="bg-white border-t border-slate-200 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-700">KruEng Hub ป.1–ป.3</span>
+                <span>•</span>
+                <span>ชุดเครื่องมือเว็บแอปช่วยสอนภาษาอังกฤษสำหรับครูโรงเรียนรัฐบาล</span>
+            </div>
             <div class="flex items-center gap-3">
-                <span id="proj-emoji" class="text-4xl">🎯</span>
-                <div>
-                    <h2 id="proj-title-en" class="font-en text-2xl sm:text-3xl font-black text-white leading-tight">
-                        Activity Title</h2>
-                    <p id="proj-title-th" class="text-sm sm:text-base text-slate-400">ชื่อกิจกรรมภาษาไทย</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-4">
-                <!-- Big Projector Timer -->
-                <div class="flex items-center gap-3 bg-slate-900 border border-slate-700 px-4 py-2 rounded-2xl">
-                    <span id="proj-timer-display"
-                        class="font-en text-3xl sm:text-4xl font-black text-amber-400 tabular-nums">05:00</span>
-                    <button onclick="toggleTimer()" id="proj-timer-btn"
-                        class="p-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white transition">
-                        <i data-lucide="play" class="w-5 h-5 fill-white"></i>
-                    </button>
-                </div>
-                <button onclick="closeProjectorMode()"
-                    class="px-4 py-2.5 rounded-2xl bg-slate-800 hover:bg-red-600 text-white font-semibold text-sm flex items-center gap-1.5 transition">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                    <span class="hidden sm:inline">ออกโหมดจอใหญ่</span>
-                </button>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-medium">Version 1.0 (Portal Edition)</span>
             </div>
         </div>
-
-        <!-- Center Huge Prompt Display (Readable from 8 meters away) -->
-        <div class="flex-1 flex flex-col items-center justify-center text-center my-4">
-            <div id="proj-prompt-box" class="flex flex-col items-center justify-center space-y-5 max-w-4xl">
-                <div id="proj-prompt-emoji"
-                    class="text-[110px] sm:text-[150px] leading-none drop-shadow-lg select-none">🐶</div>
-                <div id="proj-prompt-en"
-                    class="font-en text-5xl sm:text-7xl md:text-8xl font-black tracking-wide text-white leading-tight">
-                    Dog</div>
-                <div id="proj-prompt-th"
-                    class="text-2xl sm:text-3xl font-medium text-amber-300 bg-slate-900/80 px-6 py-2 rounded-full border border-slate-800">
-                    สุนัข</div>
-            </div>
-        </div>
-
-        <!-- Bottom Controls -->
-        <div class="flex flex-wrap items-center justify-center gap-4 pt-4 border-t border-slate-800">
-            <button onclick="speakCurrentPrompt()"
-                class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-lg flex items-center gap-2.5 shadow-lg transition active:scale-95">
-                <i data-lucide="volume-2" class="w-6 h-6"></i>
-                <span>อ่านออกเสียง (Speak)</span>
-            </button>
-            <button onclick="nextPrompt()"
-                class="px-8 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-lg flex items-center gap-2.5 shadow-lg transition active:scale-95">
-                <i data-lucide="shuffle" class="w-6 h-6"></i>
-                <span>โจทย์ข้อต่อไป (Next)</span>
-            </button>
-            <button onclick="playBellSound('chime')"
-                class="px-5 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-lg flex items-center gap-2 transition active:scale-95">
-                <span>🔔</span>
-                <span>กระดิ่ง</span>
-            </button>
-        </div>
-    </div>
+    </footer>
 
     <!-- ========================================== -->
-    <!-- LIBRARY & FAVORITES MODAL                  -->
+    <!-- SHARE & QR CODE MODAL (FOR SMART TV/LINE)  -->
     <!-- ========================================== -->
-    <div id="library-modal"
-        class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
-            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+    <div id="share-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 relative">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div class="flex items-center gap-2">
-                    <button id="tab-lib-all" onclick="switchLibraryTab('all')"
-                        class="px-4 py-1.5 rounded-xl text-sm font-bold transition">คลังกิจกรรมทั้งหมด (18)</button>
-                    <button id="tab-lib-fav" onclick="switchLibraryTab('favorites')"
-                        class="px-4 py-1.5 rounded-xl text-sm font-bold transition">⭐ รายการโปรด</button>
+                    <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                        <i data-lucide="qr-code" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base text-slate-900">แชร์เว็บแอป / สแกนขึ้นจอ</h3>
+                        <p class="text-xs text-slate-500">ส่งลิงก์ให้เพื่อนครู หรือสแกนเปิดบนมือถือ/แท็บเล็ต</p>
+                    </div>
                 </div>
-                <button onclick="closeLibraryModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+                <button onclick="closeShareModal()" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-700 cursor-pointer">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-            <div id="library-grid" class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <!-- Populated dynamically -->
-            </div>
-        </div>
-    </div>
-    <!-- Modal แผนการสอนฉบับสมบูรณ์ (มาตรฐาน สพฐ. / วPA) -->
-    <div id="lesson-plan-modal"
-        class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
-            <!-- Header -->
-            <div class="px-6 py-4 bg-emerald-700 text-white flex items-center justify-between">
-                <div>
-                    <h3 class="text-lg font-bold">📝 แผนการจัดการเรียนรู้ (มาตรฐาน สพฐ. / พร้อมส่ง วPA)</h3>
-                    <p class="text-xs text-emerald-100">กรอกข้อมูลหัวแผนด้านล่าง
-                        หรือคลิกแก้ข้อความในแผนได้ทุกจุดก่อนสั่งพิมพ์ A4</p>
-                </div>
-                <button onclick="closeLessonPlanModal()"
-                    class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
+
+            <!-- Auto QR Code Display -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col items-center justify-center text-center">
+                <img
+                    id="qr-image"
+                    src="https://placehold.co/220x220/f8fafc/4f46e5?text=QR+Code"
+                    onerror="this.src='https://placehold.co/220x220/f8fafc/4f46e5?text=KruEng+Hub'"
+                    alt="QR Code สำหรับเข้าเว็บ"
+                    class="w-48 h-48 rounded-xl bg-white p-2 border border-slate-200 shadow-2xs"
+                >
+                <span class="text-xs text-slate-500 mt-2.5">สแกนด้วยกล้องมือถือหรือแอป LINE ได้ทันที</span>
             </div>
 
-            <!-- แถบกรอกข้อมูลหัวแผนด่วน -->
-            <div
-                class="px-6 py-3 bg-emerald-50/70 border-b border-emerald-100 grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
-                <div>
-                    <label class="text-slate-500 block mb-0.5">โรงเรียน</label>
-                    <input id="lp-school" type="text" value="โรงเรียน................................"
-                        oninput="renderLessonPlanBody()"
-                        class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
-                </div>
-                <div>
-                    <label class="text-slate-500 block mb-0.5">หน่วยการเรียนรู้ที่ / แผนที่</label>
-                    <input id="lp-unit" type="text" value="หน่วยที่ 1 แผนที่ 1" oninput="renderLessonPlanBody()"
-                        class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
-                </div>
-                <div>
-                    <label class="text-slate-500 block mb-0.5">ภาคเรียน / ปีการศึกษา</label>
-                    <input id="lp-term" type="text" value="ภาคเรียนที่ 1 / 2569" oninput="renderLessonPlanBody()"
-                        class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
-                </div>
-                <div>
-                    <label class="text-slate-500 block mb-0.5">ชื่อครูผู้สอน</label>
-                    <input id="lp-teacher" type="text" value="นางสาว/นาย ................................"
-                        oninput="renderLessonPlanBody()"
-                        class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
-                </div>
-            </div>
-
-            <!-- เนื้อหาแผนการสอน (คลิกแก้ไขได้ทุกบรรทัด) -->
-            <div id="lesson-plan-content" contenteditable="true"
-                class="p-6 overflow-y-auto text-sm text-slate-800 space-y-4 leading-relaxed focus:outline-none">
-            </div>
-
-            <!-- Footer ปุ่มใช้งานจริง -->
-            <div
-                class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs text-slate-500">💡 ครบ 8 องค์ประกอบ สพฐ. + ตาราง Rubrics + บันทึกหลังสอน</span>
+            <!-- Copy URL Box -->
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">ลิงก์หน้าเว็บปัจจุบัน (URL)</label>
                 <div class="flex items-center gap-2">
-                    <button onclick="copyLessonPlan()"
-                        class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
-                        📋 คัดลอกลง Word
-                    </button>
-                    <button onclick="printLessonPlan()"
-                        class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition">
-                        🖨️ พิมพ์แผน (A4)
+                    <input
+                        id="share-url-input"
+                        type="text"
+                        readonly
+                        class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-700 focus:outline-none"
+                    >
+                    <button onclick="copyShareUrl()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 transition active:scale-95 shrink-0 cursor-pointer">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span>คัดลอกลิงก์</span>
                     </button>
                 </div>
             </div>
         </div>
     </div>
+
     <script>
-        // ==========================================
-        // 1. CURATED LIBRARY OF 18 WARM-UP ACTIVITIES
-        // ==========================================
-        const ACTIVITIES = [
+        // =========================================================================
+        // 📌 จุดที่ 1: รายการเครื่องมือในหน้า HOME (เพิ่ม/แก้ไขหน้าใหม่ตรงนี้ได้เลย!)
+        // =========================================================================
+        // วิธีเพิ่มหน้าใหม่ในอนาคต:
+        // 1. คัดลอกบล็อก { ... } ด้านล่างไปวางต่อท้ายใน APP_TOOLS
+        // 2. แก้ href: 'ชื่อไฟล์ใหม่.html' และเปลี่ยน status: 'active' เพื่อเปิดใช้งานปุ่มทันที
+        // 3. สี (color) ที่รองรับ: 'indigo' | 'emerald' | 'amber' | 'rose' | 'sky' | 'violet'
+        // =========================================================================
+        const APP_TOOLS = [
             {
-                id: 'simon_says',
-                titleEn: 'Simon Says',
-                titleTh: 'ไซมอนสั่งทำ (ฝึกฟังคำสั่งและอวัยวะ)',
-                emoji: '🙋‍♂️',
-                grades: ['ป.1', 'ป.2', 'ป.3'],
-                duration: 5,
-                vibe: 'energizer',
-                topic: 'body',
-                prep: 'zero',
-                timeline: [
-                    { time: 'นาทีที่ 0–1', step: 'เกริ่นนำและตั้งกติกา', detail: 'ให้เด็กยืนขึ้นข้างโต๊ะ อธิบายว่าต้องทำตามเฉพาะคำสั่งที่ขึ้นต้นด้วย "Simon says..." เท่านั้น' },
-                    { time: 'นาทีที่ 1–4', step: 'ดำเนินกิจกรรม', detail: 'ครูออกคำสั่งช้า ๆ ก่อนแล้วค่อยเร่งจังหวะ ใครทำผิดให้นั่งลงและช่วยครูจับผิดเพื่อน' },
-                    { time: 'นาทีที่ 4–5', step: 'สรุปและชมเชย', detail: 'ปรบมือให้คนที่เหลือรอดกลุ่มสุดท้าย และทบทวนคำศัพท์อวัยวะ 3 คำก่อนเริ่มบทเรียน' }
-                ],
-                scripts: [
-                    { teacherEn: 'Stand up, everyone! Let\'s play Simon Says.', phonetic: 'สแตนด์ อัพ เอฟ-วรี-วัน เล็ตส์ เพลย์ ไซ-มอน เซย์ส', th: 'ทุกคนยืนขึ้นครับ/ค่ะ เรามาเล่นเกมไซมอนสั่งทำกัน', studentEn: 'Yes, teacher!' },
-                    { teacherEn: 'Simon says, touch your nose!', phonetic: 'ไซ-มอน เซย์ส ทัช ยัวร์ โนส', th: 'ไซมอนบอกว่า จับจมูก!', studentEn: '(นักเรียนเอามือจับจมูก)' },
-                    { teacherEn: 'Touch your ears! ... Oops! I didn\'t say Simon says!', phonetic: 'ทัช ยัวร์ เอียร์ส ... อุ๊ปส์ ไอ ดิด-เดินท์ เซย์ ไซ-มอน เซย์ส', th: 'จับหู! ... อ้าว ครูไม่ได้พูดว่าไซมอนบอกนะ!', studentEn: 'Oh no! / Haha!' }
-                ],
-                prompts: [
-                    { emoji: '👃', text: 'Simon says, touch your nose!', sub: 'จับจมูก' },
-                    { emoji: '👂', text: 'Simon says, touch your ears!', sub: 'จับหู' },
-                    { emoji: '💆', text: 'Simon says, touch your head!', sub: 'จับศีรษะ' },
-                    { emoji: '🙌', text: 'Hands up! (หลอก! ไม่มี Simon says)', sub: 'ยกมือขึ้น (อย่าทำตาม!)' },
-                    { emoji: '👏', text: 'Simon says, clap your hands!', sub: 'ปรบมือ' },
-                    { emoji: '🦵', text: 'Simon says, touch your knees!', sub: 'จับหัวเข่า' }
-                ],
-                tip: 'สำหรับห้อง 30–40 คน ไม่ต้องคัดเด็กออกจริงจังจนเด็กเบื่อ ให้คนที่ทำผิด "หมุนตัว 1 รอบ" แล้วเล่นต่อได้ทันที เด็กทุกคนจะได้มีส่วนร่วมจนจบครับ'
+                id: 'warmup',
+                status: 'active', // 'active' = เปิดใช้งานแล้ว | 'coming_soon' = กำลังพัฒนา
+                title: 'Warm-up & แผนการสอน สพฐ.',
+                subtitle: 'ตัวสุ่มกิจกรรมหน้าห้อง 5–10 นาที',
+                description: 'สุ่มเกมนำเข้าสู่บทเรียนพร้อมสคริปต์ครูพูด เสียงอ่าน จับเวลา โหมดขึ้นจอทีวี และสร้างแผนการสอน 50 นาที (วPA)',
+                href: 'warmup.html',
+                category: 'classroom', // 'classroom' = ใช้สอนหน้าห้อง | 'document' = ลดภาระงานเอกสาร
+                badge: 'พร้อมใช้งาน',
+                color: 'indigo',
+                icon: 'sparkles',
+                features: ['สคริปต์ครู + คำอ่านไทย', 'โหมดจอทีวีหน้าห้อง', 'แผนการสอน 50 นาที']
             },
             {
-                id: 'stand_up_if',
-                titleEn: 'Stand Up If...',
-                titleTh: 'ลุกขึ้นยืนถ้าใช่คุณ (ทบทวนสีและอาหาร)',
-                emoji: '🪑',
-                grades: ['ป.1', 'ป.2', 'ป.3'],
-                duration: 5,
-                vibe: 'energizer',
-                topic: 'food',
-                prep: 'zero',
-                timeline: [
-                    { time: 'นาทีที่ 0–1', step: 'อธิบายกติกา', detail: 'บอกเด็กว่าถ้าประโยคที่ครูพูดตรงกับตัวเอง ให้รีบลุกขึ้นยืนแล้วพูดว่า "Me!"' },
-                    { time: 'นาทีที่ 1–4', step: 'ดำเนินกิจกรรม', detail: 'ครูอ่านประโยคทีละข้อ เด็กที่ตรงเงื่อนไขลุกขึ้นยืน ครูถามต่อสั้น ๆ แล้วให้นั่งลง' },
-                    { time: 'นาทีที่ 4–5', step: 'สรุปและเชื่อมเข้าบทเรียน', detail: 'ชมเชยความไวในการฟัง และสรุปคำศัพท์ที่เจอในเกม' }
-                ],
-                scripts: [
-                    { teacherEn: 'Listen carefully! Stand up if you like apples.', phonetic: 'ลิส-เซิน แคร์-ฟุล-ลี สแตนด์ อัพ อิฟ ยู ไลค์ แอป-เปิลส์', th: 'ตั้งใจฟังนะ! ลุกขึ้นยืนถ้าหนูชอบแอปเปิล', studentEn: 'Me! I like apples!' },
-                    { teacherEn: 'Good job! Now sit down, please.', phonetic: 'กู๊ด จ็อบ นาว ซิท ดาวน์ พลีส', th: 'เก่งมาก! นั่งลงได้เลยครับ/ค่ะ', studentEn: '(นั่งลง)' },
-                    { teacherEn: 'Stand up if you have a blue bag!', phonetic: 'สแตนด์ อัพ อิฟ ยู แฮฟ อะ บลู แบ็ก', th: 'ลุกขึ้นยืนถ้าหนูมีกระเป๋าสีน้ำเงิน!', studentEn: 'Me!' }
-                ],
-                prompts: [
-                    { emoji: '🍎', text: 'Stand up if you like apples!', sub: 'ลุกขึ้นถ้าชอบแอปเปิล' },
-                    { emoji: '🍌', text: 'Stand up if you like bananas!', sub: 'ลุกขึ้นถ้าชอบกล้วย' },
-                    { emoji: '🐶', text: 'Stand up if you have a dog!', sub: 'ลุกขึ้นถ้าที่บ้านเลี้ยงสุนัข' },
-                    { emoji: '🍦', text: 'Stand up if you like ice cream!', sub: 'ลุกขึ้นถ้าชอบไอศกรีม' },
-                    { emoji: '🔴', text: 'Stand up if you like red!', sub: 'ลุกขึ้นถ้าชอบสีแดง' },
-                    { emoji: '🥛', text: 'Stand up if you drank milk today!', sub: 'ลุกขึ้นถ้าวันนี้ดื่มนมแล้ว' }
-                ],
-                tip: 'ให้เด็กยืนอยู่กับที่หน้าเก้าอี้ตัวเอง ไม่ต้องเดินออกมานอกแถว เพื่อป้องกันการชนกันในห้องที่โต๊ะเรียนชิดกันครับ'
+                id: 'worksheet',
+                status: 'active',
+                title: 'สร้างใบงานอัตโนมัติ (A4)',
+                subtitle: 'Worksheet Generator พร้อมพิมพ์ในคลิกเดียว',
+                description: 'สร้างใบงานโยงเส้น เติมอักษร คัดลายมือเส้นประ และวงกลมคำศัพท์ มีโหมดขาว-ดำสำหรับถ่ายเอกสารและใบเฉลย',
+                href: 'worksheet.html',
+                category: 'document',
+                badge: 'พร้อมใช้งาน',
+                color: 'emerald',
+                icon: 'printer',
+                features: ['6 รูปแบบใบงานยอดฮิต', 'โหมดขาว-ดำประหยัดหมึก', 'พิมพ์ใบเฉลยได้ทันที']
             },
             {
-                id: 'whisper_chain',
-                titleEn: 'Whisper Chain',
-                titleTh: 'เกมกระซิบส่งสาร (แข่งกันเป็นแถว)',
-                emoji: '🗣️',
-                grades: ['ป.2', 'ป.3'],
-                duration: 10,
-                vibe: 'vocab',
-                topic: 'animals',
-                prep: 'board',
-                timeline: [
-                    { time: 'นาทีที่ 0–2', step: 'แบ่งทีมตามแถวโต๊ะ', detail: 'ใช้แถวโต๊ะเรียนเดิมแบ่งเป็น 4–5 ทีม ไม่ต้องย้ายโต๊ะ ให้คนหลังสุดเป็นคนเริ่ม' },
-                    { time: 'นาทีที่ 2–8', step: 'แข่งกระซิบส่งคำ', detail: 'ครูเรียกคนหลังสุดของทุกแถวมาดูคำศัพท์ แล้วกลับไปกระซิบต่อกันไปข้างหน้า คนหน้าสุดวิ่งมาเขียนหรือพูดคำนั้น' },
-                    { time: 'นาทีที่ 8–10', step: 'เฉลยและให้ดาว', detail: 'ให้ทุกแถวออกเสียงคำศัพท์พร้อมกัน และแจกดาวให้แถวที่ถูกต้องและไวที่สุด' }
-                ],
-                scripts: [
-                    { teacherEn: 'Make 4 teams by your rows. Ready?', phonetic: 'เมค โฟร์ ทีมส์ บาย ยัวร์ โรวส์ เรด-ดี้', th: 'แบ่งเป็น 4 ทีมตามแถวโต๊ะนะ พร้อมไหม?', studentEn: 'Yes, ready!' },
-                    { teacherEn: 'Whisper the word to your friend. No shouting!', phonetic: 'วิส-เพอร์ เดอะ เวิร์ด ทู ยัวร์ เฟรนด์ โน เชาท์-ติ้ง', th: 'กระซิบคำศัพท์ให้เพื่อนนะ ห้ามตะโกน!', studentEn: '(กระซิบต่อกัน)' },
-                    { teacherEn: 'What is the word? Say it loud!', phonetic: 'วอท อิส เดอะ เวิร์ด เซย์ อิท เลาด์', th: 'คำที่ได้คือคำว่าอะไร? พูดดัง ๆ เลย!', studentEn: 'Elephant!' }
-                ],
-                prompts: [
-                    { emoji: '🐘', text: 'Elephant', sub: 'ช้าง' },
-                    { emoji: '🐯', text: 'Tiger', sub: 'เสือ' },
-                    { emoji: '🐵', text: 'Monkey', sub: 'ลิง' },
-                    { emoji: '🐰', text: 'Rabbit', sub: 'กระต่าย' },
-                    { emoji: '🦆', text: 'Yellow duck', sub: 'เป็ดสีเหลือง (ป.3)' },
-                    { emoji: '🐱', text: 'Big cat', sub: 'แมวตัวใหญ่ (ป.3)' }
-                ],
-                tip: 'ถ้าเด็ก ป.1–ป.2 ยังเขียนไม่คล่อง ให้เปลี่ยนจากการเขียนบนกระดาน เป็นการวิ่งมา "แตะบัตรภาพ" หรือ "กระซิบที่หูครู" หน้าห้องแทนครับ'
+                id: 'phonics',
+                status: 'coming_soon',
+                title: 'บอร์ดเสียง Phonics & บัตรคำ',
+                subtitle: 'A–Z และสระเสียงสั้น (CVC Words)',
+                description: 'กดฟังเสียงอ่านเจ้าของภาษาพร้อมภาพประกอบขนาดใหญ่ สำหรับเปิดสอนออกเสียงหน้าห้องเรียน 30–40 คน',
+                href: 'phonics.html',
+                category: 'classroom',
+                badge: 'เตรียมเพิ่มเร็ว ๆ นี้',
+                color: 'amber',
+                icon: 'volume-2',
+                features: ['เสียงอ่านช้า-ปกติ', 'ตัวอักษรใหญ่เห็นชัดหลังห้อง']
             },
             {
-                id: 'freeze_dance',
-                titleEn: 'Freeze Dance & Pose',
-                titleTh: 'เต้นแล้วหยุดทำท่าสัตว์ (ปลุกเด็กหลังพักเที่ยง)',
-                emoji: '🕺',
-                grades: ['ป.1', 'ป.2', 'ป.3'],
-                duration: 5,
-                vibe: 'energizer',
-                topic: 'actions',
-                prep: 'zero',
-                timeline: [
-                    { time: 'นาทีที่ 0–1', step: 'เตรียมพื้นที่', detail: 'ให้เด็กยืนขึ้นข้างโต๊ะ สอนคำว่า "Dance!" (เต้น) และ "Freeze!" (หยุดนิ่งเป็นหิน)' },
-                    { time: 'นาทีที่ 1–4', step: 'เล่นเกมหยุดนิ่ง', detail: 'ครูปรบมือให้จังหวะหรือเปิดเพลง พอครูตะโกน "Freeze like a [animal/action]!" ทุกคนต้องหยุดทำท่านั้น' },
-                    { time: 'นาทีที่ 4–5', step: 'คูลดาวน์ก่อนนั่ง', detail: 'ให้เด็กหายใจเข้าลึก ๆ 3 ครั้ง (Breathe in... Breathe out...) แล้วนั่งลงเงียบ ๆ' }
-                ],
-                scripts: [
-                    { teacherEn: 'When I clap, you dance! When I say FREEZE, you stop!', phonetic: 'เวน ไอ แคลป ยู แดนซ์ เวน ไอ เซย์ ฟรีซ ยู สต็อป', th: 'พอครูปรบมือให้เต้น พอครูพูดว่า ฟรีซ ให้หยุดนิ่งทันที!', studentEn: 'Okay!' },
-                    { teacherEn: 'FREEZE! Like a frog!', phonetic: 'ฟรีซ ไลค์ อะ ฟร็อก', th: 'หยุดนิ่ง! ทำท่าเหมือนกบ!', studentEn: '(ทำท่ากบค้างไว้)' },
-                    { teacherEn: 'Wow, great statues! Breathe in, breathe out, and sit down.', phonetic: 'ว้าว เกรท สแตท-ชูส์ บรีธ อิน บรีธ เอาท์ แอนด์ ซิท ดาวน์', th: 'โอ้โห รูปปั้นสวยมาก! หายใจเข้า หายใจออก แล้วนั่งลงครับ', studentEn: '(นั่งลงอย่างสงบ)' }
-                ],
-                prompts: [
-                    { emoji: '🐸', text: 'Freeze like a FROG!', sub: 'หยุดทำท่ากบ' },
-                    { emoji: '🐦', text: 'Freeze like a BIRD!', sub: 'หยุดทำท่านกบิน' },
-                    { emoji: '😴', text: 'Freeze! SLEEPING!', sub: 'หยุดทำท่านอนหลับ' },
-                    { emoji: '🏃', text: 'Freeze! RUNNING!', sub: 'หยุดทำท่าวิ่ง' },
-                    { emoji: '🦁', text: 'Freeze like a LION!', sub: 'หยุดทำท่าสิงโต' },
-                    { emoji: '🏊', text: 'Freeze! SWIMMING!', sub: 'หยุดทำท่าว่ายน้ำ' }
-                ],
-                tip: 'จังหวะจบสำคัญมาก! ต้องมีช่วง "Breathe in... Breathe out..." 10 วินาที เพื่อดึงระดับความตื่นเต้นของเด็ก 40 คนให้กลับมาสงบพร้อมเรียนครับ'
-            },
-            {
-                id: 'i_spy',
-                titleEn: 'I Spy with My Little Eye',
-                titleTh: 'ตาทิพย์มองหาของในห้องเรียน',
-                emoji: '🕵️',
-                grades: ['ป.1', 'ป.2', 'ป.3'],
-                duration: 5,
-                vibe: 'calm',
-                topic: 'classroom',
-                prep: 'zero',
-                timeline: [
-                    { time: 'นาทีที่ 0–1', step: 'ชวนเด็กมองรอบห้อง', detail: 'ครูทำมือเป็นกล้องส่องทางไกลที่ตา แล้วบอกว่าครูแอบมองของชิ้นหนึ่งในห้องอยู่' },
-                    { time: 'นาทีที่ 1–4', step: 'ทายสิ่งของจากสี/ตัวอักษร', detail: 'ครูใบ้สีหรือตัวอักษรขึ้นต้น ให้เด็กยกมือตอบเป็นภาษาอังกฤษ' },
-                    { time: 'นาทีที่ 4–5', step: 'ชี้และออกเสียงพร้อมกัน', detail: 'พอตอบถูก ให้เด็กทั้งห้องชี้ไปที่สิ่งของนั้นแล้วพูดคำศัพท์พร้อมกัน' }
-                ],
-                scripts: [
-                    { teacherEn: 'I spy with my little eye, something... RED!', phonetic: 'ไอ สปาย วิธ มาย ลิท-เทิล อาย ซัม-ธิง เรด', th: 'ตาทิพย์ของครูมองเห็นของอย่างหนึ่งที่มีสี... แดง!', studentEn: 'Book? / Bag? / Pencil?' },
-                    { teacherEn: 'Raise your hand to guess!', phonetic: 'เรส ยัวร์ แฮนด์ ทู เกส', th: 'ยกมือขึ้นเพื่อทายนะครับ/คะ', studentEn: 'Is it a clock?' },
-                    { teacherEn: 'Yes! It is a clock! Point to the clock, everyone.', phonetic: 'เยส อิท อิส อะ คล็อก พอยท์ ทู เดอะ คล็อก เอฟ-วรี-วัน', th: 'ใช่แล้ว! นาฬิกา! ทุกคนชี้ไปที่นาฬิกาเลย', studentEn: 'Clock!' }
-                ],
-                prompts: [
-                    { emoji: '🕒', text: 'Something round on the wall (Clock)', sub: 'ของกลม ๆ บนผนัง (นาฬิกา)' },
-                    { emoji: '📘', text: 'Something BLUE (Book)', sub: 'ของสีน้ำเงิน (หนังสือ)' },
-                    { emoji: '✏️', text: 'Something YELLOW (Pencil)', sub: 'ของสีเหลือง (ดินสอ)' },
-                    { emoji: '🚪', text: 'Something BROWN (Door)', sub: 'ของสีน้ำตาล (ประตู)' },
-                    { emoji: '🎒', text: 'Something BLACK (Bag)', sub: 'ของสีดำ (กระเป๋า)' },
-                    { emoji: '🪑', text: 'Something you sit on (Chair)', sub: 'ของที่ใช้นั่ง (เก้าอี้)' }
-                ],
-                tip: 'เหมาะมากสำหรับวันที่ห้องเสียงดัง เพราะเด็กต้องนั่งเงียบ ๆ มองสำรวจรอบห้องและยกมือตอบ ไม่ต้องลุกจากที่นั่งครับ'
-            },
-            {
-                id: 'clap_chant',
-                titleEn: 'Clap & Chant Rhythm',
-                titleTh: 'ปรบมือเข้าจังหวะท่องคำศัพท์และทักทาย',
-                emoji: '👏',
-                grades: ['ป.1', 'ป.2'],
-                duration: 5,
-                vibe: 'speaking',
-                topic: 'feelings_greetings',
-                prep: 'zero',
-                timeline: [
-                    { time: 'นาทีที่ 0–1', step: 'สอนจังหวะปรบมือ', detail: 'ตบตัก 2 ครั้ง ปรบมือ 2 ครั้ง (ตัก-ตัก-มือ-มือ) ให้ทั้งห้องทำพร้อมกันเป็นจังหวะ' },
-                    { time: 'นาทีที่ 1–4', step: 'ใส่บทสนทนาเข้าจังหวะ', detail: 'ครูร้องนำ 1 ท่อน เด็กร้องตอบ 1 ท่อน ค่อย ๆ เพิ่มความเร็วให้สนุกขึ้น' },
-                    { time: 'นาทีที่ 4–5', step: 'รอบสุดท้ายแบบช้าและดังชัด', detail: 'จบด้วยจังหวะปกติเพื่อเช็กการออกเสียงที่ชัดเจน' }
-                ],
-                scripts: [
-                    { teacherEn: 'Pat, pat, clap, clap! Follow my rhythm!', phonetic: 'แพท แพท แคลป แคลป ฟอล-โลว์ มาย ริ-ธึม', th: 'ตัก ตัก มือ มือ! ทำตามจังหวะครูนะ', studentEn: '(ตบตัก 2 ที ปรบมือ 2 ที)' },
-                    { teacherEn: 'Hello, hello! How are you?', phonetic: 'เฮล-โล เฮล-โล ฮาว อาร์ ยู', th: 'สวัสดี สวัสดี สบายดีไหม?', studentEn: 'I am happy! How about you?' },
-                    { teacherEn: 'Faster! Faster! Are you ready?', phonetic: 'ฟาส-เทอร์ ฟาส-เทอร์ อาร์ ยู เรด-ดี้', th: 'เร็วขึ้นอีก! เร็วขึ้นอีก! พร้อมไหม?', studentEn: 'Yes!' }
-                ],
-                prompts: [
-                    { emoji: '👋', text: 'Hello! How are you? -> I\'m fine!', sub: 'สวัสดี สบายดีไหม -> ฉันสบายดี' },
-                    { emoji: '😊', text: 'I am HAPPY! (ยิ้มกว้าง)', sub: 'ฉันมีความสุข' },
-                    { emoji: '😢', text: 'I am SAD! (ทำหน้าเศร้า)', sub: 'ฉันเศร้า' },
-                    { emoji: '😴', text: 'I am SLEEPY! (ทำท่าง่วง)', sub: 'ฉันง่วงนอน' },
-                    { emoji: '😋', text: 'I am HUNGRY! (ลูบท้อง)', sub: 'ฉันหิวข้าว' },
-                    { emoji: '👍', text: 'I am GREAT! (ชูนิ้วโป้ง)', sub: 'ฉันเยี่ยมมาก' }
-                ],
-                tip: 'การตบตักสลับปรบมือช่วยดึงความสนใจเด็กทั้ง 40 คนได้พร้อมกัน แม้เด็กที่ขี้อายก็กล้าพูดตามเพราะมีเสียงเพื่อนช่วยกลบครับ'
-            },
-            {
-                id: 'back_to_board',
-                titleEn: 'Back-to-the-Board',
-                titleTh: 'หันหลังให้กระดาน ทายคำจากเพื่อนใบ้',
-                emoji: '🎭',
-                grades: ['ป.2', 'ป.3'],
-                duration: 7,
-                vibe: 'speaking',
-                topic: 'animals',
-                prep: 'tv',
-                timeline: [
-                    { time: 'นาทีที่ 0–1', step: 'เลือกตัวแทนหน้าห้อง', detail: 'สุ่มหรือขออาสาสมัคร 1 คนมานั่งเก้าอี้หน้าห้องโดย "หันหลังให้กระดาน/จอทีวี"' },
-                    { time: 'นาทีที่ 1–6', step: 'เพื่อนทั้งห้องช่วยกันใบ้', detail: 'ครูเปิดภาพ/เขียนคำบนกระดาน เพื่อนทั้งห้องทำท่าทางหรือบอกลักษณะเป็นภาษาอังกฤษห้ามพูดคำนั้น' },
-                    { time: 'นาทีที่ 6–7', step: 'สลับคนและสรุป', detail: 'เปลี่ยนตัวแทน 3–4 คน แล้วทบทวนคำศัพท์ทั้งหมดพร้อมกัน' }
-                ],
-                scripts: [
-                    { teacherEn: 'Sit here and face your friends. Don\'t look back!', phonetic: 'ซิท เฮียร์ แอนด์ เฟส ยัวร์ เฟรนด์ส โดนท์ ลุค แบ็ก', th: 'นั่งตรงนี้หันหน้าหาเพื่อนนะ ห้ามแอบหันหลังมอง!', studentEn: 'Okay, teacher!' },
-                    { teacherEn: 'Class, act it out! No Thai words!', phonetic: 'คลาส แอคท์ อิท เอาท์ โน ไทย เวิร์ดส์', th: 'ทั้งห้องทำท่าใบ้เลย! ห้ามพูดภาษาไทยนะ!', studentEn: '(เพื่อนทั้งห้องทำท่าใบ้)' },
-                    { teacherEn: 'Is it a monkey? Yes or No?', phonetic: 'อิส อิท อะ มัง-กี้ เยส ออร์ โน', th: 'ใช่ลิงหรือเปล่า? ใช่หรือไม่ใช่?', studentEn: 'Yes! Monkey!' }
-                ],
-                prompts: [
-                    { emoji: '🐵', text: 'Monkey', sub: 'ลิง (ทำท่าเกาหัว/กินกล้วย)' },
-                    { emoji: '🐘', text: 'Elephant', sub: 'ช้าง (ทำท่างวงยาว)' },
-                    { emoji: '🐟', text: 'Fish', sub: 'ปลา (ทำท่าว่ายน้ำ)' },
-                    { emoji: '🐰', text: 'Rabbit', sub: 'กระต่าย (ทำท่าหูกระต่ายกระโดด)' },
-                    { emoji: '🐍', text: 'Snake', sub: 'งู (ทำท่าเลื้อย)' },
-                    { emoji: '🐦', text: 'Bird', sub: 'นก (ทำท่ากางปีกบิน)' }
-                ],
-                tip: 'เปิด "โหมดขึ้นจอหน้าห้อง" ของแอปนี้ได้เลยครับ เด็กที่นั่งหันหลังให้ทีวีจะไม่เห็นภาพ ส่วนเพื่อนทั้ง 39 คนจะเห็นภาพใหญ่ชัดมากจากหลังห้อง!'
-            },
-            {
-                id: 'magic_fingers',
-                titleEn: 'Magic Fingers',
-                titleTh: 'นิ้ววิเศษนับเลขไว 1–10',
-                emoji: '🖐️',
-                grades: ['ป.1', 'ป.2'],
-                duration: 5,
-                vibe: 'calm',
-                topic: 'colors_numbers',
-                prep: 'zero',
-                timeline: [
-                    { time: 'นาทีที่ 0–1', step: 'ซ้อมชูนิ้ว 1–10', detail: 'ให้เด็กเอามือซ่อนไว้ข้างหลัง (Hands behind your back!)' },
-                    { time: 'นาทีที่ 1–4', step: 'แข่งชูนิ้วให้ตรงตัวเลข', detail: 'ครูพูดตัวเลขภาษาอังกฤษ แล้วนับ 1-2-3 Show! เด็กรีบชูนิ้วขึ้นมาให้ตรงจำนวน' },
-                    { time: 'นาทีที่ 4–5', step: 'เพิ่มความท้าทายบวกเลขง่าย ๆ', detail: 'ลองให้บวกเลขสั้น ๆ เช่น "Two plus three!" สำหรับเด็ก ป.2' }
-                ],
-                scripts: [
-                    { teacherEn: 'Put your hands behind your back!', phonetic: 'พุท ยัวร์ แฮนด์ส บี-ไฮนด์ ยัวร์ แบ็ก', th: 'เอามือซ่อนไว้ข้างหลังครับ/ค่ะ!', studentEn: '(ซ่อนมือไว้ข้างหลัง)' },
-                    { teacherEn: 'Show me... SEVEN! One, two, three, SHOW!', phonetic: 'โชว์ มี เซ-เวิน วัน ทู ทรี โชว์', th: 'โชว์เลข... เจ็ด! หนึ่ง สอง สาม โชว์!', studentEn: 'Seven! (ชู 7 นิ้ว)' },
-                    { teacherEn: 'Count together! One, two, three...', phonetic: 'เคานท์ ทู-เก-เธอร์ วัน ทู ทรี', th: 'นับพร้อมกันนะ หนึ่ง สอง สาม...', studentEn: 'One, two, three, four, five, six, seven!' }
-                ],
-                prompts: [
-                    { emoji: '3️⃣', text: 'Show me THREE!', sub: 'ชู 3 นิ้ว' },
-                    { emoji: '5️⃣', text: 'Show me FIVE!', sub: 'ชู 5 นิ้ว' },
-                    { emoji: '7️⃣', text: 'Show me SEVEN!', sub: 'ชู 7 นิ้ว' },
-                    { emoji: '9️⃣', text: 'Show me NINE!', sub: 'ชู 9 นิ้ว' },
-                    { emoji: '🔟', text: 'Show me TEN!', sub: 'ชู 10 นิ้ว' },
-                    { emoji: '➕', text: 'Two + Three = ?', sub: '2 บวก 3 เท่ากับเท่าไหร่? (Five!)' }
-                ],
-                tip: 'ครูสามารถมองกวาดสายตาทั้งห้องได้ใน 2 วินาทีเพื่อเช็กทันทีว่าเด็กคนไหนยังจำตัวเลขไหนไม่ได้ โดยที่เด็กไม่ต้องอายครับ'
-            },
-            {
-                id: 'mirror_me',
-                titleEn: 'Mirror Me!',
-                titleTh: 'กระจกเงาทำตามครู (อารมณ์และร่างกาย)',
-                emoji: '🪞',
-                grades: ['ป.1', 'ป.2'],
-                duration: 5,
-                vibe: 'energizer',
-                topic: 'feelings_greetings',
-                prep: 'zero',
-                timeline: [
-                    { time: 'นาทีที่ 0–1', step: 'ชวนเด็กเป็นกระจกเงา', detail: 'บอกเด็กว่าวันนี้เด็กทุกคนคือกระจกเงาของครู ครูทำท่าไหนและพูดคำไหน เด็กต้องทำตามเป๊ะ ๆ' },
-                    { time: 'นาทีที่ 1–4', step: 'ทำท่าและออกเสียงตาม', detail: 'ครูทำท่าทางอารมณ์ต่าง ๆ (ยิ้ม กอดอก ทำหน้าตกใจ) พร้อมพูดคำศัพท์ เด็กทำตามและพูดตาม' },
-                    { time: 'นาทีที่ 4–5', step: 'สลับให้จับคู่กับเพื่อนข้างโต๊ะ', detail: 'ให้เด็กหันหน้าเข้าหาเพื่อนข้างโต๊ะ ผลัดกันเป็นกระจกเงาคนละ 30 วินาที' }
-                ],
-                scripts: [
-                    { teacherEn: 'You are my mirror! Copy me and say the word!', phonetic: 'ยู อาร์ มาย มิ-เรอร์ ค็อป-ปี้ มี แอนด์ เซย์ เดอะ เวิร์ด', th: 'หนูคือกระจกเงาของครูนะ ทำตามครูแล้วพูดคำศัพท์ด้วย!', studentEn: 'Okay!' },
-                    { teacherEn: 'I am SURPRISED! (ทำหน้าตกใจ)', phonetic: 'ไอ แอม เซอร์-ไพรส์ด', th: 'ฉันรู้สึกประหลาดใจ!', studentEn: 'I am SURPRISED!' },
-                    { teacherEn: 'Now turn to your friend and be their mirror!', phonetic: 'นาว เทิร์น ทู ยัวร์ เฟรนด์ แอนด์ บี แดร์ มิ-เรอร์', th: 'ทีนี้หันไปหาเพื่อนข้าง ๆ แล้วเป็นกระจกเงาให้กันนะ!', studentEn: '(หันไปเล่นกับเพื่อน)' }
-                ],
-                prompts: [
-                    { emoji: '😄', text: 'Happy!', sub: 'มีความสุข (ยิ้มกว้าง)' },
-                    { emoji: '😠', text: 'Angry!', sub: 'โกรธ (ขมวดคิ้วกอดอก)' },
-                    { emoji: '😲', text: 'Surprised!', sub: 'ตกใจ/ประหลาดใจ (อ้าปากเอามือแตะแก้ม)' },
-                    { emoji: '😢', text: 'Sad!', sub: 'เศร้า (ทำปากเบะ)' },
-                    { emoji: '😴', text: 'Sleepy!', sub: 'ง่วงนอน (ทำท่าหาว)' },
-                    { emoji: '🥶', text: 'Cold!', sub: 'หนาว (กอดตัวเองสั่น)' }
-                ],
-                tip: 'เป็นกิจกรรมที่ทำให้ห้องเรียนเงียบและจ้องมาที่ครูได้เร็วมาก เพราะเด็กต้องคอยสังเกตสีหน้าและท่าทางของครูตลอดเวลาครับ'
-            },
-            {
-                id: 'odd_one_out',
-                titleEn: 'Odd One Out',
-                titleTh: 'หาตัวประหลาดไม่เข้าพวก (ทบทวนหมวดคำศัพท์)',
-                emoji: '🔍',
-                grades: ['ป.2', 'ป.3'],
-                duration: 7,
-                vibe: 'vocab',
-                topic: 'food',
-                prep: 'board',
-                timeline: [
-                    { time: 'นาทีที่ 0–1', step: 'อธิบายกติกา', detail: 'ครูจะให้คำศัพท์ 4 คำ มี 3 คำที่อยู่หมวดเดียวกัน และ 1 คำที่ไม่เข้าพวก ให้ช่วยกันหา' },
-                    { time: 'นาทีที่ 1–6', step: 'ชูนิ้วโหวตคำตอบ (1, 2, 3 หรือ 4)', detail: 'ครูเขียนหรือขึ้นจอ 4 คำ อ่านออกเสียงพร้อมกัน แล้วให้เด็กทั้งห้องชู 1–4 นิ้วเพื่อตอบ' },
-                    { time: 'นาทีที่ 6–7', step: 'ถามเหตุผลสั้น ๆ', detail: 'ถามเด็กว่าทำไมคำนี้ไม่เข้าพวก (ตอบเป็นภาษาไทยผสมอังกฤษได้) แล้วชมเชย' }
-                ],
-                scripts: [
-                    { teacherEn: 'Look at the 4 words. Which one is different?', phonetic: 'ลุค แอท เดอะ โฟร์ เวิร์ดส์ วิช วัน อิส ดิฟ-เฟอ-เรนท์', th: 'ดูคำศัพท์ 4 คำนี้นะ คำไหนที่ไม่เข้าพวก?', studentEn: '(คิดและดูบนกระดาน)' },
-                    { teacherEn: 'Show your fingers: 1, 2, 3, or 4!', phonetic: 'โชว์ ยัวร์ ฟิง-เกอร์ส วัน ทู ทรี ออร์ โฟร์', th: 'ชูนิ้วตอบเลย ข้อ 1, 2, 3 หรือ 4!', studentEn: 'Number 3! Dog!' },
-                    { teacherEn: 'Correct! Apple, banana, mango are fruits. Dog is an animal!', phonetic: 'คอ-เร็คท์ แอป-เปิล บา-นา-นา แมง-โก อาร์ ฟรุทส์ ด็อก อิส แอน แอ-นิ-มอล', th: 'ถูกต้อง! แอปเปิล กล้วย มะม่วง เป็นผลไม้ ส่วนสุนัขเป็นสัตว์!', studentEn: 'Yay!' }
-                ],
-                prompts: [
-                    { emoji: '🍎🍌🐶🥭', text: '1.Apple  2.Banana  3.Dog  4.Mango', sub: 'เฉลย: 3. Dog (สัตว์ ไม่ใช่ผลไม้)' },
-                    { emoji: '✏️📘📏🐟', text: '1.Pencil  2.Book  3.Ruler  4.Fish', sub: 'เฉลย: 4. Fish (สัตว์ ไม่ใช่เครื่องเขียน)' },
-                    { emoji: '🔴🔵🚗🟢', text: '1.Red  2.Blue  3.Car  4.Green', sub: 'เฉลย: 3. Car (รถ ไม่ใช่สี)' },
-                    { emoji: '👁️👂👃🍰', text: '1.Eye  2.Ear  3.Nose  4.Cake', sub: 'เฉลย: 4. Cake (ขนม ไม่ใช่อวัยวะ)' },
-                    { emoji: '🐱🐷🦆🪑', text: '1.Cat  2.Pig  3.Duck  4.Chair', sub: 'เฉลย: 4. Chair (เก้าอี้ ไม่ใช่สัตว์)' },
-                    { emoji: '🥛🧃💧👟', text: '1.Milk  2.Juice  3.Water  4.Shoe', sub: 'เฉลย: 4. Shoe (รองเท้า ไม่ใช่เครื่องดื่ม)' }
-                ],
-                tip: 'การให้เด็กทุกคน "ชู 1–4 นิ้ว" แทนการแย่งกันตะโกน จะช่วยให้เด็กทั้ง 40 คนได้คิดคำตอบเองทุกคนและห้องไม่วุ่นวายครับ'
-            },
-            {
-                id: 'invisible_ball',
-                titleEn: 'Pass the Invisible Ball',
-                titleTh: 'โยนลูกบอลล่องหนถาม-ตอบ',
-                emoji: '🏐',
-                grades: ['ป.1', 'ป.2', 'ป.3'],
-                duration: 7,
-                vibe: 'speaking',
-                topic: 'feelings_greetings',
-                prep: 'zero',
-                timeline: [
-                    { time: 'นาทีที่ 0–1', step: 'เสกลูกบอลล่องหน', detail: 'ครูทำท่าถือลูกบอลในอากาศ (ไม่มีบอลจริง ป้องกันข้าวของเสียหาย) แล้วถามคำถามง่าย ๆ' },
-                    { time: 'นาทีที่ 1–6', step: 'โยนรับและถามตอบ', detail: 'ครูเรียกชื่อแล้วทำท่าโยนบอลให้เด็ก 1 คน เด็กทำท่ารับบอล ตอบคำถาม แล้วโยนต่อให้เพื่อนอีกคน' },
-                    { time: 'นาทีที่ 6–7', step: 'เก็บบอลล่องหน', detail: 'ให้คนสุดท้ายโยนบอลคืนครู ครูทำท่าเก็บบอลใส่กระเป๋าแล้วเริ่มบทเรียน' }
-                ],
-                scripts: [
-                    { teacherEn: 'Catch the magic ball! What is your name?', phonetic: 'แคทช์ เดอะ แม-จิก บอล วอท อิส ยัวร์ เนม', th: 'รับลูกบอลวิเศษนะ! หนูชื่ออะไร?', studentEn: 'My name is Mali!' },
-                    { teacherEn: 'Great! Now throw the ball to a friend and ask!', phonetic: 'เกรท นาว โธรว เดอะ บอล ทู อะ เฟรนด์ แอนด์ อาสค์', th: 'เก่งมาก! ทีนี้โยนบอลให้เพื่อนแล้วถามต่อเลย!', studentEn: 'Catch! What color do you like?' },
-                    { teacherEn: 'Throw it back to teacher! Catch! Thank you!', phonetic: 'โธรว อิท แบ็ก ทู ทีช-เชอร์ แคทช์ แธงค์ กิ้ว', th: 'โยนกลับมาให้ครูนะ! รับได้แล้ว! ขอบคุณครับ', studentEn: 'You\'re welcome!' }
-                ],
-                prompts: [
-                    { emoji: '📛', text: 'What is your name?', sub: 'My name is...' },
-                    { emoji: '🎨', text: 'What color do you like?', sub: 'I like blue / pink...' },
-                    { emoji: '🍎', text: 'What food do you like?', sub: 'I like pizza / rice...' },
-                    { emoji: '🐾', text: 'What animal do you like?', sub: 'I like cats / dogs...' },
-                    { emoji: '🎂', text: 'How old are you?', sub: 'I am 7 / 8 / 9 years old.' },
-                    { emoji: '😊', text: 'How are you today?', sub: 'I am happy / fine!' }
-                ],
-                tip: 'ข้อดีของการใช้ "บอลล่องหน" คือไม่ต้องกลัวบอลไปโดนพัดลมหรือหน้าเพื่อน และครูควบคุมได้ทันทีว่าจะให้โยนไปฝั่งหลังห้องที่ยังไม่ค่อยได้ตอบครับ'
-            },
-            {
-                id: 'air_writing',
-                titleEn: 'Air Writing',
-                titleTh: 'นิ้ววิเศษเขียนตัวอักษรกลางอากาศ',
-                emoji: '✨',
-                grades: ['ป.1', 'ป.2'],
-                duration: 5,
-                vibe: 'calm',
-                topic: 'classroom',
-                prep: 'zero',
-                timeline: [
-                    { time: 'นาทีที่ 0–1', step: 'ชูนิ้วชี้วิเศษ', detail: 'ให้เด็กชูนิ้วชี้ข้างที่ถนัดขึ้นมา (Magic finger up!)' },
-                    { time: 'นาทีที่ 1–4', step: 'เขียนตัวอักษรกลางอากาศพร้อมกัน', detail: 'ครูหันหลังให้เด็กเล็กน้อยแล้วเขียนตัวอักษรตัวใหญ่ ๆ กลางอากาศ ให้เด็กเขียนตามพร้อมออกเสียง Phonics' },
-                    { time: 'นาทีที่ 4–5', step: 'เขียนบนหลังเพื่อนหรือบนโต๊ะ', detail: 'ให้เด็กลองใช้นิ้วเขียนคำสั้น ๆ บนโต๊ะตัวเองเป็นการปิดท้าย' }
-                ],
-                scripts: [
-                    { teacherEn: 'Show me your magic finger! Let\'s write in the air.', phonetic: 'โชว์ มี ยัวร์ แม-จิก ฟิง-เกอร์ เล็ตส์ ไรท์ อิน ดิ แอร์', th: 'ชูนิ้ววิเศษขึ้นมา! มาเขียนกลางอากาศกันเถอะ', studentEn: '(ชูนิ้วชี้ขึ้น)' },
-                    { teacherEn: 'Big A! Down, down, across! /æ/ /æ/ Apple!', phonetic: 'บิ๊ก เอ ดาวน์ ดาวน์ อะ-ครอส แอะ แอะ แอป-เปิล', th: 'ตัว A ใหญ่! ลากลง ลากลง ขีดกลาง! แอะ แอะ แอปเปิล!', studentEn: 'A! /æ/ /æ/ Apple!' },
-                    { teacherEn: 'Now write it on your desk!', phonetic: 'นาว ไรท์ อิท ออน ยัวร์ เดสก์', th: 'ทีนี้ลองใช้นิ้วเขียนลงบนโต๊ะของตัวเองนะ!', studentEn: '(ใช้นิ้วลากบนโต๊ะ)' }
-                ],
-                prompts: [
-                    { emoji: '🍎', text: 'A - a  (/æ/ Apple)', sub: 'ลากลง ซ้าย-ขวา ขีดตรงกลาง' },
-                    { emoji: '⚽', text: 'B - b  (/b/ Ball)', sub: 'ลากตรงลงมา โค้ง 2 หยัก' },
-                    { emoji: '🐱', text: 'C - c  (/k/ Cat)', sub: 'ลากโค้งครึ่งวงกลม' },
-                    { emoji: '🐶', text: 'D - d  (/d/ Dog)', sub: 'ลากตรงลงมา โค้งใหญ่ 1 ที' },
-                    { emoji: '🥚', text: 'E - e  (/e/ Egg)', sub: 'ลากตรงลงมา ขีด 3 เส้น' },
-                    { emoji: '🐟', text: 'F - f  (/f/ Fish)', sub: 'ลากตรงลงมา ขีดบนและกลาง' }
-                ],
-                tip: 'เวลาครูเขียนกลางอากาศให้เด็ก ป.1 ดู อย่าลืมหันหน้าไปทางเดียวกับเด็ก (หันหลังให้เด็ก) เพื่อไม่ให้ทิศทางซ้าย-ขวากลับด้านครับ'
-            },
-            {
-                id: 'stand_or_sit',
-                titleEn: 'Stand or Sit (True/False)',
-                titleTh: 'ใช่ให้ยืน ไม่ใช่ให้นั่ง (เช็กคำศัพท์ไว)',
-                emoji: '⬆️',
-                grades: ['ป.1', 'ป.2', 'ป.3'],
-                duration: 5,
-                vibe: 'energizer',
-                topic: 'classroom',
-                prep: 'zero',
-                timeline: [
-                    { time: 'นาทีที่ 0–1', step: 'ตกลงสัญญาณ', detail: 'ถ้าครูชูของ/เปิดภาพ แล้วพูดคำศัพท์ "ถูก" ให้ยืนขึ้น (Stand up!) ถ้าพูด "ผิด" ให้นั่งลง (Sit down!)' },
-                    { time: 'นาทีที่ 1–4', step: 'ครูชูของรอบห้องแล้วแกล้งพูดผิด', detail: 'ครูหยิบของจริงในห้องเรียน (ปากกา หนังสือ ไม้บรรทัด) มาชูแล้วพูดคำศัพท์ถูกบ้างผิดบ้าง' },
-                    { time: 'นาทีที่ 4–5', step: 'ให้เด็กแก้คำที่ผิด', detail: 'ข้อไหนครูพูดผิด ให้เด็กช่วยกันตะโกนแก้คำที่ถูกต้องพร้อมกัน' }
-                ],
-                scripts: [
-                    { teacherEn: 'If it is TRUE, stand up! If it is FALSE, sit down!', phonetic: 'อิฟ อิท อิส ทรู สแตนด์ อัพ อิฟ อิท อิส ฟอลส์ ซิท ดาวน์', th: 'ถ้าครูพูดถูก ให้ยืนขึ้น! ถ้าครูพูดผิด ให้นั่งลง!', studentEn: 'Yes, teacher!' },
-                    { teacherEn: '(ชูดินสอ) This is a BANANA! True or False?', phonetic: 'ดิส อิส อะ บา-นา-นา ทรู ออร์ ฟอลส์', th: 'นี่คือกล้วย! ถูกหรือผิด?', studentEn: 'NO! Sit down! It\'s a pencil!' },
-                    { teacherEn: 'Haha, you got me! Yes, it is a pencil!', phonetic: 'ฮ่า ๆ ยู ก็อท มี เยส อิท อิส อะ เพน-ซิล', th: 'ฮ่า ๆ จับครูได้แล้ว! ใช่ มันคือดินสอ!', studentEn: 'Pencil!' }
-                ],
-                prompts: [
-                    { emoji: '✏️', text: 'ชูดินสอ -> พูดว่า "This is a ruler."', sub: 'ผิด! (นั่งลง -> It is a pencil)' },
-                    { emoji: '📘', text: 'ชูหนังสือ -> พูดว่า "This is a book."', sub: 'ถูก! (ยืนขึ้น!)' },
-                    { emoji: '🎒', text: 'ชี้กระเป๋า -> พูดว่า "This is a bag."', sub: 'ถูก! (ยืนขึ้น!)' },
-                    { emoji: '🪑', text: 'ชี้เก้าอี้ -> พูดว่า "This is an apple."', sub: 'ผิด! (นั่งลง -> It is a chair)' },
-                    { emoji: '📏', text: 'ชูไม้บรรทัด -> พูดว่า "This is a dog."', sub: 'ผิด! (นั่งลง -> It is a ruler)' },
-                    { emoji: '✂️', text: 'ชูกรรไกร -> พูดว่า "These are scissors."', sub: 'ถูก! (ยืนขึ้น!)' }
-                ],
-                tip: 'เด็กประถมชอบมากเวลาเห็นครู "แกล้งพูดผิดแบบตลก ๆ" เช่น ชูรองเท้าแล้วบอกว่านี่คือพิซซ่า จะช่วยเรียกเสียงหัวเราะและปลุกห้องได้ทันทีครับ'
-            },
-            {
-                id: 'sound_detective',
-                titleEn: 'Sound Detective',
-                titleTh: 'นักสืบเสียงสัตว์และเสียง Phonics',
-                emoji: '🎧',
-                grades: ['ป.1', 'ป.2'],
-                duration: 5,
-                vibe: 'speaking',
-                topic: 'animals',
-                prep: 'zero',
-                timeline: [
-                    { time: 'นาทีที่ 0–1', step: 'ชวนเด็กตั้งใจฟัง', detail: 'ให้เด็กเอามือป้องหู (Listen closely!) บอกว่าวันนี้มีสัตว์แอบมาส่งเสียงในห้อง' },
-                    { time: 'นาทีที่ 1–4', step: 'ทายสัตว์จากเสียงร้อง/เสียงขึ้นต้น', detail: 'ครูทำเสียงสัตว์ภาษาอังกฤษ (Meow, Woof, Moo) หรือเสียงขึ้นต้น (/k/ /k/) ให้เด็กทายชื่อสัตว์' },
-                    { time: 'นาทีที่ 4–5', step: 'ทำเสียงพร้อมกันทั้งห้อง', detail: 'ครูพูดชื่อสัตว์ ให้เด็กทั้งห้องช่วยกันทำเสียงสัตว์ตัวนั้นพร้อมกัน' }
-                ],
-                scripts: [
-                    { teacherEn: 'Be quiet and listen! What animal says "Moo, moo"?', phonetic: 'บี ไคว-เอท แอนด์ ลิส-เซิน วอท แอ-นิ-มอล เซย์ส มู มู', th: 'เงียบแล้วตั้งใจฟังนะ! สัตว์อะไรร้องว่า มู มู?', studentEn: 'Cow! It\'s a cow!' },
-                    { teacherEn: 'Yes! A cow! What sound does a duck make?', phonetic: 'เยส อะ คาว วอท ซาวด์ ดัส อะ ดัก เมค', th: 'ใช่แล้ว วัว! แล้วเป็ดร้องยังไงนะ?', studentEn: 'Quack, quack!' },
-                    { teacherEn: 'Great detectives! Give yourself a big clap!', phonetic: 'เกรท ดี-เทค-ทีฟส์ กิฟ ยัวร์-เซลฟ์ อะ บิ๊ก แคลป', th: 'ยอดนักสืบเก่งมาก! ปรบมือให้ตัวเองดัง ๆ เลย!', studentEn: '(ปรบมือ)' }
-                ],
-                prompts: [
-                    { emoji: '🐱', text: '"Meow, meow!" -> Cat', sub: 'เสียงแมวร้อง' },
-                    { emoji: '🐶', text: '"Woof, woof!" -> Dog', sub: 'เสียงสุนัขเห่า' },
-                    { emoji: '🐮', text: '"Moo, moo!" -> Cow', sub: 'เสียงวัวร้อง' },
-                    { emoji: '🦆', text: '"Quack, quack!" -> Duck', sub: 'เสียงเป็ดร้อง' },
-                    { emoji: '🐷', text: '"Oink, oink!" -> Pig', sub: 'เสียงหมูร้อง' },
-                    { emoji: '🐸', text: '"Ribbit, ribbit!" -> Frog', sub: 'เสียงกบร้อง' }
-                ],
-                tip: 'นอกจากเสียงสัตว์แล้ว ครูสามารถใช้สอนเสียงสัตว์ในภาษาอังกฤษที่ต่างจากภาษาไทยได้ด้วย เช่น หมาไทยร้องโฮ่ง หมาฝรั่งร้อง Woof เด็กจะจำแม่นมากครับ'
-            },
-            {
-                id: 'rainbow_touch',
-                titleEn: 'Rainbow Touch / Point',
-                titleTh: 'ชี้สีรอบห้องไวปานสายฟ้า',
-                emoji: '🌈',
-                grades: ['ป.1', 'ป.2'],
-                duration: 5,
-                vibe: 'energizer',
-                topic: 'colors_numbers',
-                prep: 'zero',
-                timeline: [
-                    { time: 'นาทีที่ 0–1', step: 'ทบทวนชื่อสี 6 สีหลัก', detail: 'ทบทวน Red, Blue, Yellow, Green, Black, White' },
-                    { time: 'นาทีที่ 1–4', step: 'ชี้หรือแตะสีให้ทันใน 5 วินาที', detail: 'ครูพูดชื่อสีแล้วนับถอยหลัง 5-4-3-2-1 เด็กต้องแตะหรือชี้สิ่งของสีนั้นที่อยู่ใกล้ตัว' },
-                    { time: 'นาทีที่ 4–5', step: 'สุ่มถามของที่เด็กแตะ', detail: 'ชี้ถาม 2–3 คนว่าสิ่งที่แตะคืออะไร สีอะไร' }
-                ],
-                scripts: [
-                    { teacherEn: 'Ready? Touch something... BLUE! 5, 4, 3, 2, 1!', phonetic: 'เรด-ดี้ ทัช ซัม-ธิง บลู ไฟว์ โฟร์ ทรี ทู วัน', th: 'พร้อมนะ? แตะของที่มีสี... น้ำเงิน! 5 4 3 2 1!', studentEn: '(รีบแตะของสีน้ำเงิน)' },
-                    { teacherEn: 'Freeze! Show me your blue thing!', phonetic: 'ฟรีซ โชว์ มี ยัวร์ บลู ธิง', th: 'หยุด! โชว์ของสีน้ำเงินให้ครูดูหน่อย!', studentEn: 'Blue! (ชูปากกา/สมุดสีน้ำเงิน)' },
-                    { teacherEn: 'Awesome! Next color... YELLOW!', phonetic: 'ออ-ซัม เน็กซ์ คัล-เลอร์ เยล-โลว์', th: 'สุดยอด! สีต่อไป... สีเหลือง!', studentEn: '(หาของสีเหลือง)' }
-                ],
-                prompts: [
-                    { emoji: '🔴', text: 'Touch something RED!', sub: 'แตะหรือชี้ของสีแดง' },
-                    { emoji: '🔵', text: 'Touch something BLUE!', sub: 'แตะหรือชี้ของสีน้ำเงิน/ฟ้า' },
-                    { emoji: '🟡', text: 'Touch something YELLOW!', sub: 'แตะหรือชี้ของสีเหลือง' },
-                    { emoji: '🟢', text: 'Touch something GREEN!', sub: 'แตะหรือชี้ของสีเขียว' },
-                    { emoji: '⚫', text: 'Touch something BLACK!', sub: 'แตะหรือชี้ของสีดำ (ผม/รองเท้า)' },
-                    { emoji: '⚪', text: 'Touch something WHITE!', sub: 'แตะหรือชี้ของสีขาว (เสื้อนักเรียน!)' }
-                ],
-                tip: 'สำหรับห้อง 30–40 คน ให้ใช้กติกา "แตะของบนโต๊ะตัวเอง หรือ ชี้นิ้วไปที่ของสีนั้น" แทนการวิ่งรอบห้อง เพื่อความปลอดภัยและคุมห้องง่ายครับ'
-            },
-            {
-                id: 'emoji_face_match',
-                titleEn: 'Emoji Face Match',
-                titleTh: 'ทำหน้าตามอีโมจิบนจอ (ฝึกคำศัพท์อารมณ์)',
-                emoji: '😜',
-                grades: ['ป.1', 'ป.2', 'ป.3'],
-                duration: 5,
-                vibe: 'energizer',
-                topic: 'feelings_greetings',
-                prep: 'tv',
-                timeline: [
-                    { time: 'นาทีที่ 0–1', step: 'เตรียมเปิดจอทีวี', detail: 'กดปุ่ม "ขึ้นจอหน้าห้อง" ด้านบน เพื่อโชว์อีโมจิใหญ่ ๆ ให้เด็กทั้งห้องเห็นชัด' },
-                    { time: 'นาทีที่ 1–4', step: 'ทำหน้าและพูดประโยคให้ตรงจอ', detail: 'พอครูเปลี่ยนอีโมจิ เด็กทั้งห้องต้องรีบทำหน้าให้เหมือนที่สุดแล้วพูด "I am [feeling]!"' },
-                    { time: 'นาทีที่ 4–5', step: 'โหวตนักแสดงยอดเยี่ยม', detail: 'ครูชมเชยแถวที่ทำหน้าได้อินที่สุดและแจกดาว' }
-                ],
-                scripts: [
-                    { teacherEn: 'Look at the TV! Make this face in 3, 2, 1!', phonetic: 'ลุค แอท เดอะ ที-วี เมค ดิส เฟส อิน ทรี ทู วัน', th: 'มองที่จอทีวีนะ! ทำหน้าตามนี้ใน 3 2 1!', studentEn: '(ทำหน้าตามอีโมจิ)' },
-                    { teacherEn: 'Say it together: I am TIRED!', phonetic: 'เซย์ อิท ทู-เก-เธอร์ ไอ แอม ไทร์-เอิร์ด', th: 'พูดพร้อมกัน: ฉันเหนื่อย!', studentEn: 'I am TIRED!' },
-                    { teacherEn: 'Row 2 has the funniest faces! One star for Row 2!', phonetic: 'โรว ทู แฮส เดอะ ฟัน-นิ-เอสท์ เฟส-เซส วัน สตาร์ ฟอร์ โรว ทู', th: 'แถว 2 ทำหน้าได้ฮาที่สุด! เอาไป 1 ดาว!', studentEn: 'Yay!' }
-                ],
-                prompts: [
-                    { emoji: '😊', text: 'I am HAPPY!', sub: 'ฉันมีความสุข' },
-                    { emoji: '😢', text: 'I am SAD!', sub: 'ฉันเศร้า' },
-                    { emoji: '😡', text: 'I am ANGRY!', sub: 'ฉันโกรธ' },
-                    { emoji: '😱', text: 'I am SCARED!', sub: 'ฉันกลัว' },
-                    { emoji: '😫', text: 'I am TIRED!', sub: 'ฉันเหนื่อย' },
-                    { emoji: '😋', text: 'I am HUNGRY!', sub: 'ฉันหิว' }
-                ],
-                tip: 'กิจกรรมนี้เหมาะมากกับการใช้คู่กับ "โหมดขึ้นจอหน้าห้อง" ของแอปนี้เลยครับ เด็กจะสนุกมากที่ได้ทำหน้าทะเล้นโดยไม่ต้องลุกจากที่นั่ง'
-            },
-            {
-                id: 'quick_draw',
-                titleEn: 'Quick Draw on the Board',
-                titleTh: 'วาดไวทายถูก (ทบทวนคำศัพท์บนกระดาน)',
-                emoji: '🎨',
-                grades: ['ป.1', 'ป.2', 'ป.3'],
-                duration: 7,
-                vibe: 'vocab',
-                topic: 'food',
-                prep: 'board',
-                timeline: [
-                    { time: 'นาทีที่ 0–1', step: 'แบ่งห้องเป็นฝั่งซ้าย-ขวา', detail: 'แบ่งห้องง่าย ๆ เป็น Team A (ฝั่งซ้าย) และ Team B (ฝั่งขวา)' },
-                    { time: 'นาทีที่ 1–6', step: 'ครูค่อย ๆ วาดทีละเส้น', detail: 'ครูวาดรูปสิ่งของหรืออาหารบนกระดานทีละนิด ฝั่งไหนยกมือทายถูกก่อนได้ 1 คะแนน' },
-                    { time: 'นาทีที่ 6–7', step: 'เขียนคำศัพท์ใต้ภาพและอ่านพร้อมกัน', detail: 'ครูเขียนคำศัพท์ภาษาอังกฤษใต้ภาพที่วาด แล้วให้ทั้งห้องสะกดและอ่านพร้อมกัน' }
-                ],
-                scripts: [
-                    { teacherEn: 'Watch me draw! What is this?', phonetic: 'วอทช์ มี ดรอว์ วอท อิส ดิส', th: 'ดูครูวาดนะ! นี่คือรูปอะไรเอ่ย?', studentEn: 'Is it a pizza? / Is it a cake?' },
-                    { teacherEn: 'Not yet! Look closely... (วาดเพิ่ม)', phonetic: 'น็อท เย็ท ลุค โคลส-ลี', th: 'ยังไม่ใช่! ดูดี ๆ นะ...', studentEn: 'Ice cream! It\'s ice cream!' },
-                    { teacherEn: 'Bingo! Team A gets one point!', phonetic: 'บิง-โก ทีม เอ เก็ทส์ วัน พอยท์', th: 'ถูกต้อง! ทีม A ได้ 1 คะแนน!', studentEn: 'Yay!' }
-                ],
-                prompts: [
-                    { emoji: '🍦', text: 'Ice cream (วาดกรวยสามเหลี่ยมก่อน)', sub: 'ไอศกรีม' },
-                    { emoji: '🍕', text: 'Pizza (วาดสามเหลี่ยมแล้วจุด ๆ)', sub: 'พิซซ่า' },
-                    { emoji: '🎂', text: 'Cake (วาดสี่เหลี่ยมแล้วปักเทียน)', sub: 'เค้ก' },
-                    { emoji: '🍌', text: 'Banana (วาดเส้นโค้งพระจันทร์เสี้ยว)', sub: 'กล้วย' },
-                    { emoji: '🥚', text: 'Egg (วาดวงรีง่าย ๆ)', sub: 'ไข่' },
-                    { emoji: '🍎', text: 'Apple (วาดวงกลมมีก้านและใบ)', sub: 'แอปเปิล' }
-                ],
-                tip: 'ครูไม่จำเป็นต้องวาดสวยเลยครับ ยิ่งวาดตลก ๆ เด็กยิ่งชอบและยิ่งพยายามเดาคำศัพท์ภาษาอังกฤษหลากหลายคำมากขึ้น!'
-            },
-            {
-                id: 'echo_voice',
-                titleEn: 'Echo Voice (3 Levels)',
-                titleTh: 'เสียงสะท้อน 3 ระดับ (ฝึกออกเสียงคำศัพท์ไม่น่าเบื่อ)',
-                emoji: '🤖',
-                grades: ['ป.1', 'ป.2', 'ป.3'],
-                duration: 5,
-                vibe: 'speaking',
-                topic: 'actions',
-                prep: 'zero',
-                timeline: [
-                    { time: 'นาทีที่ 0–1', step: 'สอนโหมดเสียง 3 แบบ', detail: '1. เสียงกระซิบ (Mouse voice) 2. เสียงหุ่นยนต์ (Robot voice) 3. เสียงยักษ์ (Giant voice)' },
-                    { time: 'นาทีที่ 1–4', step: 'ฝึกอ่านคำศัพท์ตามโหมดเสียง', detail: 'ครูโชว์คำศัพท์แล้วสุ่มบอกว่าให้พูดด้วยเสียงโหมดไหน ทั้งห้องพูดตามพร้อมกัน' },
-                    { time: 'นาทีที่ 4–5', step: 'จบด้วยเสียงปกติ', detail: 'ให้เด็กพูดด้วยเสียงปกติที่ชัดถ้อยชัดคำ 1 รอบก่อนเริ่มเรียน' }
-                ],
-                scripts: [
-                    { teacherEn: 'Repeat after me in a... MOUSE voice! (กระซิบ) Jump!', phonetic: 'รี-พีท อาฟ-เทอร์ มี อิน อะ เมาส์ วอยซ์ จัมพ์', th: 'พูดตามครูด้วยเสียง... หนูตัวจิ๋ว! (กระซิบ) จัมพ์!', studentEn: '(กระซิบ) Jump!' },
-                    { teacherEn: 'Now, ROBOT voice! Run-run-run!', phonetic: 'นาว โร-บ็อท วอยซ์ รัน รัน รัน', th: 'ทีนี้เสียงหุ่นยนต์! รัน-รัน-รัน!', studentEn: '(เสียงหุ่นยนต์) Run! Run! Run!' },
-                    { teacherEn: 'Last one! Normal voice! Swim!', phonetic: 'ลาสท์ วัน นอร์-มอล วอยซ์ สวิม', th: 'สุดท้าย เสียงปกติชัด ๆ! สวิม!', studentEn: 'Swim!' }
-                ],
-                prompts: [
-                    { emoji: '🏃', text: 'Run (เสียงหุ่นยนต์ 🤖)', sub: 'วิ่ง' },
-                    { emoji: '🦘', text: 'Jump (เสียงกระซิบ 🐭)', sub: 'กระโดด' },
-                    { emoji: '🏊', text: 'Swim (เสียงยักษ์ 🦖)', sub: 'ว่ายน้ำ' },
-                    { emoji: '💃', text: 'Dance (เสียงร้องเพลง 🎵)', sub: 'เต้น' },
-                    { emoji: '📖', text: 'Read (เสียงกระซิบ 🐭)', sub: 'อ่าน' },
-                    { emoji: '✍️', text: 'Write (เสียงหุ่นยนต์ 🤖)', sub: 'เขียน' }
-                ],
-                tip: 'เทคนิค "เสียงกระซิบ (Mouse voice)" เป็นท่าไม้ตายที่ช่วยให้ห้องเรียนที่กำลังเสียงดังเงียบกริบลงได้ทันทีโดยที่ครูไม่ต้องตะโกนดุครับ'
+                id: 'wheel',
+                status: 'coming_soon',
+                title: 'วงล้อสุ่มชื่อ & สะสมดาว',
+                subtitle: 'สุ่มนักเรียนตอบคำถามหน้าห้อง',
+                description: 'นำเข้ารายชื่อนักเรียน สุ่มจับคู่คำศัพท์ พร้อมกดให้คะแนนดาวรายคนหรือรายกลุ่มเพื่อกระตุ้นความกล้าแสดงออก',
+                href: 'wheel.html',
+                category: 'classroom',
+                badge: 'เตรียมเพิ่มเร็ว ๆ นี้',
+                color: 'rose',
+                icon: 'award',
+                features: ['สุ่มชื่อไม่ซ้ำคนเดิม', 'เก็บแต้มดาวในเครื่อง']
             }
         ];
 
-        const VIBE_META = {
-            energizer: { label: '⚡ ปลุกเด็กง่วง', bg: 'bg-amber-100 text-amber-800 border-amber-200' },
-            calm: { label: '🧘 เรียกสมาธิ', bg: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
-            speaking: { label: '🗣️ ฝึกพูด-ฟัง', bg: 'bg-violet-100 text-violet-800 border-violet-200' },
-            vocab: { label: '🔤 ทบทวนศัพท์', bg: 'bg-sky-100 text-sky-800 border-sky-200' }
-        };
+        // =========================================================================
+        // 📌 จุดที่ 2: คลังประโยค Classroom English ประจำวันสำหรับครูประถม
+        // =========================================================================
+        const DAILY_PHRASES = [
+            {
+                en: 'Good morning, everyone! Are you ready?',
+                th: '🗣️ อ่านว่า: กู๊ด มอร์-นิ่ง เอฟ-วรี-วัน อาร์ ยู เรด-ดี้ • (สวัสดีตอนเช้าทุกคน พร้อมเรียนหรือยังเอ่ย?)'
+            },
+            {
+                en: 'One, two, three, eyes on me!',
+                th: '🗣️ อ่านว่า: วัน ทู ทรี อายส์ ออน มี • (1 2 3 มองมาที่ครูนะ! — ให้เด็กตอบ "1, 2, eyes on you!")'
+            },
+            {
+                en: 'Listen carefully and repeat after me.',
+                th: '🗣️ อ่านว่า: ลิส-เซิน แคร์-ฟุล-ลี แอนด์ รี-พีท อาฟ-เทอร์ มี • (ตั้งใจฟังแล้วออกเสียงตามครูนะครับ/คะ)'
+            },
+            {
+                en: 'Raise your hand if you know the answer!',
+                th: '🗣️ อ่านว่า: เรส ยัวร์ แฮนด์ อิฟ ยู โนว์ ดิ แอน-เซอร์ • (ถ้ารู้คำตอบ ยกมือขึ้นเลย!)'
+            },
+            {
+                en: 'Great job! Give yourself a big clap!',
+                th: '🗣️ อ่านว่า: เกรท จ็อบ กิฟ ยัวร์-เซลฟ์ อะ บิ๊ก แคลป • (เก่งมาก! ปรบมือให้ตัวเองดัง ๆ เลย!)'
+            },
+            {
+                en: 'Open your book to page five, please.',
+                th: '🗣️ อ่านว่า: โอ-เพิน ยัวร์ บุ๊ค ทู เพจ ไฟว์ พลีส • (เปิดหนังสือไปที่หน้า 5 ครับ/ค่ะ)'
+            }
+        ];
 
-        const PREP_META = {
-            zero: { label: '🙌 ไม่ใช้อุปกรณ์ (Zero-Prep)', bg: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
-            board: { label: '🖍️ ใช้กระดาน', bg: 'bg-slate-100 text-slate-700 border-slate-200' },
-            tv: { label: '📺 ใช้จอทีวี', bg: 'bg-indigo-50 text-indigo-700 border-indigo-200' }
+        // Color Theme Mapping for Tool Cards
+        const COLOR_THEMES = {
+            indigo: {
+                iconBg: 'bg-indigo-600 text-white shadow-indigo-200',
+                softBg: 'from-indigo-50/80 to-white',
+                badge: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+                borderHover: 'hover:border-indigo-400',
+                btn: 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-200',
+                chip: 'bg-indigo-50 text-indigo-700 border-indigo-100'
+            },
+            emerald: {
+                iconBg: 'bg-emerald-600 text-white shadow-emerald-200',
+                softBg: 'from-emerald-50/80 to-white',
+                badge: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+                borderHover: 'hover:border-emerald-400',
+                btn: 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-200',
+                chip: 'bg-emerald-50 text-emerald-700 border-emerald-100'
+            },
+            amber: {
+                iconBg: 'bg-amber-500 text-white shadow-amber-200',
+                softBg: 'from-amber-50/70 to-white',
+                badge: 'bg-amber-100 text-amber-800 border-amber-200',
+                borderHover: 'hover:border-amber-400',
+                btn: 'bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-amber-200',
+                chip: 'bg-amber-50 text-amber-800 border-amber-100'
+            },
+            rose: {
+                iconBg: 'bg-rose-500 text-white shadow-rose-200',
+                softBg: 'from-rose-50/70 to-white',
+                badge: 'bg-rose-100 text-rose-800 border-rose-200',
+                borderHover: 'hover:border-rose-400',
+                btn: 'bg-rose-600 hover:bg-rose-700 text-white shadow-rose-200',
+                chip: 'bg-rose-50 text-rose-700 border-rose-100'
+            },
+            sky: {
+                iconBg: 'bg-sky-600 text-white shadow-sky-200',
+                softBg: 'from-sky-50/80 to-white',
+                badge: 'bg-sky-100 text-sky-800 border-sky-200',
+                borderHover: 'hover:border-sky-400',
+                btn: 'bg-sky-600 hover:bg-sky-700 text-white shadow-sky-200',
+                chip: 'bg-sky-50 text-sky-700 border-sky-100'
+            },
+            violet: {
+                iconBg: 'bg-violet-600 text-white shadow-violet-200',
+                softBg: 'from-violet-50/80 to-white',
+                badge: 'bg-violet-100 text-violet-800 border-violet-200',
+                borderHover: 'hover:border-violet-400',
+                btn: 'bg-violet-600 hover:bg-violet-700 text-white shadow-violet-200',
+                chip: 'bg-violet-50 text-violet-700 border-violet-100'
+            }
         };
 
         // ==========================================
-        // 2. APPLICATION STATE
+        // APPLICATION STATE
         // ==========================================
         let state = {
-            filters: {
-                grade: 'all',
-                duration: 'all',
-                vibe: 'all',
-                topic: 'all',
-                prep: 'all'
-            },
-            currentActivity: ACTIVITIES[0],
-            currentPromptIdx: 0,
-            showPhonetic: true,
-            speechRate: 0.92, // 0.92 = normal, 0.68 = slow for Grade 1
-            favorites: [],
-            // Timer state
-            timerTotal: 300,
-            timerRemaining: 300,
-            timerRunning: false,
-            timerInterval: null,
-            libraryTab: 'all'
+            categoryFilter: 'all',
+            searchQuery: '',
+            hideComingSoon: false,
+            phraseIdx: 0
         };
 
         // ==========================================
-        // 3. INITIALIZATION
+        // INITIALIZATION
         // ==========================================
         window.onload = function () {
-            // Load favorites from localStorage
+            // Load saved memo
             try {
-                const savedFavs = localStorage.getItem('warmup_favs_v1');
-                if (savedFavs) state.favorites = JSON.parse(savedFavs);
-            } catch (e) {
-                state.favorites = [];
-            }
-
-            document.getElementById('total-count-badge').textContent = ACTIVITIES.length;
-            updateFavoriteBadge();
-            updateFilterUI();
-            selectActivity(ACTIVITIES[0]);
-            lucide.createIcons();
-
-            // Close attention menu on outside click
-            document.addEventListener('click', function (e) {
-                const wrapper = document.getElementById('attention-wrapper');
-                const menu = document.getElementById('attention-menu');
-                if (wrapper && menu && !wrapper.contains(e.target)) {
-                    menu.classList.add('hidden');
+                const savedMemo = localStorage.getItem('krueng_quick_memo_v1');
+                if (savedMemo) {
+                    document.getElementById('teacher-memo').value = savedMemo;
                 }
-            });
+                const savedHideSoon = localStorage.getItem('krueng_hide_soon_v1');
+                if (savedHideSoon === 'true') {
+                    state.hideComingSoon = true;
+                    document.getElementById('toggle-hide-soon').checked = true;
+                }
+            } catch (e) {}
+
+            // Pick a daily phrase based on date
+            state.phraseIdx = new Date().getDate() % DAILY_PHRASES.length;
+            renderDailyPhrase();
+
+            updateCategoryTabsUI();
+            renderToolsGrid();
+            lucide.createIcons();
         };
 
         // ==========================================
-        // 4. FILTERING & RANDOMIZER
+        // RENDER TOOLS DIRECTORY
         // ==========================================
-        function getFilteredActivities() {
-            return ACTIVITIES.filter(act => {
-                if (state.filters.grade !== 'all' && !act.grades.includes(state.filters.grade)) return false;
-                if (state.filters.duration !== 'all' && state.filters.duration !== 'custom' && String(act.duration) !== state.filters.duration) return false;
-                if (state.filters.vibe !== 'all' && act.vibe !== state.filters.vibe) return false;
-                if (state.filters.topic !== 'all' && act.topic !== state.filters.topic) return false;
-                if (state.filters.prep !== 'all' && act.prep !== state.filters.prep) return false;
+        function getFilteredTools() {
+            return APP_TOOLS.filter(tool => {
+                if (state.hideComingSoon && tool.status === 'coming_soon') return false;
+
+                if (state.categoryFilter === 'coming_soon') {
+                    if (tool.status !== 'coming_soon') return false;
+                } else if (state.categoryFilter !== 'all') {
+                    if (tool.category !== state.categoryFilter) return false;
+                }
+
+                if (state.searchQuery) {
+                    const q = state.searchQuery.toLowerCase();
+                    const haystack = `${tool.title} ${tool.subtitle} ${tool.description} ${(tool.features || []).join(' ')}`.toLowerCase();
+                    if (!haystack.includes(q)) return false;
+                }
                 return true;
             });
         }
 
-        function setFilter(key, value) {
-            state.filters[key] = value;
-            updateFilterUI();
+        function renderToolsGrid() {
+            const grid = document.getElementById('tools-grid');
+            const list = getFilteredTools();
 
-            if (key === 'duration') {
-                const box = document.getElementById('custom-duration-box');
-                if (value === 'custom') {
-                    box.classList.remove('hidden'); // แสดงช่องกรอกนาที
-                    const mins = parseInt(document.getElementById('custom-duration-input').value) || 5;
-                    setCustomDuration(mins);
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl border border-slate-200 p-10 text-center space-y-2">
+                        <div class="text-4xl">🔍</div>
+                        <h3 class="font-bold text-slate-800 text-base">ไม่พบเครื่องมือที่ตรงกับการค้นหา</h3>
+                        <p class="text-xs text-slate-500">ลองเปลี่ยนหมวดหมู่ หรือล้างคำค้นหาดูนะครับ</p>
+                        <button onclick="resetDirectoryFilters()" class="mt-2 px-4 py-2 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-bold hover:bg-indigo-100 transition cursor-pointer">
+                            แสดงเครื่องมือทั้งหมด
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = list.map(tool => {
+                const theme = COLOR_THEMES[tool.color] || COLOR_THEMES.indigo;
+                const isActive = tool.status === 'active';
+                const catLabel = tool.category === 'classroom' ? '📺 ใช้สอนหน้าห้อง' : '📄 ลดภาระงานเอกสาร';
+
+                const featuresHtml = (tool.features || []).map(f => `
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${isActive ? theme.chip : 'bg-slate-100 text-slate-500 border-slate-200'}">
+                        <span>✓</span> ${f}
+                    </span>
+                `).join('');
+
+                if (isActive) {
+                    return `
+                        <a href="${tool.href}" class="tool-card tool-card-active group block bg-gradient-to-br ${theme.softBg} rounded-3xl border-2 border-slate-200/90 ${theme.borderHover} p-6 flex flex-col justify-between space-y-5">
+                            <div class="space-y-4">
+                                <!-- Top Row: Icon & Status Badge -->
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="w-13 h-13 p-3.5 rounded-2xl ${theme.iconBg} shadow-md flex items-center justify-center shrink-0">
+                                        <i data-lucide="${tool.icon}" class="w-6 h-6"></i>
+                                    </div>
+                                    <div class="flex flex-wrap items-center justify-end gap-1.5">
+                                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-slate-200 text-slate-600">${catLabel}</span>
+                                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${theme.badge}">● ${tool.badge}</span>
+                                    </div>
+                                </div>
+
+                                <!-- Title & Description -->
+                                <div>
+                                    <h3 class="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-indigo-700 transition leading-snug">
+                                        ${tool.title}
+                                    </h3>
+                                    <p class="text-xs sm:text-sm font-semibold text-slate-500 mt-0.5">${tool.subtitle}</p>
+                                    <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+                                        ${tool.description}
+                                    </p>
+                                </div>
+
+                                <!-- Feature Chips -->
+                                <div class="flex flex-wrap gap-1.5 pt-1">
+                                    ${featuresHtml}
+                                </div>
+                            </div>
+
+                            <!-- CTA Button -->
+                            <div class="pt-3 border-t border-slate-200/70 flex items-center justify-between">
+                                <span class="text-xs text-slate-400 font-en">ไฟล์: ${tool.href}</span>
+                                <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl ${theme.btn} text-xs sm:text-sm font-bold shadow-sm transition group-hover:translate-x-0.5">
+                                    <span>เข้าใช้งานเครื่องมือ</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                        </a>
+                    `;
                 } else {
-                    box.classList.add('hidden'); // ซ่อนช่องกรอกนาทีเมื่อไปกดปุ่มอื่น
+                    // Coming Soon Card
+                    return `
+                        <div onclick="notifyComingSoon('${tool.title}')" class="tool-card cursor-pointer bg-white/80 hover:bg-white rounded-3xl border-2 border-dashed border-slate-200 hover:border-slate-300 p-6 flex flex-col justify-between space-y-5 opacity-85 hover:opacity-100">
+                            <div class="space-y-4">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="p-3.5 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
+                                        <i data-lucide="${tool.icon}" class="w-6 h-6"></i>
+                                    </div>
+                                    <div class="flex flex-wrap items-center justify-end gap-1.5">
+                                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-50 border border-slate-200 text-slate-500">${catLabel}</span>
+                                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">⏳ ${tool.badge}</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-lg sm:text-xl font-bold text-slate-700 leading-snug">
+                                        ${tool.title}
+                                    </h3>
+                                    <p class="text-xs sm:text-sm font-semibold text-slate-400 mt-0.5">${tool.subtitle}</p>
+                                    <p class="text-xs sm:text-sm text-slate-500 mt-2.5 leading-relaxed">
+                                        ${tool.description}
+                                    </p>
+                                </div>
+
+                                <div class="flex flex-wrap gap-1.5 pt-1">
+                                    ${featuresHtml}
+                                </div>
+                            </div>
+
+                            <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                                <span class="text-xs text-slate-400 font-en">เตรียมสร้างไฟล์: ${tool.href}</span>
+                                <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-semibold">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                    <span>รออัพเดทเร็ว ๆ นี้</span>
+                                </span>
+                            </div>
+                        </div>
+                    `;
                 }
-            }
-        }
-
-        function setCustomDuration(val) {
-            let mins = parseInt(val);
-            if (isNaN(mins) || mins < 1) mins = 1;   // กันพิมพ์ต่ำกว่า 1 นาที
-            if (mins > 60) mins = 60;                // กันพิมพ์เกิน 60 นาที
-
-            state.customDuration = mins;
-            stopTimer();                             // หยุดเวลาที่กำลังเดินอยู่ (ถ้ามี)
-            state.timerTotal = mins * 60;            // แปลงนาทีเป็นวินาที
-            state.timerRemaining = state.timerTotal;
-            updateTimerUI();                         // อัปเดตตัวเลขหน้าปัดจับเวลาทันที
-        }
-        // ---------------------------
-
-
-        function resetFilters() {
-            state.filters = { grade: 'all', duration: 'all', vibe: 'all', topic: 'all', prep: 'all' };
-            document.getElementById('select-vibe').value = 'all';
-            document.getElementById('select-topic').value = 'all';
-            document.getElementById('select-prep').value = 'all';
-            updateFilterUI();
-            showToast('ล้างตัวกรองทั้งหมดแล้ว');
-        }
-
-        function updateFilterUI() {
-            // Update pill buttons for grade and duration
-            ['grade', 'duration'].forEach(group => {
-                const container = document.getElementById(`filter-${group}`);
-                if (!container) return;
-                container.querySelectorAll('.filter-btn').forEach(btn => {
-                    const isActive = btn.getAttribute('data-val') === state.filters[group];
-                    btn.className = isActive
-                        ? 'filter-btn py-1.5 rounded-xl text-xs font-bold border border-indigo-600 bg-indigo-600 text-white shadow-xs transition'
-                        : 'filter-btn py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-indigo-300 transition';
-                });
-            });
-
-            const matches = getFilteredActivities();
-            document.getElementById('match-count').textContent = matches.length;
-        }
-
-        function randomizeActivity() {
-            let matches = getFilteredActivities();
-
-            // 1. ถ้าไม่พบกิจกรรมที่ตรงเงื่อนไข ให้ดึงทั้งหมดมาสุ่มแทน (ไม่ให้ปุ่มค้าง)
-            if (matches.length === 0) {
-                matches = ACTIVITIES;
-                showToast('ไม่พบกิจกรรมที่ตรงทุกเงื่อนไข สุ่มกิจกรรมใกล้เคียงให้แทนครับ', 'amber');
-            }
-
-            // 2. ถ้ามีแค่ 1 กิจกรรม และเป็นอันที่เปิดอยู่แล้ว ให้สุ่มเปลี่ยน "โจทย์/คำศัพท์" ข้างในแทน
-            if (matches.length === 1 && state.currentActivity && matches[0].id === state.currentActivity.id) {
-                const prompts = state.currentActivity.prompts || [];
-                if (prompts.length > 1) {
-                    let nextIdx = state.currentPromptIdx;
-                    while (nextIdx === state.currentPromptIdx) {
-                        nextIdx = Math.floor(Math.random() * prompts.length);
-                    }
-                    state.currentPromptIdx = nextIdx;
-                    renderActivityCard();
-                    updateProjectorContent();
-                    playBellSound('pop');
-                    showToast('เงื่อนไขนี้มี 1 กิจกรรม เปลี่ยนชุดโจทย์ใหม่ให้แล้วครับ', 'amber');
-                    return;
-                }
-            }
-
-            // 3. ถ้ามีมากกว่า 1 กิจกรรม ตัดอันปัจจุบันออกก่อนสุ่มเพื่อไม่ให้ซ้ำ
-            let pool = matches;
-            if (matches.length > 1 && state.currentActivity) {
-                pool = matches.filter(a => a.id !== state.currentActivity.id);
-            }
-            const picked = pool[Math.floor(Math.random() * pool.length)];
-
-            // Subtle visual shuffle effect
-            const card = document.getElementById('activity-card');
-            card.classList.remove('animate-slot');
-            void card.offsetWidth; // trigger reflow
-            selectActivity(picked);
-            card.classList.add('animate-slot');
-            playBellSound('pop');
-        }
-
-        function selectActivity(activity) {
-            state.currentActivity = activity;
-            state.currentPromptIdx = 0;
-
-            // Auto-set timer to activity's duration
-            stopTimer();
-            state.timerTotal = activity.duration * 60;
-            state.timerRemaining = state.timerTotal;
-            updateTimerUI();
-
-            renderActivityCard();
-            updateProjectorContent();
-        }
-
-        // ==========================================
-        // 5. RENDER DETAILED ACTIVITY CARD
-        // ==========================================
-        function renderActivityCard() {
-            const act = state.currentActivity;
-            const vibe = VIBE_META[act.vibe];
-            const prep = PREP_META[act.prep];
-            const isFav = state.favorites.includes(act.id);
-            const prompt = act.prompts[state.currentPromptIdx] || act.prompts[0];
-
-            const card = document.getElementById('activity-card');
-            card.innerHTML = `
-                <!-- Header Banner -->
-                <div class="bg-gradient-to-r from-indigo-50 via-white to-amber-50/50 border-b border-slate-200 p-5 sm:p-6">
-                    <div class="flex flex-wrap items-start justify-between gap-4">
-                        <div class="flex items-start gap-3.5">
-                            <div class="w-14 h-14 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-center justify-center text-3xl shrink-0">
-                                ${act.emoji}
-                            </div>
-                            <div>
-                                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${vibe.bg}">${vibe.label}</span>
-                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">⏱️ ${act.duration} นาที</span>
-                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">${act.grades.join(', ')}</span>
-                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${prep.bg}">${prep.label}</span>
-                                </div>
-                                <h2 class="font-en text-2xl sm:text-3xl font-black text-slate-900 leading-tight">${act.titleEn}</h2>
-                                <p class="text-sm sm:text-base font-medium text-slate-600 mt-0.5">${act.titleTh}</p>
-                            </div>
-                        </div>
-
-                        <!-- Card Action Buttons -->
-                        <div class="no-print flex items-center gap-1.5">
-                            <button onclick="toggleFavorite('${act.id}')" class="p-2.5 rounded-xl border ${isFav ? 'bg-amber-50 border-amber-300 text-amber-500' : 'bg-white border-slate-200 text-slate-400 hover:text-amber-500'} transition" title="บันทึกเป็นรายการโปรด">
-                                <i data-lucide="star" class="w-5 h-5 ${isFav ? 'fill-amber-400' : ''}"></i>
-                            </button>
-                            <button onclick="copyActivityScript()" class="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 text-slate-700 text-xs font-semibold transition" title="คัดลอกสคริปต์และแผนการสอน">
-                                <i data-lucide="copy" class="w-4 h-4 text-indigo-600"></i>
-                                <span class="hidden sm:inline">คัดลอกสคริปต์</span>
-                            </button>
-                            <button onclick="window.print()" class="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 text-slate-700 text-xs font-semibold transition" title="พิมพ์แผนการสอน">
-                                <i data-lucide="printer" class="w-4 h-4 text-slate-600"></i>
-                                <span class="hidden sm:inline">พิมพ์แผน</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card Body -->
-                <div class="p-5 sm:p-6 space-y-6">
-
-                    <!-- 1. Ready-to-Use Prompt Deck (Live Interactive) -->
-                    <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 relative overflow-hidden">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <span class="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
-                                <i data-lucide="layers" class="w-4 h-4"></i>
-                                ชุดโจทย์/คำศัพท์พร้อมใช้ (${state.currentPromptIdx + 1}/${act.prompts.length})
-                            </span>
-                            <div class="no-print flex items-center gap-2">
-                                <button onclick="speakCurrentPrompt()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center gap-1.5 transition active:scale-95">
-                                    <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                                    <span>ฟังเสียง</span>
-                                </button>
-                                <button onclick="nextPrompt()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition active:scale-95">
-                                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                                    <span>สุ่มโจทย์ข้อต่อไป</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-col sm:flex-row items-center gap-4 bg-slate-800/80 border border-slate-700 rounded-2xl p-4">
-                            <div class="text-5xl sm:text-6xl leading-none select-none shrink-0">${prompt.emoji}</div>
-                            <div class="text-center sm:text-left flex-1">
-                                <div class="font-en text-xl sm:text-2xl font-black text-white leading-snug">${prompt.text}</div>
-                                <div class="text-sm text-amber-300 mt-1">${prompt.sub}</div>
-                            </div>
-                            <button onclick="openProjectorMode()" class="no-print shrink-0 px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-medium flex items-center gap-1.5 transition">
-                                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                                <span>ขยายขึ้นจอ</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 2. Teacher Talk Script -->
-                    <div>
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <h3 class="font-bold text-slate-900 flex items-center gap-2 text-base">
-                                <span class="w-7 h-7 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm">👩‍🏫</span>
-                                สคริปต์ครูพูดจริง (Teacher Talk)
-                            </h3>
-                            <div class="no-print flex items-center gap-2 text-xs">
-                                <!-- Speed Toggle -->
-                                <div class="flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200">
-                                    <button onclick="setSpeechRate(0.92)" class="px-2.5 py-1 rounded-lg font-semibold transition ${state.speechRate > 0.8 ? 'bg-white text-indigo-700 shadow-2xs' : 'text-slate-500'}">เสียงปกติ</button>
-                                    <button onclick="setSpeechRate(0.68)" class="px-2.5 py-1 rounded-lg font-semibold transition ${state.speechRate <= 0.8 ? 'bg-white text-indigo-700 shadow-2xs' : 'text-slate-500'}">ช้า (ป.1)</button>
-                                </div>
-                                <!-- Phonetic Toggle -->
-                                <label class="flex items-center gap-1.5 cursor-pointer bg-slate-100 px-2.5 py-1.5 rounded-xl border border-slate-200 text-slate-700 font-medium">
-                                    <input type="checkbox" ${state.showPhonetic ? 'checked' : ''} onchange="state.showPhonetic = this.checked; renderActivityCard();" class="rounded text-indigo-600 w-3.5 h-3.5">
-                                    <span>คำอ่านไทย</span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <div class="space-y-3">
-                            ${act.scripts.map((sc, idx) => `
-                                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:border-indigo-200 transition space-y-2">
-                                    <div class="flex items-start justify-between gap-3">
-                                        <div class="space-y-1">
-                                            <div class="font-en text-base sm:text-lg font-extrabold text-indigo-950 leading-snug">
-                                                <span class="text-indigo-500 mr-1">${idx + 1}.</span> "${sc.teacherEn}"
-                                            </div>
-                                            ${state.showPhonetic ? `<div class="text-xs font-medium text-indigo-600 bg-indigo-50/80 px-2.5 py-1 rounded-lg w-fit">🗣️ อ่านว่า: ${sc.phonetic}</div>` : ''}
-                                        </div>
-                                        <button onclick="speakText('${sc.teacherEn.replace(/'/g, "\\'")}')" class="no-print shrink-0 p-2 rounded-xl bg-white border border-slate-200 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 text-indigo-600 transition active:scale-95" title="ฟังเสียงภาษาอังกฤษ">
-                                            <i data-lucide="volume-2" class="w-4 h-4"></i>
-                                        </button>
-                                    </div>
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-200/70 text-xs">
-                                        <div class="text-slate-600">
-                                            <span class="font-semibold text-slate-800">🇹🇭 ความหมาย:</span> ${sc.th}
-                                        </div>
-                                        <div class="text-emerald-800 bg-emerald-50/80 px-2.5 py-1 rounded-lg border border-emerald-100">
-                                            <span class="font-semibold">👧 เด็กตอบ:</span> <span class="font-en font-bold">${sc.studentEn}</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-
-                    <!-- 3. Timeline Breakdown -->
-                    <div>
-                        <h3 class="font-bold text-slate-900 flex items-center gap-2 text-base mb-3">
-                            <span class="w-7 h-7 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-sm">⏱️</span>
-                            ขั้นตอนการสอนแบบแบ่งเวลา (${act.duration} นาที)
-                        </h3>
-                        <div class="space-y-2.5">
-                            ${act.timeline.map(t => `
-                                <div class="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4 p-3.5 rounded-2xl border border-slate-200 bg-white">
-                                    <span class="shrink-0 px-3 py-1 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold w-fit">${t.time}</span>
-                                    <div>
-                                        <div class="font-bold text-sm text-slate-900">${t.step}</div>
-                                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">${t.detail}</p>
-                                    </div>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-
-                    <!-- 4. Classroom Management Tip (30-40 Students) -->
-                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5">
-                            <i data-lucide="shield-check" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-sm text-emerald-950">ทิปส์คุมห้องเรียน 30–40 คน (สำหรับโรงเรียนรัฐบาล)</h4>
-                            <p class="text-xs sm:text-sm text-emerald-800 mt-1 leading-relaxed">${act.tip}</p>
-                        </div>
-                    </div>
-
-                </div>
-            `;
+            }).join('');
 
             lucide.createIcons();
         }
 
         // ==========================================
-        // 6. PROMPT DECK & SPEECH SYNTHESIS
+        // FILTERS & INTERACTIONS
         // ==========================================
-        function nextPrompt() {
-            const prompts = state.currentActivity.prompts;
-            state.currentPromptIdx = (state.currentPromptIdx + 1) % prompts.length;
-            renderActivityCard();
-            updateProjectorContent();
-            playBellSound('pop');
-        }
-
-        function speakCurrentPrompt() {
-            const prompt = state.currentActivity.prompts[state.currentPromptIdx];
-            if (prompt) {
-                // Clean Thai parentheses if any before speaking English
-                const cleanEn = prompt.text.replace(/\(.*?\)/g, '').replace(/->/g, '').trim();
-                speakText(cleanEn);
+        function setCategoryFilter(cat) {
+            state.categoryFilter = cat;
+            if (cat === 'coming_soon' && state.hideComingSoon) {
+                state.hideComingSoon = false;
+                document.getElementById('toggle-hide-soon').checked = false;
             }
+            updateCategoryTabsUI();
+            renderToolsGrid();
         }
 
-        function setSpeechRate(rate) {
-            state.speechRate = rate;
-            renderActivityCard();
-            showToast(rate < 0.8 ? 'ปรับความเร็วเสียง: ช้า (เหมาะสำหรับ ป.1)' : 'ปรับความเร็วเสียง: ปกติ');
+        function updateCategoryTabsUI() {
+            document.querySelectorAll('.cat-tab').forEach(btn => {
+                const isSelected = btn.getAttribute('data-cat') === state.categoryFilter;
+                btn.className = isSelected
+                    ? 'cat-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs transition cursor-pointer'
+                    : 'cat-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer';
+            });
         }
 
-        function speakText(text) {
+        function handleSearch(val) {
+            state.searchQuery = val.trim();
+            renderToolsGrid();
+        }
+
+        function toggleHideComingSoon(checked) {
+            state.hideComingSoon = checked;
+            try {
+                localStorage.setItem('krueng_hide_soon_v1', String(checked));
+            } catch (e) {}
+            if (checked && state.categoryFilter === 'coming_soon') {
+                state.categoryFilter = 'all';
+                updateCategoryTabsUI();
+            }
+            renderToolsGrid();
+        }
+
+        function resetDirectoryFilters() {
+            state.categoryFilter = 'all';
+            state.searchQuery = '';
+            state.hideComingSoon = false;
+            document.getElementById('tool-search').value = '';
+            document.getElementById('toggle-hide-soon').checked = false;
+            updateCategoryTabsUI();
+            renderToolsGrid();
+        }
+
+        function notifyComingSoon(toolName) {
+            showToast(`🚀 ฟีเจอร์ "${toolName}" เตรียมพัฒนาในเฟสถัดไปครับ!`, 'indigo');
+        }
+
+        // ==========================================
+        // DAILY CLASSROOM ENGLISH & SPEECH
+        // ==========================================
+        function renderDailyPhrase() {
+            const item = DAILY_PHRASES[state.phraseIdx] || DAILY_PHRASES[0];
+            document.getElementById('daily-phrase-en').textContent = `"${item.en}"`;
+            document.getElementById('daily-phrase-th').textContent = item.th;
+        }
+
+        function nextDailyPhrase() {
+            state.phraseIdx = (state.phraseIdx + 1) % DAILY_PHRASES.length;
+            renderDailyPhrase();
+        }
+
+        function speakDailyPhrase() {
+            const item = DAILY_PHRASES[state.phraseIdx] || DAILY_PHRASES[0];
             if (!('speechSynthesis' in window)) {
-                showToast('เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง', 'amber');
+                showToast('เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียงครับ', 'amber');
                 return;
             }
             window.speechSynthesis.cancel();
-            const utter = new SpeechSynthesisUtterance(text);
+            const utter = new SpeechSynthesisUtterance(item.en);
             utter.lang = 'en-US';
-            utter.rate = state.speechRate;
-            utter.pitch = 1.05;
+            utter.rate = 0.88;
             window.speechSynthesis.speak(utter);
         }
 
         // ==========================================
-        // 7. LIVE CLASSROOM TIMER & WEB AUDIO API
+        // TEACHER'S QUICK MEMO (LOCAL STORAGE)
         // ==========================================
-        function formatTime(sec) {
-            const m = Math.floor(sec / 60);
-            const s = sec % 60;
-            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-        }
-
-        function updateTimerUI() {
-            const formatted = formatTime(state.timerRemaining);
-            document.getElementById('timer-display').textContent = formatted;
-            document.getElementById('proj-timer-display').textContent = formatted;
-
-            const pct = state.timerTotal > 0 ? (state.timerRemaining / state.timerTotal) * 100 : 0;
-            document.getElementById('timer-progress').style.width = `${pct}%`;
-
-            const btn = document.getElementById('btn-timer-toggle');
-            const projBtn = document.getElementById('proj-timer-btn');
-
-            if (state.timerRunning) {
-                btn.className = 'col-span-2 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm flex items-center justify-center gap-1.5 transition active:scale-95';
-                btn.innerHTML = '<i data-lucide="pause" class="w-4 h-4"></i><span>หยุดชั่วคราว</span>';
-                projBtn.className = 'p-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 transition';
-                projBtn.innerHTML = '<i data-lucide="pause" class="w-5 h-5"></i>';
-            } else {
-                btn.className = 'col-span-2 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm flex items-center justify-center gap-1.5 transition active:scale-95';
-                btn.innerHTML = '<i data-lucide="play" class="w-4 h-4 fill-white"></i><span>เริ่มจับเวลา</span>';
-                projBtn.className = 'p-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white transition';
-                projBtn.innerHTML = '<i data-lucide="play" class="w-5 h-5 fill-white"></i>';
-            }
-            lucide.createIcons();
-        }
-
-        function toggleTimer() {
-            if (state.timerRunning) {
-                stopTimer();
-            } else {
-                if (state.timerRemaining <= 0) {
-                    state.timerRemaining = state.timerTotal;
-                }
-                state.timerRunning = true;
-                updateTimerUI();
-                state.timerInterval = setInterval(() => {
-                    if (state.timerRemaining > 0) {
-                        state.timerRemaining--;
-                        updateTimerUI();
-                    } else {
-                        stopTimer();
-                        playBellSound('done');
-                        showToast('⏰ หมดเวลากิจกรรม Warm-up แล้วครับ!', 'emerald');
-                    }
-                }, 1000);
-            }
-        }
-
-        function stopTimer() {
-            state.timerRunning = false;
-            if (state.timerInterval) {
-                clearInterval(state.timerInterval);
-                state.timerInterval = null;
-            }
-            updateTimerUI();
-        }
-
-        function resetTimer() {
-            stopTimer();
-            state.timerRemaining = state.timerTotal;
-            updateTimerUI();
-        }
-
-        function adjustTimer(deltaSec) {
-            state.timerTotal = Math.max(60, state.timerTotal + deltaSec);
-            state.timerRemaining = Math.max(0, state.timerRemaining + deltaSec);
-            updateTimerUI();
-        }
-
-        // Gentle Web Audio API Chime / Bell (Zero external audio files)
-        function playBellSound(type = 'chime') {
+        function saveTeacherMemo(val) {
             try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                const ctx = new AudioCtx();
-                const now = ctx.currentTime;
-
-                if (type === 'pop') {
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(520, now);
-                    osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
-                    gain.gain.setValueAtTime(0.08, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.1);
-                    return;
-                }
-
-                const notes = type === 'done' ? [523.25, 659.25, 783.99, 1046.5] : [880, 1174.66];
-                notes.forEach((freq, idx) => {
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(freq, now + idx * 0.14);
-                    gain.gain.setValueAtTime(0.18, now + idx * 0.14);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.8);
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(now + idx * 0.14);
-                    osc.stop(now + idx * 0.14 + 0.85);
-                });
-            } catch (e) {
-                // Audio context blocked or unsupported
-            }
+                localStorage.setItem('krueng_quick_memo_v1', val);
+                const badge = document.getElementById('memo-save-status');
+                badge.textContent = '✓ บันทึกแล้ว';
+                setTimeout(() => {
+                    badge.textContent = 'บันทึกอัตโนมัติในเครื่อง';
+                }, 1500);
+            } catch (e) {}
         }
 
-        // ==========================================
-        // 8. PROJECTOR MODE, ATTENTION MENU & LIBRARY
-        // ==========================================
-        function openProjectorMode() {
-            updateProjectorContent();
-            document.getElementById('projector-modal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeProjectorMode() {
-            document.getElementById('projector-modal').classList.add('hidden');
-            document.body.style.overflow = '';
-        }
-
-        function updateProjectorContent() {
-            const act = state.currentActivity;
-            const prompt = act.prompts[state.currentPromptIdx] || act.prompts[0];
-            document.getElementById('proj-emoji').textContent = act.emoji;
-            document.getElementById('proj-title-en').textContent = act.titleEn;
-            document.getElementById('proj-title-th').textContent = act.titleTh;
-            document.getElementById('proj-prompt-emoji').textContent = prompt.emoji;
-            document.getElementById('proj-prompt-en').textContent = prompt.text;
-            document.getElementById('proj-prompt-th').textContent = prompt.sub;
-        }
-
-        function toggleAttentionMenu() {
-            document.getElementById('attention-menu').classList.toggle('hidden');
-        }
-
-        // Favorites & Library Modal
-        function toggleFavorite(id) {
-            const idx = state.favorites.indexOf(id);
-            if (idx > -1) {
-                state.favorites.splice(idx, 1);
-                showToast('นำออกจากรายการโปรดแล้ว');
-            } else {
-                state.favorites.push(id);
-                showToast('⭐ บันทึกในรายการโปรดแล้ว!', 'emerald');
-            }
+        function clearTeacherMemo() {
+            const box = document.getElementById('teacher-memo');
+            box.value = '';
             try {
-                localStorage.setItem('warmup_favs_v1', JSON.stringify(state.favorites));
-            } catch (e) { }
-            updateFavoriteBadge();
-            renderActivityCard();
-        }
-
-        function updateFavoriteBadge() {
-            document.getElementById('fav-count-badge').textContent = state.favorites.length;
-        }
-
-        function openLibraryModal(tab = 'all') {
-            state.libraryTab = tab;
-            document.getElementById('library-modal').classList.remove('hidden');
-            renderLibraryModal();
-        }
-
-        function closeLibraryModal() {
-            document.getElementById('library-modal').classList.add('hidden');
-        }
-
-        function switchLibraryTab(tab) {
-            state.libraryTab = tab;
-            renderLibraryModal();
-        }
-
-        function renderLibraryModal() {
-            const tabAll = document.getElementById('tab-lib-all');
-            const tabFav = document.getElementById('tab-lib-fav');
-
-            tabAll.className = state.libraryTab === 'all'
-                ? 'px-4 py-1.5 rounded-xl text-sm font-bold bg-indigo-600 text-white transition'
-                : 'px-4 py-1.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
-
-            tabFav.className = state.libraryTab === 'favorites'
-                ? 'px-4 py-1.5 rounded-xl text-sm font-bold bg-amber-500 text-white transition'
-                : 'px-4 py-1.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
-
-            const list = state.libraryTab === 'favorites'
-                ? ACTIVITIES.filter(a => state.favorites.includes(a.id))
-                : ACTIVITIES;
-
-            const grid = document.getElementById('library-grid');
-            if (list.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full text-center py-12 text-slate-400">
-                        <div class="text-4xl mb-2">⭐</div>
-                        <p class="text-sm">ยังไม่มีกิจกรรมในรายการโปรด กดรูปดาวที่กิจกรรมเพื่อบันทึกไว้ใช้ซ้ำได้เลยครับ</p>
-                    </div>
-                `;
-                return;
-            }
-
-            grid.innerHTML = list.map(act => {
-                const vibe = VIBE_META[act.vibe];
-                return `
-                    <button onclick="selectActivity(ACTIVITIES.find(a => a.id === '${act.id}')); closeLibraryModal();" class="text-left p-4 rounded-2xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition flex items-start gap-3">
-                        <div class="text-3xl leading-none shrink-0 mt-0.5">${act.emoji}</div>
-                        <div class="flex-1 min-w-0">
-                            <div class="font-en font-extrabold text-slate-900 truncate">${act.titleEn}</div>
-                            <div class="text-xs text-slate-500 truncate mb-2">${act.titleTh}</div>
-                            <div class="flex flex-wrap gap-1">
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${vibe.bg}">${vibe.label}</span>
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">${act.duration} นาที</span>
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600">${act.grades.join(', ')}</span>
-                            </div>
-                        </div>
-                    </button>
-                `;
-            }).join('');
+                localStorage.removeItem('krueng_quick_memo_v1');
+            } catch (e) {}
+            showToast('ล้างข้อความในกระดาษโน้ตแล้ว');
         }
 
         // ==========================================
-        // 9. CLIPBOARD COPY & TOAST NOTIFICATIONS
+        // SHARE & QR CODE MODAL
         // ==========================================
-        function copyActivityScript() {
-            const act = state.currentActivity;
-            const lines = [
-                `📌 กิจกรรม Warm-up: ${act.titleEn} (${act.titleTh})`,
-                `⏱️ เวลา: ${act.duration} นาที | ระดับชั้น: ${act.grades.join(', ')}`,
-                ``,
-                `👩‍🏫 สคริปต์ครูพูด:`,
-                ...act.scripts.map((s, i) => `${i + 1}. "${s.teacherEn}" (${s.th}) -> เด็กตอบ: ${s.studentEn}`),
-                ``,
-                `📋 ขั้นตอน:`,
-                ...act.timeline.map(t => `- ${t.time} ${t.step}: ${t.detail}`),
-                ``,
-                `💡 ทิปส์คุมห้อง: ${act.tip}`
-            ].join('\n');
+        function openShareModal() {
+            const currentUrl = window.location.href;
+            document.getElementById('share-url-input').value = currentUrl;
+            const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=${encodeURIComponent(currentUrl)}`;
+            document.getElementById('qr-image').src = qrApi;
+            document.getElementById('share-modal').classList.remove('hidden');
+        }
 
-            const textarea = document.createElement('textarea');
-            textarea.value = lines;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.select();
+        function closeShareModal() {
+            document.getElementById('share-modal').classList.add('hidden');
+        }
+
+        function copyShareUrl() {
+            const input = document.getElementById('share-url-input');
+            input.select();
             try {
                 document.execCommand('copy');
-                showToast('คัดลอกสคริปต์และแผนการสอนแล้ว!', 'emerald');
+                showToast('📋 คัดลอกลิงก์เว็บเรียบร้อย ส่งเข้า LINE ได้เลย!', 'emerald');
             } catch (e) {
-                showToast('ไม่สามารถคัดลอกได้อัตโนมัติ', 'amber');
+                showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณากด Ctrl+C', 'amber');
             }
-            document.body.removeChild(textarea);
         }
 
+        // ==========================================
+        // TOAST NOTIFICATION HELPER
+        // ==========================================
         function showToast(message, type = 'indigo') {
             const container = document.getElementById('toast-container');
             const colors = {
@@ -1737,223 +761,17 @@
                 emerald: 'bg-emerald-600 text-white',
                 amber: 'bg-amber-500 text-slate-950'
             };
-            const toast = document.createElement('div');
-            toast.className = `${colors[type] || colors.indigo} px-4 py-2.5 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold transition-all duration-300 translate-y-2 opacity-0`;
-            toast.textContent = message;
-            container.appendChild(toast);
+            const el = document.createElement('div');
+            el.className = `${colors[type] || colors.indigo} px-4 py-2.5 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold transition-all duration-300 translate-y-2 opacity-0`;
+            el.textContent = message;
+            container.appendChild(el);
 
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            });
-
+            requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
             setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
+                el.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => el.remove(), 300);
             }, 2500);
-        }
-        // ==========================================
-        // LESSON PLAN GENERATOR (มาตรฐาน สพฐ. / วPA)
-        // ==========================================
-        function openLessonPlanModal() {
-            renderLessonPlanBody();
-            document.getElementById('lesson-plan-modal').classList.remove('hidden');
-        }
-
-        function renderLessonPlanBody() {
-            const act = state.currentActivity;
-            const grade = (state.filters && state.filters.grade !== 'all') ? state.filters.grade : (act?.grades?.[0] || 'ป.1');
-            const title = act?.title || 'English Vocabulary & Speaking';
-            const subtitle = act?.subtitle || 'ฝึกออกเสียงและสื่อสารภาษาอังกฤษพื้นฐาน';
-            const warmupMins = (state.filters?.duration === 'custom' && state.customDuration) ? state.customDuration : (act?.duration || 5);
-
-            const school = document.getElementById('lp-school')?.value || 'โรงเรียน................................';
-            const unit = document.getElementById('lp-unit')?.value || 'หน่วยที่ 1 แผนที่ 1';
-            const term = document.getElementById('lp-term')?.value || 'ภาคเรียนที่ 1 / 2569';
-            const teacher = document.getElementById('lp-teacher')?.value || '................................';
-
-            // ดึงคำศัพท์จากกิจกรรมปัจจุบัน
-            const vocabList = (act?.prompts || [])
-                .slice(0, 6)
-                .map(p => p.word || p.text || p.en || '')
-                .filter(Boolean)
-                .join(', ') || 'คำศัพท์ตามบทเรียน';
-
-            // ข้อมูลรหัสวิชา + ตัวชี้วัดระหว่างทาง/ปลายทาง ตามระดับชั้น (หลักสูตรแกนกลางฯ สพฐ.)
-            const curriculum = {
-                'ป.1': {
-                    code: 'อ11101',
-                    mid: 'ต 1.1 ป.1/2 ระบุตัวอักษรและเสียง อ่านออกเสียงและสะกดคำง่าย ๆ ถูกต้องตามหลักการอ่าน',
-                    end: 'ต 1.2 ป.1/1 พูดโต้ตอบด้วยคำสั้น ๆ ง่าย ๆ ในการสื่อสารระหว่างบุคคลตามแบบที่ฟัง'
-                },
-                'ป.2': {
-                    code: 'อ12101',
-                    mid: 'ต 1.1 ป.2/2 ระบุตัวอักษรและเสียง อ่านออกเสียงคำ สะกดคำ และอ่านประโยคง่าย ๆ ถูกต้องตามหลักการอ่าน',
-                    end: 'ต 1.2 ป.2/1 พูดโต้ตอบด้วยคำสั้น ๆ ง่าย ๆ ในการสื่อสารระหว่างบุคคลตามแบบที่ฟัง'
-                },
-                'ป.3': {
-                    code: 'อ13101',
-                    mid: 'ต 1.1 ป.3/2 อ่านออกเสียงคำ สะกดคำ อ่านกลุ่มคำ ประโยค และบทพูดเข้าจังหวะ (chant) ง่าย ๆ ถูกต้องตามหลักการอ่าน',
-                    end: 'ต 1.2 ป.3/1 พูดโต้ตอบด้วยคำสั้น ๆ ง่าย ๆ ในการสื่อสารระหว่างบุคคลตามแบบที่ฟัง'
-                }
-            };
-            const curr = curriculum[grade] || curriculum['ป.1'];
-            const gradeNum = grade.replace('ป.', '');
-
-            const html = `
-    <div class="text-center border-b-2 border-slate-800 pb-3">
-      <h2 class="text-base font-bold text-slate-900">แผนการจัดการเรียนรู้</h2>
-      <p class="text-xs text-slate-600">กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ (ภาษาอังกฤษ) • ${school}</p>
-    </div>
-
-    <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200">
-      <div><b>รายวิชา:</b> ภาษาอังกฤษพื้นฐาน รหัสวิชา ${curr.code}</div>
-      <div><b>ระดับชั้น:</b> ประถมศึกษาปีที่ ${gradeNum}</div>
-      <div><b>หน่วย/แผน:</b> ${unit}</div>
-      <div><b>ภาคเรียน/ปีการศึกษา:</b> ${term}</div>
-      <div><b>เรื่อง/กิจกรรมหลัก:</b> ${title} (${subtitle})</div>
-      <div><b>เวลาเรียน:</b> 1 ชั่วโมง (50 นาที)</div>
-    </div>
-
-    <div>
-      <h4 class="font-bold text-emerald-800">1. สาระสำคัญ / ความคิดรวบยอด</h4>
-      <p class="pl-3">การเรียนรู้คำศัพท์และการออกเสียงภาษาอังกฤษพื้นฐานเกี่ยวกับ <i>${vocabList}</i> ผ่านกิจกรรมเชิงรุก (Active Learning) ช่วยให้นักเรียนสามารถฟัง พูดโต้ตอบ และนำไปใช้สื่อสารในชีวิตประจำวันได้อย่างมั่นใจ</p>
-    </div>
-
-    <div>
-      <h4 class="font-bold text-emerald-800">2. มาตรฐานการเรียนรู้ / ตัวชี้วัด</h4>
-      <ul class="list-disc pl-6 space-y-0.5">
-        <li><b>ตัวชี้วัดระหว่างทาง:</b> ${curr.mid}</li>
-        <li><b>ตัวชี้วัดปลายทาง:</b> ${curr.end}</li>
-      </ul>
-    </div>
-
-    <div>
-      <h4 class="font-bold text-emerald-800">3. จุดประสงค์การเรียนรู้ (K-P-A)</h4>
-      <ul class="list-disc pl-6 space-y-0.5">
-        <li><b>ด้านความรู้ (K):</b> นักเรียนบอกความหมายและระบุคำศัพท์ (${vocabList}) ได้ถูกต้อง</li>
-        <li><b>ด้านทักษะกระบวนการ (P):</b> นักเรียนออกเสียงคำศัพท์และพูดโต้ตอบตามกิจกรรมหน้าชั้นเรียนได้</li>
-        <li><b>ด้านคุณลักษณะอันพึงประสงค์ (A):</b> นักเรียนมีวินัย ใฝ่เรียนรู้ และกล้าแสดงออกในการสื่อสาร</li>
-      </ul>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-      <div>
-        <h4 class="font-bold text-emerald-800">4. สมรรถนะสำคัญของผู้เรียน</h4>
-        <p class="pl-3">☑ ความสามารถในการสื่อสาร &nbsp; ☑ ความสามารถในการคิด</p>
-      </div>
-      <div>
-        <h4 class="font-bold text-emerald-800">5. คุณลักษณะอันพึงประสงค์</h4>
-        <p class="pl-3">☑ มีวินัย &nbsp; ☑ ใฝ่เรียนรู้ &nbsp; ☑ มุ่งมั่นในการทำงาน</p>
-      </div>
-    </div>
-
-    <div>
-      <h4 class="font-bold text-emerald-800 mb-1">6. กิจกรรมการเรียนรู้แบบ Active Learning (5 ขั้นตอน / 50 นาที)</h4>
-      <div class="space-y-1.5 pl-2">
-        <p><b>ขั้นที่ 1 นำเข้าสู่บทเรียน (Warm-up — ${warmupMins} นาที):</b> ครูทักทายนักเรียนและจัดกิจกรรม <b>"${title}"</b> (${subtitle}) เพื่อกระตุ้นความสนใจและเตรียมความพร้อมก่อนเรียน</p>
-        <p><b>ขั้นที่ 2 นำเสนอความรู้ (Presentation — 10 นาที):</b> ครูนำเสนอคำศัพท์เป้าหมาย ได้แก่ <i>${vocabList}</i> ผ่านจอทีวี/บัตรภาพ ให้นักเรียนฟังเสียงต้นแบบและฝึกออกเสียงพร้อมกันทั้งห้องและรายกลุ่ม</p>
-        <p><b>ขั้นที่ 3 ฝึกฝน (Practice — 15 นาที):</b> นักเรียนฝึกออกเสียงพร้อมทำท่าทางประกอบ หรือจับคู่ฝึกถาม-ตอบกับเพื่อนข้างเคียง โดยครูเดินสังเกตและช่วยแก้ไขการออกเสียงรายบุคคล</p>
-        <p><b>ขั้นที่ 4 นำไปใช้ (Production — 15 นาที):</b> นักเรียนทำใบงานคำศัพท์ (โยงเส้น/เติมอักษร/คัดลายมือ) หรือสุ่มออกมาพูดนำเสนอหน้าชั้นเรียนเพื่อสะสมดาว</p>
-        <p><b>ขั้นที่ 5 สรุป (Wrap-up — 5 นาที):</b> ครูและนักเรียนร่วมกันทบทวนคำศัพท์ที่เรียนในวันนี้ ครูกล่าวชื่นชมและเสริมแรงบวก</p>
-      </div>
-    </div>
-
-    <div>
-      <h4 class="font-bold text-emerald-800 mb-1">7. การวัดและประเมินผล (ตารางเกณฑ์ Rubrics)</h4>
-      <table class="w-full border-collapse border border-slate-300 text-xs">
-        <thead>
-          <tr class="bg-slate-100">
-            <th class="border border-slate-300 p-1.5 text-left">จุดประสงค์ (K-P-A)</th>
-            <th class="border border-slate-300 p-1.5 text-left">วิธีการวัด</th>
-            <th class="border border-slate-300 p-1.5 text-left">เครื่องมือ</th>
-            <th class="border border-slate-300 p-1.5 text-left">เกณฑ์การผ่าน</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="border border-slate-300 p-1.5"><b>K:</b> บอกความหมายคำศัพท์</td>
-            <td class="border border-slate-300 p-1.5">ตรวจใบงาน / ถาม-ตอบ</td>
-            <td class="border border-slate-300 p-1.5">ใบงานคำศัพท์</td>
-            <td class="border border-slate-300 p-1.5">ทำถูกต้องร้อยละ 70 ขึ้นไป</td>
-          </tr>
-          <tr>
-            <td class="border border-slate-300 p-1.5"><b>P:</b> ออกเสียงและพูดโต้ตอบ</td>
-            <td class="border border-slate-300 p-1.5">สังเกตการพูดหน้าห้อง</td>
-            <td class="border border-slate-300 p-1.5">แบบประเมินการพูด</td>
-            <td class="border border-slate-300 p-1.5">ได้ระดับคุณภาพ "พอใช้" ขึ้นไป</td>
-          </tr>
-          <tr>
-            <td class="border border-slate-300 p-1.5"><b>A:</b> มีวินัย ใฝ่เรียนรู้</td>
-            <td class="border border-slate-300 p-1.5">สังเกตพฤติกรรมร่วมกิจกรรม</td>
-            <td class="border border-slate-300 p-1.5">แบบสังเกตพฤติกรรม</td>
-            <td class="border border-slate-300 p-1.5">ได้ระดับคุณภาพ "ผ่าน" ขึ้นไป</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="pt-3 border-t-2 border-dashed border-slate-300">
-      <h4 class="font-bold text-emerald-800 mb-1.5">8. บันทึกผลหลังการจัดการเรียนรู้</h4>
-      <div class="space-y-2 text-xs pl-2">
-        <p><b>• ผลการจัดการเรียนรู้:</b> นักเรียนจำนวน ........ คน จากทั้งหมด ........ คน ผ่านเกณฑ์การประเมิน (คิดเป็นร้อยละ ........)</p>
-        <p><b>• ปัญหา / อุปสรรค:</b> ...........................................................................................................................</p>
-        <p><b>• แนวทางแก้ไข / ข้อเสนอแนะ:</b> ...........................................................................................................</p>
-      </div>
-      <div class="grid grid-cols-2 gap-6 mt-6 text-center text-xs">
-        <div>
-          <p>ลงชื่อ .................................................... ผู้สอน</p>
-          <p class="mt-1">(${teacher})</p>
-          <p class="text-slate-500">ตำแหน่ง ครู ................................</p>
-        </div>
-        <div>
-          <p>ลงชื่อ .................................................... ผู้อำนวยการ</p>
-          <p class="mt-1">(....................................................)</p>
-          <p class="text-slate-500">ผู้อำนวยการ${school}</p>
-        </div>
-      </div>
-    </div>
-  `;
-
-            document.getElementById('lesson-plan-content').innerHTML = html;
-        }
-
-        function closeLessonPlanModal() {
-            document.getElementById('lesson-plan-modal').classList.add('hidden');
-        }
-
-        function copyLessonPlan() {
-            const text = document.getElementById('lesson-plan-content').innerText;
-            navigator.clipboard.writeText(text).then(() => {
-                if (typeof showToast === 'function') showToast('คัดลอกแผนการสอนเรียบร้อย นำไปวางใน Word ได้เลยครับ', 'emerald');
-                else alert('คัดลอกแผนการสอนเรียบร้อยแล้ว');
-            });
-        }
-
-        function printLessonPlan() {
-            const content = document.getElementById('lesson-plan-content').innerHTML;
-            const win = window.open('', '_blank');
-            win.document.write(`
-    <html lang="th"><head><title>แผนการจัดการเรียนรู้</title>
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-      @page { size: A4; margin: 1.5cm; }
-      body { font-family: 'Sarabun', sans-serif; font-size: 13.5px; line-height: 1.55; color: #111; }
-      h2 { font-size: 17px; margin: 0 0 2px; text-align: center; }
-      h4 { font-size: 14px; margin: 10px 0 4px; color: #065f46; }
-      ul { margin: 2px 0; padding-left: 20px; }
-      p { margin: 3px 0; }
-      table { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 12.5px; }
-      th, td { border: 1px solid #64748b; padding: 5px 7px; text-align: left; }
-      th { background: #f1f5f9; }
-      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
-      .text-center { text-align: center; }
-      .mt-6 { margin-top: 24px; }
-    </style></head>
-    <body>${content}<script>window.onload = () => { setTimeout(() => window.print(), 300); }<\/script></body></html>
-  `);
-            win.document.close();
         }
     </script>
 </body>
-
 </html>
