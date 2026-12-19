@@ -1,5 +1,5 @@
 (function () {
-  const LOG_URL = 'วาง_WEB_APP_URL_ตรงนี้';
+  const LOG_URL = 'https://script.google.com/macros/s/AKfycbypdH3hO5iM1lW0KG3L6OZR6cXNTLDA4FfEQIj7g504Dgshl3rf4jAWtmKi67Bs5isq/exec';
 
   if (!LOG_URL.startsWith('https://script.google.com/')) return;
   if (location.protocol === 'file:') return; // ข้ามตอนดับเบิลคลิกเปิดไฟล์ในเครื่อง
